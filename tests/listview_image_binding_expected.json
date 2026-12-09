@@ -1,0 +1,2908 @@
+{
+  "cases": {
+    "gdi": {
+      "observations": {
+        "adapter-destroy0.after": "-1,-1,1",
+        "adapter-destroy0.before": "3",
+        "adapter-destroy1.after": "-1,-1,1",
+        "adapter-destroy1.before": "3",
+        "after-window-adapter.refs0": "1,2",
+        "after-window-adapter.refs1": "1,2",
+        "after-window-adapter.refs2": "1,2",
+        "auto-destroy-cleared.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "auto-destroy-cleared.origin": "1,42",
+        "auto-destroy-cleared.pixels0": "0",
+        "auto-destroy-cleared.pixels1": "0",
+        "auto-destroy-cleared.pixels2": "0",
+        "auto-destroy-cleared.rect": "1,42,151,82",
+        "auto-destroy-cleared.scroll": "0",
+        "auto-destroy-held.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "auto-destroy-held.origin": "1,42",
+        "auto-destroy-held.pixels0": "0",
+        "auto-destroy-held.pixels1": "0",
+        "auto-destroy-held.pixels2": "64",
+        "auto-destroy-held.rect": "1,42,151,82",
+        "auto-destroy-held.scroll": "0",
+        "auto-destroy-same-frame.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "auto-destroy-same-frame.origin": "1,42",
+        "auto-destroy-same-frame.pixels0": "0",
+        "auto-destroy-same-frame.pixels1": "0",
+        "auto-destroy-same-frame.pixels2": "64",
+        "auto-destroy-same-frame.rect": "1,42,151,82",
+        "auto-destroy-same-frame.scroll": "0",
+        "auto-destroy.refs-held": "2",
+        "auto-destroy.template-only": "1",
+        "auto-destroy.types-after-clear": "-1,-1",
+        "before-refresh.instance": "0,0;1,0,0;004900740065006d00200042",
+        "before-refresh.origin": "1,42",
+        "before-refresh.pixels0": "0",
+        "before-refresh.pixels1": "64",
+        "before-refresh.pixels2": "0",
+        "before-refresh.rect": "1,42,151,82",
+        "before-refresh.refs0": "3,2",
+        "before-refresh.refs1": "2,2",
+        "before-refresh.refs2": "2,2",
+        "before-refresh.scroll": "0",
+        "clear-children.refs0": "1,2",
+        "clear-children.refs1": "1,2",
+        "clear-children.refs2": "3,2",
+        "clear-groups.refs0": "1,2",
+        "clear-groups.refs1": "1,2",
+        "clear-groups.refs2": "1,2",
+        "column-clear-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "column-clear-group.origin": "1,1",
+        "column-clear-group.pixels0": "0",
+        "column-clear-group.pixels1": "0",
+        "column-clear-group.pixels2": "0",
+        "column-clear-group.rect": "1,1,479,37",
+        "column-clear-group.scroll": "0",
+        "delete-all.refs0": "1,2",
+        "delete-all.refs1": "1,2",
+        "delete-all.refs2": "1,2",
+        "deleted-move.instance": "0,0;1,0,0;004900740065006d00200042",
+        "deleted-move.origin": "1,42",
+        "deleted-move.pixels0": "0",
+        "deleted-move.pixels1": "64",
+        "deleted-move.pixels2": "0",
+        "deleted-move.rect": "1,42,151,82",
+        "deleted-move.scroll": "0",
+        "deleted.refs0": "1,2",
+        "deleted.refs1": "3,2",
+        "deleted.refs2": "3,2",
+        "dpi144-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "dpi144-group.origin": "1,1",
+        "dpi144-group.pixels0": "0",
+        "dpi144-group.pixels1": "0",
+        "dpi144-group.pixels2": "144",
+        "dpi144-group.rect": "1,1,467,37",
+        "dpi144-group.scroll": "0",
+        "dpi144-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "dpi144-item.origin": "1,42",
+        "dpi144-item.pixels0": "0",
+        "dpi144-item.pixels1": "144",
+        "dpi144-item.pixels2": "0",
+        "dpi144-item.rect": "1,42,151,82",
+        "dpi144-item.scroll": "0",
+        "dpi144-no-scroll-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "dpi144-no-scroll-group.origin": "1,1",
+        "dpi144-no-scroll-group.pixels0": "0",
+        "dpi144-no-scroll-group.pixels1": "0",
+        "dpi144-no-scroll-group.pixels2": "144",
+        "dpi144-no-scroll-group.rect": "1,1,479,37",
+        "dpi144-no-scroll-group.scroll": "0",
+        "expand-return.instance": "0,0;1,0,0;004900740065006d00200042",
+        "expand-return.origin": "1,42",
+        "expand-return.pixels0": "0",
+        "expand-return.pixels1": "64",
+        "expand-return.pixels2": "0",
+        "expand-return.rect": "1,42,151,82",
+        "expand-return.scroll": "0",
+        "forced-destroy-cleared.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "forced-destroy-cleared.origin": "1,42",
+        "forced-destroy-cleared.pixels0": "0",
+        "forced-destroy-cleared.pixels1": "0",
+        "forced-destroy-cleared.pixels2": "0",
+        "forced-destroy-cleared.rect": "1,42,151,82",
+        "forced-destroy-cleared.scroll": "0",
+        "forced-destroy.refs0": "1,2",
+        "forced-destroy.refs1": "3,2",
+        "forced-destroy.refs2": "1,2",
+        "handles.delta": "0",
+        "initial-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "initial-group.origin": "1,1",
+        "initial-group.pixels0": "64",
+        "initial-group.pixels1": "0",
+        "initial-group.pixels2": "0",
+        "initial-group.rect": "1,1,479,37",
+        "initial-group.scroll": "0",
+        "initial-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "initial-item.origin": "1,42",
+        "initial-item.pixels0": "0",
+        "initial-item.pixels1": "64",
+        "initial-item.pixels2": "0",
+        "initial-item.rect": "1,42,151,82",
+        "initial-item.scroll": "0",
+        "initial.refs0": "3,2",
+        "initial.refs1": "3,2",
+        "initial.refs2": "1,2",
+        "inserted-group.instance": "0,-1;1,0,-1;0049006e00730065007200740065006400200041",
+        "inserted-group.origin": "1,1",
+        "inserted-group.pixels0": "64",
+        "inserted-group.pixels1": "0",
+        "inserted-group.pixels2": "0",
+        "inserted-group.rect": "1,1,479,37",
+        "inserted-group.scroll": "0",
+        "inserted-item.instance": "1,0;1,1,0;0049006e00730065007200740065006400200041",
+        "inserted-item.origin": "1,83",
+        "inserted-item.pixels0": "64",
+        "inserted-item.pixels1": "0",
+        "inserted-item.pixels2": "0",
+        "inserted-item.rect": "1,83,151,123",
+        "inserted-item.scroll": "0",
+        "invalid-preserved.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "invalid-preserved.origin": "1,42",
+        "invalid-preserved.pixels0": "64",
+        "invalid-preserved.pixels1": "0",
+        "invalid-preserved.pixels2": "0",
+        "invalid-preserved.rect": "1,42,151,82",
+        "invalid-preserved.scroll": "0",
+        "moved-group.instance": "1,-1;1,1,-1;00470072006f0075007000200041",
+        "moved-group.origin": "1,42",
+        "moved-group.pixels0": "0",
+        "moved-group.pixels1": "0",
+        "moved-group.pixels2": "64",
+        "moved-group.rect": "1,42,479,78",
+        "moved-group.scroll": "0",
+        "moved-item.instance": "1,1;1,1,1;004900740065006d00200042",
+        "moved-item.origin": "156,83",
+        "moved-item.pixels0": "0",
+        "moved-item.pixels1": "64",
+        "moved-item.pixels2": "0",
+        "moved-item.rect": "156,83,306,123",
+        "moved-item.scroll": "0",
+        "null-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "null-group.origin": "1,1",
+        "null-group.pixels0": "0",
+        "null-group.pixels1": "0",
+        "null-group.pixels2": "0",
+        "null-group.rect": "1,1,479,37",
+        "null-group.scroll": "0",
+        "null-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "null-item.origin": "1,42",
+        "null-item.pixels0": "0",
+        "null-item.pixels1": "0",
+        "null-item.pixels2": "0",
+        "null-item.rect": "1,42,151,82",
+        "null-item.scroll": "0",
+        "rebound-group.instance": "0,-1;1,0,-1;005200650062006f0075006e006400200042",
+        "rebound-group.origin": "1,1",
+        "rebound-group.pixels0": "0",
+        "rebound-group.pixels1": "64",
+        "rebound-group.pixels2": "0",
+        "rebound-group.rect": "1,1,479,37",
+        "rebound-group.scroll": "0",
+        "rebound-item.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "rebound-item.origin": "1,42",
+        "rebound-item.pixels0": "64",
+        "rebound-item.pixels1": "0",
+        "rebound-item.pixels2": "0",
+        "rebound-item.rect": "1,42,151,82",
+        "rebound-item.scroll": "0",
+        "rebound.refs0": "3,2",
+        "rebound.refs1": "3,2",
+        "rebound.refs2": "1,2",
+        "replaced-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "replaced-item.origin": "1,42",
+        "replaced-item.pixels0": "0",
+        "replaced-item.pixels1": "0",
+        "replaced-item.pixels2": "64",
+        "replaced-item.rect": "1,42,151,82",
+        "replaced-item.scroll": "0",
+        "restored-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "restored-item.origin": "1,42",
+        "restored-item.pixels0": "0",
+        "restored-item.pixels1": "64",
+        "restored-item.pixels2": "0",
+        "restored-item.rect": "1,42,151,82",
+        "restored-item.scroll": "0",
+        "reuse-return.instance": "0,0;1,0,0;004900740065006d00200042",
+        "reuse-return.origin": "1,42",
+        "reuse-return.pixels0": "0",
+        "reuse-return.pixels1": "64",
+        "reuse-return.pixels2": "0",
+        "reuse-return.rect": "1,42,151,82",
+        "reuse-return.scroll": "0",
+        "reuse-visible.instance": "0,12;1,0,12;005300630072006f006c006c",
+        "reuse-visible.origin": "1,34",
+        "reuse-visible.pixels0": "0",
+        "reuse-visible.pixels1": "0",
+        "reuse-visible.pixels2": "64",
+        "reuse-visible.rect": "1,34,151,74",
+        "reuse-visible.scroll": "188",
+        "reuse.old-object-type": "63",
+        "same-frame.instance": "0,0;1,0,0;004900740065006d00200042",
+        "same-frame.origin": "1,42",
+        "same-frame.pixels0": "0",
+        "same-frame.pixels1": "0",
+        "same-frame.pixels2": "64",
+        "same-frame.rect": "1,42,151,82",
+        "same-frame.refs0": "3,2",
+        "same-frame.refs1": "1,2",
+        "same-frame.refs2": "3,2",
+        "same-frame.scroll": "0",
+        "scroll96-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "scroll96-group.origin": "1,1",
+        "scroll96-group.pixels0": "0",
+        "scroll96-group.pixels1": "0",
+        "scroll96-group.pixels2": "64",
+        "scroll96-group.rect": "1,1,467,37",
+        "scroll96-group.scroll": "0",
+        "shared-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "shared-group.origin": "1,1",
+        "shared-group.pixels0": "0",
+        "shared-group.pixels1": "0",
+        "shared-group.pixels2": "64",
+        "shared-group.rect": "1,1,479,37",
+        "shared-group.scroll": "0",
+        "shared-source.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "shared-source.origin": "1,42",
+        "shared-source.pixels0": "64",
+        "shared-source.pixels1": "0",
+        "shared-source.pixels2": "0",
+        "shared-source.rect": "1,42,151,82",
+        "shared-source.refs": "2,3",
+        "shared-source.scroll": "0",
+        "shared.refs0": "1,2",
+        "shared.refs1": "1,2",
+        "shared.refs2": "5,2",
+        "window.destroyed": "1,-1,1"
+      },
+      "calls": {
+        "XAdListView_Create": 2,
+        "XAdListView_DeleteAll": 1,
+        "XAdListView_DeleteAllGroup": 1,
+        "XAdListView_DeleteAllItem": 1,
+        "XAdListView_DeleteColumnGroup": 1,
+        "XAdListView_DeleteColumnItem": 1,
+        "XAdListView_Group_AddColumn": 4,
+        "XAdListView_Group_AddItemImage": 2,
+        "XAdListView_Group_AddItemImageEx": 1,
+        "XAdListView_Group_AddItemText": 2,
+        "XAdListView_Group_DeleteAllChildItem": 1,
+        "XAdListView_Group_DeleteItem": 1,
+        "XAdListView_Group_GetImage": 1,
+        "XAdListView_Group_GetImageEx": 1,
+        "XAdListView_Group_GetTextEx": 1,
+        "XAdListView_Group_SetImage": 2,
+        "XAdListView_Group_SetImageEx": 1,
+        "XAdListView_Group_SetTextEx": 3,
+        "XAdListView_Item_AddColumn": 4,
+        "XAdListView_Item_AddItemImage": 28,
+        "XAdListView_Item_AddItemImageEx": 1,
+        "XAdListView_Item_DeleteItem": 1,
+        "XAdListView_Item_GetImage": 1,
+        "XAdListView_Item_GetImageEx": 1,
+        "XAdListView_Item_SetImage": 8,
+        "XAdListView_Item_SetImageEx": 2,
+        "XAdListView_Item_SetText": 1,
+        "XAdListView_Item_SetTextEx": 26,
+        "XAd_AddRef": 2,
+        "XAd_Destroy": 1,
+        "XAd_GetRefCount": 2,
+        "XAd_Release": 3,
+        "XC_GetHandleCount": 3,
+        "XEle_Destroy": 2,
+        "XEle_GetRect": 30,
+        "XExitXCGUI": 1,
+        "XImage_AddRef": 3,
+        "XImage_Destroy": 1,
+        "XImage_GetImageSrc": 1,
+        "XImage_GetRefCount": 40,
+        "XImage_LoadFromData": 1,
+        "XImage_LoadSrc": 4,
+        "XImage_Release": 3,
+        "XImgSrc_AddRef": 3,
+        "XImgSrc_GetGdiplusBitmap": 33,
+        "XImgSrc_GetRefCount": 34,
+        "XImgSrc_GetWicBitMap": 33,
+        "XImgSrc_LoadFromData": 3,
+        "XImgSrc_Release": 3,
+        "XInitXCGUI": 1,
+        "XListView_BindAdapter": 2,
+        "XListView_Create": 1,
+        "XListView_CreateEx": 2,
+        "XListView_EnableTemplateReuse": 1,
+        "XListView_ExpandGroup": 2,
+        "XListView_GetAdapter": 2,
+        "XListView_GetItemIDFromHXCGUI": 30,
+        "XListView_GetTemplateObject": 63,
+        "XListView_GetTemplateObjectGroup": 30,
+        "XListView_GetVisibleItemRange": 1,
+        "XListView_RefreshData": 4,
+        "XListView_RefreshItem": 12,
+        "XListView_SetGroupHeight": 1,
+        "XListView_SetItemSize": 1,
+        "XListView_SetItemTemplate": 2,
+        "XObj_GetType": 109,
+        "XSView_GetViewPosV": 30,
+        "XSView_ScrollPosV": 2,
+        "XShapeText_GetText": 30,
+        "XTemp_AddNode": 4,
+        "XTemp_AddNodeRoot": 2,
+        "XTemp_Create": 2,
+        "XTemp_CreateNode": 6,
+        "XTemp_SetNodeAttribute": 22,
+        "XWnd_Create": 1,
+        "XWnd_DestroyWindow": 1,
+        "XWnd_GetHWND": 1,
+        "XWnd_Redraw": 40,
+        "XWnd_SetDPI": 4
+      },
+      "checks": 324,
+      "image_rasters": {
+        "auto-destroy-cleared": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAC8GOl70pg=="
+        },
+        "auto-destroy-held": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "auto-destroy-same-frame": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "before-refresh": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "column-clear-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNrtzCEBAAAMArD+zSh0/woY3BZgydwt+f1+v9/v9/v9/t4DXqFbbQ=="
+        },
+        "deleted-move": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "dpi144-group": {
+          "sample": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "counts": [
+            0,
+            0,
+            529
+          ],
+          "picture_rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rgb": "eNrt17ENwCAQA8BRWJHF6Bnhl0BKRUmXPuxA80RnubaudUS6vJnCw8PDw3Ovp/R63vYEDw8PDw8PDw8PDw9PNs+eOu9Y0z/l4eHh4fmr5wNFw0Ig"
+        },
+        "dpi144-item": {
+          "sample": [
+            26,
+            87,
+            74,
+            135
+          ],
+          "counts": [
+            0,
+            529,
+            0
+          ],
+          "picture_rect": [
+            26,
+            87,
+            74,
+            135
+          ],
+          "rect": [
+            26,
+            87,
+            74,
+            135
+          ],
+          "rgb": "eNrt1zENACEABEE7OKNFD0Yw8QkKqGipCR2IoPmQmZyAbW9vAHhTiP1+5Zt69OjRo0ePHj169OjR87eelMf9alueIwCvOne5kkk="
+        },
+        "dpi144-no-scroll-group": {
+          "sample": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "counts": [
+            0,
+            0,
+            529
+          ],
+          "picture_rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rgb": "eNrt17ENwCAQA8BRWJHF6Bnhl0BKRUmXPuxA80RnubaudUS6vJnCw8PDw3Ovp/R63vYEDw8PDw8PDw8PDw9PNs+eOu9Y0z/l4eHh4fmr5wNFw0Ig"
+        },
+        "expand-return": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "forced-destroy-cleared": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAC8GOl70pg=="
+        },
+        "initial-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwvynhrokoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAt7q/Tw=="
+        },
+        "initial-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "inserted-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwvynhrokoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAt7q/Tw=="
+        },
+        "inserted-item": {
+          "sample": [
+            17,
+            99,
+            49,
+            131
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            99,
+            49,
+            131
+          ],
+          "rect": [
+            17,
+            99,
+            49,
+            131
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        },
+        "invalid-preserved": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        },
+        "moved-group": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnz5HQUkoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAshPDTw=="
+        },
+        "moved-item": {
+          "sample": [
+            172,
+            99,
+            204,
+            131
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            172,
+            99,
+            204,
+            131
+          ],
+          "rect": [
+            172,
+            99,
+            204,
+            131
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "null-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNrtzCEBAAAMArD+zSh0/woY3BZgydwt+f1+v9/v9/v9/t4DXqFbbQ=="
+        },
+        "null-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAC8GOl70pg=="
+        },
+        "rebound-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnyN9MckoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAbLHuTw=="
+        },
+        "rebound-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        },
+        "replaced-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "restored-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "reuse-return": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "reuse-visible": {
+          "sample": [
+            17,
+            50,
+            49,
+            82
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            50,
+            49,
+            82
+          ],
+          "rect": [
+            17,
+            50,
+            49,
+            82
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "same-frame": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "scroll96-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnz5HQUkoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAshPDTw=="
+        },
+        "shared-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnz5HQUkoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAshPDTw=="
+        },
+        "shared-source": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        }
+      }
+    },
+    "wic": {
+      "observations": {
+        "adapter-destroy0.after": "-1,-1,1",
+        "adapter-destroy0.before": "3",
+        "adapter-destroy1.after": "-1,-1,1",
+        "adapter-destroy1.before": "3",
+        "after-window-adapter.refs0": "1,2",
+        "after-window-adapter.refs1": "1,2",
+        "after-window-adapter.refs2": "1,2",
+        "auto-destroy-cleared.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "auto-destroy-cleared.origin": "1,42",
+        "auto-destroy-cleared.pixels0": "0",
+        "auto-destroy-cleared.pixels1": "0",
+        "auto-destroy-cleared.pixels2": "0",
+        "auto-destroy-cleared.rect": "1,42,151,82",
+        "auto-destroy-cleared.scroll": "0",
+        "auto-destroy-held.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "auto-destroy-held.origin": "1,42",
+        "auto-destroy-held.pixels0": "0",
+        "auto-destroy-held.pixels1": "0",
+        "auto-destroy-held.pixels2": "64",
+        "auto-destroy-held.rect": "1,42,151,82",
+        "auto-destroy-held.scroll": "0",
+        "auto-destroy-same-frame.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "auto-destroy-same-frame.origin": "1,42",
+        "auto-destroy-same-frame.pixels0": "0",
+        "auto-destroy-same-frame.pixels1": "0",
+        "auto-destroy-same-frame.pixels2": "64",
+        "auto-destroy-same-frame.rect": "1,42,151,82",
+        "auto-destroy-same-frame.scroll": "0",
+        "auto-destroy.refs-held": "2",
+        "auto-destroy.template-only": "1",
+        "auto-destroy.types-after-clear": "-1,-1",
+        "before-refresh.instance": "0,0;1,0,0;004900740065006d00200042",
+        "before-refresh.origin": "1,42",
+        "before-refresh.pixels0": "0",
+        "before-refresh.pixels1": "64",
+        "before-refresh.pixels2": "0",
+        "before-refresh.rect": "1,42,151,82",
+        "before-refresh.refs0": "3,2",
+        "before-refresh.refs1": "2,2",
+        "before-refresh.refs2": "2,2",
+        "before-refresh.scroll": "0",
+        "clear-children.refs0": "1,2",
+        "clear-children.refs1": "1,2",
+        "clear-children.refs2": "3,2",
+        "clear-groups.refs0": "1,2",
+        "clear-groups.refs1": "1,2",
+        "clear-groups.refs2": "1,2",
+        "column-clear-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "column-clear-group.origin": "1,1",
+        "column-clear-group.pixels0": "0",
+        "column-clear-group.pixels1": "0",
+        "column-clear-group.pixels2": "0",
+        "column-clear-group.rect": "1,1,479,37",
+        "column-clear-group.scroll": "0",
+        "delete-all.refs0": "1,2",
+        "delete-all.refs1": "1,2",
+        "delete-all.refs2": "1,2",
+        "deleted-move.instance": "0,0;1,0,0;004900740065006d00200042",
+        "deleted-move.origin": "1,42",
+        "deleted-move.pixels0": "0",
+        "deleted-move.pixels1": "64",
+        "deleted-move.pixels2": "0",
+        "deleted-move.rect": "1,42,151,82",
+        "deleted-move.scroll": "0",
+        "deleted.refs0": "1,2",
+        "deleted.refs1": "3,2",
+        "deleted.refs2": "3,2",
+        "dpi144-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "dpi144-group.origin": "1,1",
+        "dpi144-group.pixels0": "0",
+        "dpi144-group.pixels1": "0",
+        "dpi144-group.pixels2": "144",
+        "dpi144-group.rect": "1,1,467,37",
+        "dpi144-group.scroll": "0",
+        "dpi144-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "dpi144-item.origin": "1,42",
+        "dpi144-item.pixels0": "0",
+        "dpi144-item.pixels1": "144",
+        "dpi144-item.pixels2": "0",
+        "dpi144-item.rect": "1,42,151,82",
+        "dpi144-item.scroll": "0",
+        "dpi144-no-scroll-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "dpi144-no-scroll-group.origin": "1,1",
+        "dpi144-no-scroll-group.pixels0": "0",
+        "dpi144-no-scroll-group.pixels1": "0",
+        "dpi144-no-scroll-group.pixels2": "144",
+        "dpi144-no-scroll-group.rect": "1,1,479,37",
+        "dpi144-no-scroll-group.scroll": "0",
+        "expand-return.instance": "0,0;1,0,0;004900740065006d00200042",
+        "expand-return.origin": "1,42",
+        "expand-return.pixels0": "0",
+        "expand-return.pixels1": "64",
+        "expand-return.pixels2": "0",
+        "expand-return.rect": "1,42,151,82",
+        "expand-return.scroll": "0",
+        "forced-destroy-cleared.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "forced-destroy-cleared.origin": "1,42",
+        "forced-destroy-cleared.pixels0": "0",
+        "forced-destroy-cleared.pixels1": "0",
+        "forced-destroy-cleared.pixels2": "0",
+        "forced-destroy-cleared.rect": "1,42,151,82",
+        "forced-destroy-cleared.scroll": "0",
+        "forced-destroy.refs0": "1,2",
+        "forced-destroy.refs1": "3,2",
+        "forced-destroy.refs2": "1,2",
+        "handles.delta": "0",
+        "initial-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "initial-group.origin": "1,1",
+        "initial-group.pixels0": "64",
+        "initial-group.pixels1": "0",
+        "initial-group.pixels2": "0",
+        "initial-group.rect": "1,1,479,37",
+        "initial-group.scroll": "0",
+        "initial-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "initial-item.origin": "1,42",
+        "initial-item.pixels0": "0",
+        "initial-item.pixels1": "64",
+        "initial-item.pixels2": "0",
+        "initial-item.rect": "1,42,151,82",
+        "initial-item.scroll": "0",
+        "initial.refs0": "3,2",
+        "initial.refs1": "3,2",
+        "initial.refs2": "1,2",
+        "inserted-group.instance": "0,-1;1,0,-1;0049006e00730065007200740065006400200041",
+        "inserted-group.origin": "1,1",
+        "inserted-group.pixels0": "64",
+        "inserted-group.pixels1": "0",
+        "inserted-group.pixels2": "0",
+        "inserted-group.rect": "1,1,479,37",
+        "inserted-group.scroll": "0",
+        "inserted-item.instance": "1,0;1,1,0;0049006e00730065007200740065006400200041",
+        "inserted-item.origin": "1,83",
+        "inserted-item.pixels0": "64",
+        "inserted-item.pixels1": "0",
+        "inserted-item.pixels2": "0",
+        "inserted-item.rect": "1,83,151,123",
+        "inserted-item.scroll": "0",
+        "invalid-preserved.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "invalid-preserved.origin": "1,42",
+        "invalid-preserved.pixels0": "64",
+        "invalid-preserved.pixels1": "0",
+        "invalid-preserved.pixels2": "0",
+        "invalid-preserved.rect": "1,42,151,82",
+        "invalid-preserved.scroll": "0",
+        "moved-group.instance": "1,-1;1,1,-1;00470072006f0075007000200041",
+        "moved-group.origin": "1,42",
+        "moved-group.pixels0": "0",
+        "moved-group.pixels1": "0",
+        "moved-group.pixels2": "64",
+        "moved-group.rect": "1,42,479,78",
+        "moved-group.scroll": "0",
+        "moved-item.instance": "1,1;1,1,1;004900740065006d00200042",
+        "moved-item.origin": "156,83",
+        "moved-item.pixels0": "0",
+        "moved-item.pixels1": "64",
+        "moved-item.pixels2": "0",
+        "moved-item.rect": "156,83,306,123",
+        "moved-item.scroll": "0",
+        "null-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "null-group.origin": "1,1",
+        "null-group.pixels0": "0",
+        "null-group.pixels1": "0",
+        "null-group.pixels2": "0",
+        "null-group.rect": "1,1,479,37",
+        "null-group.scroll": "0",
+        "null-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "null-item.origin": "1,42",
+        "null-item.pixels0": "0",
+        "null-item.pixels1": "0",
+        "null-item.pixels2": "0",
+        "null-item.rect": "1,42,151,82",
+        "null-item.scroll": "0",
+        "rebound-group.instance": "0,-1;1,0,-1;005200650062006f0075006e006400200042",
+        "rebound-group.origin": "1,1",
+        "rebound-group.pixels0": "0",
+        "rebound-group.pixels1": "64",
+        "rebound-group.pixels2": "0",
+        "rebound-group.rect": "1,1,479,37",
+        "rebound-group.scroll": "0",
+        "rebound-item.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "rebound-item.origin": "1,42",
+        "rebound-item.pixels0": "64",
+        "rebound-item.pixels1": "0",
+        "rebound-item.pixels2": "0",
+        "rebound-item.rect": "1,42,151,82",
+        "rebound-item.scroll": "0",
+        "rebound.refs0": "3,2",
+        "rebound.refs1": "3,2",
+        "rebound.refs2": "1,2",
+        "replaced-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "replaced-item.origin": "1,42",
+        "replaced-item.pixels0": "0",
+        "replaced-item.pixels1": "0",
+        "replaced-item.pixels2": "64",
+        "replaced-item.rect": "1,42,151,82",
+        "replaced-item.scroll": "0",
+        "restored-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "restored-item.origin": "1,42",
+        "restored-item.pixels0": "0",
+        "restored-item.pixels1": "64",
+        "restored-item.pixels2": "0",
+        "restored-item.rect": "1,42,151,82",
+        "restored-item.scroll": "0",
+        "reuse-return.instance": "0,0;1,0,0;004900740065006d00200042",
+        "reuse-return.origin": "1,42",
+        "reuse-return.pixels0": "0",
+        "reuse-return.pixels1": "64",
+        "reuse-return.pixels2": "0",
+        "reuse-return.rect": "1,42,151,82",
+        "reuse-return.scroll": "0",
+        "reuse-visible.instance": "0,12;1,0,12;005300630072006f006c006c",
+        "reuse-visible.origin": "1,34",
+        "reuse-visible.pixels0": "0",
+        "reuse-visible.pixels1": "0",
+        "reuse-visible.pixels2": "64",
+        "reuse-visible.rect": "1,34,151,74",
+        "reuse-visible.scroll": "188",
+        "reuse.old-object-type": "63",
+        "same-frame.instance": "0,0;1,0,0;004900740065006d00200042",
+        "same-frame.origin": "1,42",
+        "same-frame.pixels0": "0",
+        "same-frame.pixels1": "0",
+        "same-frame.pixels2": "64",
+        "same-frame.rect": "1,42,151,82",
+        "same-frame.refs0": "3,2",
+        "same-frame.refs1": "1,2",
+        "same-frame.refs2": "3,2",
+        "same-frame.scroll": "0",
+        "scroll96-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "scroll96-group.origin": "1,1",
+        "scroll96-group.pixels0": "0",
+        "scroll96-group.pixels1": "0",
+        "scroll96-group.pixels2": "64",
+        "scroll96-group.rect": "1,1,467,37",
+        "scroll96-group.scroll": "0",
+        "shared-group.instance": "0,-1;1,0,-1;00470072006f0075007000200041",
+        "shared-group.origin": "1,1",
+        "shared-group.pixels0": "0",
+        "shared-group.pixels1": "0",
+        "shared-group.pixels2": "64",
+        "shared-group.rect": "1,1,479,37",
+        "shared-group.scroll": "0",
+        "shared-source.instance": "0,0;1,0,0;005200650062006f0075006e006400200041",
+        "shared-source.origin": "1,42",
+        "shared-source.pixels0": "64",
+        "shared-source.pixels1": "0",
+        "shared-source.pixels2": "0",
+        "shared-source.rect": "1,42,151,82",
+        "shared-source.refs": "2,3",
+        "shared-source.scroll": "0",
+        "shared.refs0": "1,2",
+        "shared.refs1": "1,2",
+        "shared.refs2": "5,2",
+        "wic.final-native-release": "0",
+        "wic.readable-after-unload": "1",
+        "window.destroyed": "1,-1,1"
+      },
+      "calls": {
+        "XAdListView_Create": 2,
+        "XAdListView_DeleteAll": 1,
+        "XAdListView_DeleteAllGroup": 1,
+        "XAdListView_DeleteAllItem": 1,
+        "XAdListView_DeleteColumnGroup": 1,
+        "XAdListView_DeleteColumnItem": 1,
+        "XAdListView_Group_AddColumn": 4,
+        "XAdListView_Group_AddItemImage": 2,
+        "XAdListView_Group_AddItemImageEx": 1,
+        "XAdListView_Group_AddItemText": 2,
+        "XAdListView_Group_DeleteAllChildItem": 1,
+        "XAdListView_Group_DeleteItem": 1,
+        "XAdListView_Group_GetImage": 1,
+        "XAdListView_Group_GetImageEx": 1,
+        "XAdListView_Group_GetTextEx": 1,
+        "XAdListView_Group_SetImage": 2,
+        "XAdListView_Group_SetImageEx": 1,
+        "XAdListView_Group_SetTextEx": 3,
+        "XAdListView_Item_AddColumn": 4,
+        "XAdListView_Item_AddItemImage": 28,
+        "XAdListView_Item_AddItemImageEx": 1,
+        "XAdListView_Item_DeleteItem": 1,
+        "XAdListView_Item_GetImage": 1,
+        "XAdListView_Item_GetImageEx": 1,
+        "XAdListView_Item_SetImage": 8,
+        "XAdListView_Item_SetImageEx": 2,
+        "XAdListView_Item_SetText": 1,
+        "XAdListView_Item_SetTextEx": 26,
+        "XAd_AddRef": 2,
+        "XAd_Destroy": 1,
+        "XAd_GetRefCount": 2,
+        "XAd_Release": 3,
+        "XC_GetHandleCount": 3,
+        "XEle_Destroy": 2,
+        "XEle_GetRect": 30,
+        "XExitXCGUI": 1,
+        "XImage_AddRef": 3,
+        "XImage_Destroy": 1,
+        "XImage_GetImageSrc": 1,
+        "XImage_GetRefCount": 40,
+        "XImage_LoadFromData": 1,
+        "XImage_LoadSrc": 4,
+        "XImage_Release": 3,
+        "XImgSrc_AddRef": 3,
+        "XImgSrc_GetGdiplusBitmap": 33,
+        "XImgSrc_GetRefCount": 34,
+        "XImgSrc_GetWicBitMap": 34,
+        "XImgSrc_LoadFromData": 3,
+        "XImgSrc_Release": 3,
+        "XInitXCGUI": 1,
+        "XListView_BindAdapter": 2,
+        "XListView_Create": 1,
+        "XListView_CreateEx": 2,
+        "XListView_EnableTemplateReuse": 1,
+        "XListView_ExpandGroup": 2,
+        "XListView_GetAdapter": 2,
+        "XListView_GetItemIDFromHXCGUI": 30,
+        "XListView_GetTemplateObject": 63,
+        "XListView_GetTemplateObjectGroup": 30,
+        "XListView_GetVisibleItemRange": 1,
+        "XListView_RefreshData": 4,
+        "XListView_RefreshItem": 12,
+        "XListView_SetGroupHeight": 1,
+        "XListView_SetItemSize": 1,
+        "XListView_SetItemTemplate": 2,
+        "XObj_GetType": 109,
+        "XSView_GetViewPosV": 30,
+        "XSView_ScrollPosV": 2,
+        "XShapeText_GetText": 30,
+        "XTemp_AddNode": 4,
+        "XTemp_AddNodeRoot": 2,
+        "XTemp_Create": 2,
+        "XTemp_CreateNode": 6,
+        "XTemp_SetNodeAttribute": 22,
+        "XWnd_Create": 1,
+        "XWnd_DestroyWindow": 1,
+        "XWnd_GetHWND": 1,
+        "XWnd_Redraw": 40,
+        "XWnd_SetDPI": 4
+      },
+      "checks": 326,
+      "image_rasters": {
+        "auto-destroy-cleared": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAC8GOl70pg=="
+        },
+        "auto-destroy-held": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "auto-destroy-same-frame": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "before-refresh": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "column-clear-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNrtzCEBAAAMArD+zSh0/woY3BZgydwt+f1+v9/v9/v9/t4DXqFbbQ=="
+        },
+        "deleted-move": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "dpi144-group": {
+          "sample": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "counts": [
+            0,
+            0,
+            529
+          ],
+          "picture_rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rgb": "eNrt17ENgDAQA8BRWJE5WIeGkjIDRGKDbJCeHwEpFC7Ocm1d69biMpPCw8PDw/PRc49+POd6a+cXT01t177e2uHh4eHh4eHh4eHh4YnypP0vf5mHh4eHJ9DzAhKgEJI="
+        },
+        "dpi144-item": {
+          "sample": [
+            26,
+            87,
+            74,
+            135
+          ],
+          "counts": [
+            0,
+            552,
+            0
+          ],
+          "picture_rect": [
+            26,
+            87,
+            74,
+            135
+          ],
+          "rect": [
+            26,
+            87,
+            74,
+            135
+          ],
+          "rgb": "eNrtzkENACAMBEE7OMMQTpCEgipo8cCLZib3vmwmADS0dox53nd/9OjRo0ePHj169OjRo0cPAPylACQabbI="
+        },
+        "dpi144-no-scroll-group": {
+          "sample": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "counts": [
+            0,
+            0,
+            529
+          ],
+          "picture_rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rect": [
+            26,
+            26,
+            74,
+            74
+          ],
+          "rgb": "eNrt17ENgDAQA8BRWJE5WIeGkjIDRGKDbJCeHwEpFC7Ocm1d69biMpPCw8PDw/PRc49+POd6a+cXT01t177e2uHh4eHh4eHh4eHh4YnypP0vf5mHh4eHJ9DzAhKgEJI="
+        },
+        "expand-return": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "forced-destroy-cleared": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAC8GOl70pg=="
+        },
+        "initial-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwvynhrokoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAt7q/Tw=="
+        },
+        "initial-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "inserted-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwvynhrokoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAt7q/Tw=="
+        },
+        "inserted-item": {
+          "sample": [
+            17,
+            99,
+            49,
+            131
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            99,
+            49,
+            131
+          ],
+          "rect": [
+            17,
+            99,
+            49,
+            131
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        },
+        "invalid-preserved": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        },
+        "moved-group": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnz5HQUkoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAshPDTw=="
+        },
+        "moved-item": {
+          "sample": [
+            172,
+            99,
+            204,
+            131
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            172,
+            99,
+            204,
+            131
+          ],
+          "rect": [
+            172,
+            99,
+            204,
+            131
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "null-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNrtzCEBAAAMArD+zSh0/woY3BZgydwt+f1+v9/v9/v9/t4DXqFbbQ=="
+        },
+        "null-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAC8GOl70pg=="
+        },
+        "rebound-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnyN9MckoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAbLHuTw=="
+        },
+        "rebound-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        },
+        "replaced-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "restored-item": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "reuse-return": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA400h+ThEbNHzV/1PxR80fNHx7mj4JRMBIAAC7iaZc="
+        },
+        "reuse-visible": {
+          "sample": [
+            17,
+            50,
+            49,
+            82
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            50,
+            49,
+            82
+          ],
+          "rect": [
+            17,
+            50,
+            49,
+            82
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "same-frame": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA7kdxSQhEbNHzV/1PxR80fNHx7mj4JRMBIAAHREPpc="
+        },
+        "scroll96-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnz5HQUkoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAshPDTw=="
+        },
+        "shared-group": {
+          "sample": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rect": [
+            17,
+            17,
+            49,
+            49
+          ],
+          "rgb": "eNo7cYLm4Cstwaj5o+bTwnz5HQUkoVHzR80fNX/U/FHzh4f5o/XjqPkjwXwAshPDTw=="
+        },
+        "shared-source": {
+          "sample": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rect": [
+            17,
+            58,
+            49,
+            90
+          ],
+          "rgb": "eNr7/38UjIJRgA6eGuqShEbNHzV/1PxR80fNHx7mj4JRMBIAAHnrOpc="
+        }
+      }
+    },
+    "default-gdi": {
+      "observations": {
+        "after-window-adapter.refs0": "1,2",
+        "after-window-adapter.refs1": "1,2",
+        "after-window-adapter.refs2": "1,2",
+        "default-before-refresh.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-before-refresh.origin": "1,42",
+        "default-before-refresh.pixels0": "0",
+        "default-before-refresh.pixels1": "64",
+        "default-before-refresh.pixels2": "0",
+        "default-before-refresh.rect": "1,42,151,82",
+        "default-before-refresh.scroll": "0",
+        "default-cleared.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-cleared.origin": "1,42",
+        "default-cleared.pixels0": "0",
+        "default-cleared.pixels1": "0",
+        "default-cleared.pixels2": "0",
+        "default-cleared.rect": "1,42,151,82",
+        "default-cleared.refs0": "1,2",
+        "default-cleared.refs1": "1,2",
+        "default-cleared.refs2": "3,2",
+        "default-cleared.scroll": "0",
+        "default-deleted.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-deleted.origin": "1,42",
+        "default-deleted.pixels0": "0",
+        "default-deleted.pixels1": "0",
+        "default-deleted.pixels2": "64",
+        "default-deleted.rect": "1,42,151,82",
+        "default-deleted.scroll": "0",
+        "default-inserted.instance": "0,0;1,0,0;0049006e00730065007200740065006400200041",
+        "default-inserted.origin": "1,42",
+        "default-inserted.pixels0": "64",
+        "default-inserted.pixels1": "0",
+        "default-inserted.pixels2": "0",
+        "default-inserted.rect": "1,42,151,82",
+        "default-inserted.scroll": "0",
+        "default-moved.instance": "0,1;1,0,1;004900740065006d00200042",
+        "default-moved.origin": "156,42",
+        "default-moved.pixels0": "0",
+        "default-moved.pixels1": "0",
+        "default-moved.pixels2": "64",
+        "default-moved.rect": "156,42,306,82",
+        "default-moved.scroll": "0",
+        "default-replaced.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-replaced.origin": "1,42",
+        "default-replaced.pixels0": "0",
+        "default-replaced.pixels1": "0",
+        "default-replaced.pixels2": "64",
+        "default-replaced.rect": "1,42,151,82",
+        "default-replaced.scroll": "0",
+        "default.named-group-image-text": "",
+        "handles.delta": "0",
+        "initial-group.instance": "0,-1;1,0,-1;00440065006600610075006c0074002000670072006f00750070",
+        "initial-group.origin": "1,1",
+        "initial-group.pixels0": "0",
+        "initial-group.pixels1": "0",
+        "initial-group.pixels2": "0",
+        "initial-group.rect": "1,1,479,37",
+        "initial-group.scroll": "0",
+        "initial-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "initial-item.origin": "1,42",
+        "initial-item.pixels0": "0",
+        "initial-item.pixels1": "64",
+        "initial-item.pixels2": "0",
+        "initial-item.rect": "1,42,151,82",
+        "initial-item.scroll": "0",
+        "initial.refs0": "1,2",
+        "initial.refs1": "3,2",
+        "initial.refs2": "1,2",
+        "window.destroyed": "1,-1,1"
+      },
+      "calls": {
+        "XAdListView_Group_AddColumn": 1,
+        "XAdListView_Group_AddItemImage": 1,
+        "XAdListView_Group_AddItemImageEx": 1,
+        "XAdListView_Group_AddItemText": 1,
+        "XAdListView_Group_DeleteItem": 2,
+        "XAdListView_Group_GetImage": 1,
+        "XAdListView_Group_GetImageEx": 1,
+        "XAdListView_Group_GetTextEx": 1,
+        "XAdListView_Group_SetImage": 1,
+        "XAdListView_Group_SetImageEx": 1,
+        "XAdListView_Item_AddColumn": 1,
+        "XAdListView_Item_AddItemImage": 1,
+        "XAdListView_Item_AddItemImageEx": 1,
+        "XAdListView_Item_DeleteItem": 1,
+        "XAdListView_Item_GetImage": 1,
+        "XAdListView_Item_GetImageEx": 1,
+        "XAdListView_Item_SetImage": 3,
+        "XAdListView_Item_SetImageEx": 1,
+        "XAdListView_Item_SetText": 2,
+        "XAd_AddRef": 1,
+        "XAd_GetRefCount": 2,
+        "XAd_Release": 1,
+        "XC_GetHandleCount": 3,
+        "XEle_GetRect": 8,
+        "XExitXCGUI": 1,
+        "XImage_AddRef": 3,
+        "XImage_GetRefCount": 9,
+        "XImage_LoadSrc": 3,
+        "XImage_Release": 3,
+        "XImgSrc_AddRef": 3,
+        "XImgSrc_GetGdiplusBitmap": 9,
+        "XImgSrc_GetRefCount": 9,
+        "XImgSrc_GetWicBitMap": 9,
+        "XImgSrc_LoadFromData": 3,
+        "XImgSrc_Release": 3,
+        "XInitXCGUI": 1,
+        "XListView_CreateEx": 1,
+        "XListView_EnableTemplateReuse": 1,
+        "XListView_GetAdapter": 1,
+        "XListView_GetItemIDFromHXCGUI": 8,
+        "XListView_GetTemplateObject": 21,
+        "XListView_GetTemplateObjectGroup": 2,
+        "XListView_RefreshItem": 2,
+        "XListView_SetGroupHeight": 1,
+        "XListView_SetItemSize": 1,
+        "XObj_GetType": 25,
+        "XSView_GetViewPosV": 8,
+        "XShapeText_GetText": 8,
+        "XWnd_Create": 1,
+        "XWnd_DestroyWindow": 1,
+        "XWnd_GetHWND": 1,
+        "XWnd_Redraw": 8
+      },
+      "checks": 88,
+      "image_rasters": {
+        "default-before-refresh": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDA7OEM4QuDj5yVtZmDdAAAAAMBbkXXKkSNHjhw5cuTIkSNHjr4eAQAAAACsAaNJlKw="
+        },
+        "default-cleared": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAAAAAAAAAAAAAAC8GFyQH8o="
+        },
+        "default-deleted": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDApWEQe7uDj5yVtZmDdAAAAAMBbUXnKkSNHjhw5cuTIkSNHjr4eAQAAAACsAa2Vaaw="
+        },
+        "default-inserted": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrt0bENwDAIAMGJUnhDxvMiGcE1KSIPkMIiQneiRnrIBAAAAADausf1aRQpUqRIkSJFihQpUqSoaxHQwKwQEeeWV51xHaNIkSJFihQpUqRIkSJFil6x+dFvix7DguQl",
+          "pending_background_rgb": "eNrtz0ENACAMBEFFPPBvACOV0HfRwIvkMpM1sDMAAAAAQKza6ylHjhw5cuTIkSNHjhw5Sj0CApw4DQAAAHxyAUH+nKM=",
+          "pending_background_pixels": 761,
+          "pending_background_reason": "Existing default group expand-button background, overlapping the full picture shape; 44 support APIs remain pending."
+        },
+        "default-moved": {
+          "sample": [
+            172,
+            58,
+            322,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            212,
+            58,
+            282,
+            123
+          ],
+          "rect": [
+            212,
+            58,
+            282,
+            123
+          ],
+          "rgb": "eNrtz0ENACAMBEEpWEQeEmqo76KBF8llJmtgZwAAAACAWOvspxw5cuTIkSNHjhw5cuQo9QgIUHEaAAAA+OQCiUOgow=="
+        },
+        "default-replaced": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDApWEQe7uDj5yVtZmDdAAAAAMBbUXnKkSNHjhw5cuTIkSNHjr4eAQAAAACsAa2Vaaw="
+        },
+        "initial-group": {
+          "sample": [
+            17,
+            17,
+            495,
+            53
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": null
+        },
+        "initial-item": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDA7OEM4QuDj5yVtZmDdAAAAAMBbkXXKkSNHjhw5cuTIkSNHjr4eAQAAAACsAaNJlKw="
+        }
+      }
+    },
+    "default-wic": {
+      "observations": {
+        "after-window-adapter.refs0": "1,2",
+        "after-window-adapter.refs1": "1,2",
+        "after-window-adapter.refs2": "1,2",
+        "default-before-refresh.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-before-refresh.origin": "1,42",
+        "default-before-refresh.pixels0": "0",
+        "default-before-refresh.pixels1": "64",
+        "default-before-refresh.pixels2": "0",
+        "default-before-refresh.rect": "1,42,151,82",
+        "default-before-refresh.scroll": "0",
+        "default-cleared.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-cleared.origin": "1,42",
+        "default-cleared.pixels0": "0",
+        "default-cleared.pixels1": "0",
+        "default-cleared.pixels2": "0",
+        "default-cleared.rect": "1,42,151,82",
+        "default-cleared.refs0": "1,2",
+        "default-cleared.refs1": "1,2",
+        "default-cleared.refs2": "3,2",
+        "default-cleared.scroll": "0",
+        "default-deleted.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-deleted.origin": "1,42",
+        "default-deleted.pixels0": "0",
+        "default-deleted.pixels1": "0",
+        "default-deleted.pixels2": "64",
+        "default-deleted.rect": "1,42,151,82",
+        "default-deleted.scroll": "0",
+        "default-inserted.instance": "0,0;1,0,0;0049006e00730065007200740065006400200041",
+        "default-inserted.origin": "1,42",
+        "default-inserted.pixels0": "64",
+        "default-inserted.pixels1": "0",
+        "default-inserted.pixels2": "0",
+        "default-inserted.rect": "1,42,151,82",
+        "default-inserted.scroll": "0",
+        "default-moved.instance": "0,1;1,0,1;004900740065006d00200042",
+        "default-moved.origin": "156,42",
+        "default-moved.pixels0": "0",
+        "default-moved.pixels1": "0",
+        "default-moved.pixels2": "64",
+        "default-moved.rect": "156,42,306,82",
+        "default-moved.scroll": "0",
+        "default-replaced.instance": "0,0;1,0,0;004900740065006d00200042",
+        "default-replaced.origin": "1,42",
+        "default-replaced.pixels0": "0",
+        "default-replaced.pixels1": "0",
+        "default-replaced.pixels2": "64",
+        "default-replaced.rect": "1,42,151,82",
+        "default-replaced.scroll": "0",
+        "default.named-group-image-text": "",
+        "handles.delta": "0",
+        "initial-group.instance": "0,-1;1,0,-1;00440065006600610075006c0074002000670072006f00750070",
+        "initial-group.origin": "1,1",
+        "initial-group.pixels0": "0",
+        "initial-group.pixels1": "0",
+        "initial-group.pixels2": "0",
+        "initial-group.rect": "1,1,479,37",
+        "initial-group.scroll": "0",
+        "initial-item.instance": "0,0;1,0,0;004900740065006d00200042",
+        "initial-item.origin": "1,42",
+        "initial-item.pixels0": "0",
+        "initial-item.pixels1": "64",
+        "initial-item.pixels2": "0",
+        "initial-item.rect": "1,42,151,82",
+        "initial-item.scroll": "0",
+        "initial.refs0": "1,2",
+        "initial.refs1": "3,2",
+        "initial.refs2": "1,2",
+        "wic.final-native-release": "0",
+        "wic.readable-after-unload": "1",
+        "window.destroyed": "1,-1,1"
+      },
+      "calls": {
+        "XAdListView_Group_AddColumn": 1,
+        "XAdListView_Group_AddItemImage": 1,
+        "XAdListView_Group_AddItemImageEx": 1,
+        "XAdListView_Group_AddItemText": 1,
+        "XAdListView_Group_DeleteItem": 2,
+        "XAdListView_Group_GetImage": 1,
+        "XAdListView_Group_GetImageEx": 1,
+        "XAdListView_Group_GetTextEx": 1,
+        "XAdListView_Group_SetImage": 1,
+        "XAdListView_Group_SetImageEx": 1,
+        "XAdListView_Item_AddColumn": 1,
+        "XAdListView_Item_AddItemImage": 1,
+        "XAdListView_Item_AddItemImageEx": 1,
+        "XAdListView_Item_DeleteItem": 1,
+        "XAdListView_Item_GetImage": 1,
+        "XAdListView_Item_GetImageEx": 1,
+        "XAdListView_Item_SetImage": 3,
+        "XAdListView_Item_SetImageEx": 1,
+        "XAdListView_Item_SetText": 2,
+        "XAd_AddRef": 1,
+        "XAd_GetRefCount": 2,
+        "XAd_Release": 1,
+        "XC_GetHandleCount": 3,
+        "XEle_GetRect": 8,
+        "XExitXCGUI": 1,
+        "XImage_AddRef": 3,
+        "XImage_GetRefCount": 9,
+        "XImage_LoadSrc": 3,
+        "XImage_Release": 3,
+        "XImgSrc_AddRef": 3,
+        "XImgSrc_GetGdiplusBitmap": 9,
+        "XImgSrc_GetRefCount": 9,
+        "XImgSrc_GetWicBitMap": 10,
+        "XImgSrc_LoadFromData": 3,
+        "XImgSrc_Release": 3,
+        "XInitXCGUI": 1,
+        "XListView_CreateEx": 1,
+        "XListView_EnableTemplateReuse": 1,
+        "XListView_GetAdapter": 1,
+        "XListView_GetItemIDFromHXCGUI": 8,
+        "XListView_GetTemplateObject": 21,
+        "XListView_GetTemplateObjectGroup": 2,
+        "XListView_RefreshItem": 2,
+        "XListView_SetGroupHeight": 1,
+        "XListView_SetItemSize": 1,
+        "XObj_GetType": 25,
+        "XSView_GetViewPosV": 8,
+        "XShapeText_GetText": 8,
+        "XWnd_Create": 1,
+        "XWnd_DestroyWindow": 1,
+        "XWnd_GetHWND": 1,
+        "XWnd_Redraw": 8
+      },
+      "checks": 90,
+      "image_rasters": {
+        "default-before-refresh": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDA7OEM4QuDj5yVtZmDdAAAAAMBbkXXKkSNHjhw5cuTIkSNHjr4eAQAAAACsAaNJlKw="
+        },
+        "default-cleared": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtwQEBAAAAgqD/q21IQAEAAAAAAAAAAAAAAAC8GFyQH8o="
+        },
+        "default-deleted": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDApWEQe7uDj5yVtZmDdAAAAAMBbUXnKkSNHjhw5cuTIkSNHjr4eAQAAAACsAa2Vaaw="
+        },
+        "default-inserted": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            256,
+            0,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrt0bENgDAMAMGJKNiQbbxKFqF2RR2qDEAREll3cm3r5d4BAAAAgLLu8/g0ihQpUqRIkSJFihQpUlS1CCigrRAR85Y/v8vMJXenUqRIkSJFihQpUqRIkaINi67Bj7YtegG/uI4M",
+          "pending_background_rgb": "eNrtz0ENACAMBEFFPPBvACOV0HfRwIvkMpM1sDMAAAAAQKza6ylHjhw5cuTIkSNHjhw5Sj0CApw4DQAAAHxyAUH+nKM=",
+          "pending_background_pixels": 24,
+          "pending_background_reason": "Existing default group expand-button background, overlapping the full picture shape; 44 support APIs remain pending."
+        },
+        "default-moved": {
+          "sample": [
+            172,
+            58,
+            322,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            212,
+            58,
+            282,
+            123
+          ],
+          "rect": [
+            212,
+            58,
+            282,
+            123
+          ],
+          "rgb": "eNrtz0ENACAMBEEpWEQeEmqo76KBF8llJmtgZwAAAACAWOvspxw5cuTIkSNHjhw5cuQo9QgIUHEaAAAA+OQCiUOgow=="
+        },
+        "default-replaced": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            0,
+            256
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDApWEQe7uDj5yVtZmDdAAAAAMBbUXnKkSNHjhw5cuTIkSNHjr4eAQAAAACsAa2Vaaw="
+        },
+        "initial-group": {
+          "sample": [
+            17,
+            17,
+            495,
+            53
+          ],
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "picture_rect": null
+        },
+        "initial-item": {
+          "sample": [
+            17,
+            58,
+            167,
+            98
+          ],
+          "counts": [
+            0,
+            256,
+            0
+          ],
+          "picture_rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rect": [
+            57,
+            58,
+            127,
+            123
+          ],
+          "rgb": "eNrtzzENAAAIwDA7OEM4QuDj5yVtZmDdAAAAAMBbkXXKkSNHjhw5cuTIkSNHjr4eAQAAAACsAaNJlKw="
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+#define IMAGE_TRANSPARENT_COLOR_LINKED
+#include "image_transparent_color_public_probe.cpp"

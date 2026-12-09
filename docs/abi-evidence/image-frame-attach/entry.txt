@@ -1,0 +1,49 @@
+00000001800f6340: 48 89 5c 24 08  mov      qword ptr [rsp + 8], rbx
+00000001800f6345: 57  push     rdi
+00000001800f6346: 48 83 ec 20  sub      rsp, 0x20
+00000001800f634a: 48 8b f9  mov      rdi, rcx
+00000001800f634d: 48 8b da  mov      rbx, rdx
+00000001800f6350: 48 8b 09  mov      rcx, qword ptr [rcx]
+00000001800f6353: 48 3b ca  cmp      rcx, rdx
+00000001800f6356: 0f 84 8c 00 00 00  je       0x1800f63e8
+00000001800f635c: 48 85 c9  test     rcx, rcx
+00000001800f635f: 74 42  je       0x1800f63a3
+00000001800f6361: 48 63 05 68 42 24 00  movsxd   rax, dword ptr [rip + 0x244268]
+00000001800f6368: 8b d1  mov      edx, ecx
+00000001800f636a: 48 3b d0  cmp      rdx, rax
+00000001800f636d: 7c 2d  jl       0x1800f639c
+00000001800f636f: 48 63 05 5e 42 24 00  movsxd   rax, dword ptr [rip + 0x24425e]
+00000001800f6376: 48 3b d0  cmp      rdx, rax
+00000001800f6379: 7d 21  jge      0x1800f639c
+00000001800f637b: 48 8b 05 46 42 24 00  mov      rax, qword ptr [rip + 0x244246]
+00000001800f6382: 4c 8b 04 d0  mov      r8, qword ptr [rax + rdx*8]
+00000001800f6386: 49 8d 40 ff  lea      rax, [r8 - 1]
+00000001800f638a: 48 83 f8 fd  cmp      rax, -3
+00000001800f638e: 77 0c  ja       0x1800f639c
+00000001800f6390: 41 83 78 0c 58  cmp      dword ptr [r8 + 0xc], 0x58
+00000001800f6395: 75 05  jne      0x1800f639c
+00000001800f6397: e8 14 fd ff ff  call     0x1800f60b0
+00000001800f639c: 48 c7 07 00 00 00 00  mov      qword ptr [rdi], 0
+00000001800f63a3: 48 85 db  test     rbx, rbx
+00000001800f63a6: 74 40  je       0x1800f63e8
+00000001800f63a8: 48 63 05 21 42 24 00  movsxd   rax, dword ptr [rip + 0x244221]
+00000001800f63af: 8b cb  mov      ecx, ebx
+00000001800f63b1: 48 3b c8  cmp      rcx, rax
+00000001800f63b4: 7c 32  jl       0x1800f63e8
+00000001800f63b6: 48 63 05 17 42 24 00  movsxd   rax, dword ptr [rip + 0x244217]
+00000001800f63bd: 48 3b c8  cmp      rcx, rax
+00000001800f63c0: 7d 26  jge      0x1800f63e8
+00000001800f63c2: 48 8b 05 ff 41 24 00  mov      rax, qword ptr [rip + 0x2441ff]
+00000001800f63c9: 48 8b 14 c8  mov      rdx, qword ptr [rax + rcx*8]
+00000001800f63cd: 48 8d 42 ff  lea      rax, [rdx - 1]
+00000001800f63d1: 48 83 f8 fd  cmp      rax, -3
+00000001800f63d5: 77 11  ja       0x1800f63e8
+00000001800f63d7: 83 7a 0c 58  cmp      dword ptr [rdx + 0xc], 0x58
+00000001800f63db: 75 0b  jne      0x1800f63e8
+00000001800f63dd: 48 8b cb  mov      rcx, rbx
+00000001800f63e0: 48 89 1f  mov      qword ptr [rdi], rbx
+00000001800f63e3: e8 f8 fb ff ff  call     0x1800f5fe0
+00000001800f63e8: 48 8b 5c 24 30  mov      rbx, qword ptr [rsp + 0x30]
+00000001800f63ed: 48 83 c4 20  add      rsp, 0x20
+00000001800f63f1: 5f  pop      rdi
+00000001800f63f2: c3  ret

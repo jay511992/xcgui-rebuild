@@ -1,0 +1,7 @@
+#include <windows.h>
+101 PNG "pixels.png"
+102 CUSTOM_IMAGE "pixels.png"
+103 RCDATA "pixels.png"
+104 250 "pixels.png"
+105 BITMAP "pixels24.bmp"
+106 PNG "corrupt.bin"

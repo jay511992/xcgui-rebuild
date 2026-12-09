@@ -1,0 +1,222 @@
+{
+  "W00": {
+    "title": "收口已有 GDI+ 17 项",
+    "priority": "P0",
+    "count": 17,
+    "dependencies": "",
+    "families": {
+      "XDraw_": 17
+    },
+    "undocumented": 0
+  },
+  "W01": {
+    "title": "画布坐标与临时颜色 4 项",
+    "priority": "P1",
+    "count": 4,
+    "dependencies": "W00",
+    "families": {
+      "XDraw_": 4
+    },
+    "undocumented": 0
+  },
+  "W02": {
+    "title": "核心运行时、配置与事件入口",
+    "priority": "P1",
+    "count": 49,
+    "dependencies": "W00; W07 for background defaults; W05 for default resources",
+    "families": {
+      "XC_": 41,
+      "XMsg_": 2,
+      "XUI_": 6
+    },
+    "undocumented": 5
+  },
+  "W03": {
+    "title": "窗口、对话框与浮动窗口",
+    "priority": "P1",
+    "count": 109,
+    "dependencies": "W02 runtime; W07 background; W08 layout; numeric subset before W07/W08",
+    "families": {
+      "XFloatWnd_": 5,
+      "XModalWnd_": 7,
+      "XWnd_": 97
+    },
+    "undocumented": 2
+  },
+  "W04": {
+    "title": "资源目录、模板 ZIP 与 UI/XML 加载",
+    "priority": "P1",
+    "count": 49,
+    "dependencies": "W02 config; W05 resource decode; W08/W10 before creating UI; source-only slice first",
+    "families": {
+      "XC_": 27,
+      "XLayout_": 7,
+      "XRes_": 8,
+      "XTemp_": 7
+    },
+    "undocumented": 2
+  },
+  "W05": {
+    "title": "图像来源、解码与私有字体",
+    "priority": "P1",
+    "count": 81,
+    "dependencies": "W00; W04 source container slice",
+    "families": {
+      "ImgFrame_": 1,
+      "XFont_": 5,
+      "XImage_": 50,
+      "XImgSrc_": 25
+    },
+    "undocumented": 2
+  },
+  "W06": {
+    "title": "其余绘图、D2D 目标与 SVG",
+    "priority": "P1",
+    "count": 125,
+    "dependencies": "W00; W01; W05; W03 for window paint targets",
+    "families": {
+      "Draw_": 7,
+      "Svg_": 1,
+      "XDraw_": 84,
+      "XSvg_": 33
+    },
+    "undocumented": 9
+  },
+  "W07": {
+    "title": "背景对象、背景管理器与形状",
+    "priority": "P1",
+    "count": 116,
+    "dependencies": "W00; W05; W06 for advanced rendering",
+    "families": {
+      "BkObject_": 3,
+      "ShapeGroupBox_": 1,
+      "ShapeText_": 1,
+      "Shape_": 3,
+      "XBkM_": 19,
+      "XBkObj_": 26,
+      "XShapeEllipse_": 5,
+      "XShapeGif_": 3,
+      "XShapeGroupBox_": 11,
+      "XShapeLine_": 3,
+      "XShapePic_": 3,
+      "XShapeRect_": 8,
+      "XShapeText_": 10,
+      "XShape_": 20
+    },
+    "undocumented": 9
+  },
+  "W08": {
+    "title": "Widget/Ele 对象、容器与布局基础",
+    "priority": "P1",
+    "count": 158,
+    "dependencies": "W02; W03 window nucleus; W07; W04 source parser",
+    "families": {
+      "Ele_": 3,
+      "XEle_": 114,
+      "XLayoutBox_": 8,
+      "XLayoutFrame_": 7,
+      "XWidget_": 26
+    },
+    "undocumented": 3
+  },
+  "W09": {
+    "title": "数据适配器",
+    "priority": "P1",
+    "count": 119,
+    "dependencies": "W02 object lifetime",
+    "families": {
+      "XAdListView_": 37,
+      "XAdMap_": 9,
+      "XAdTable_": 48,
+      "XAdTree_": 20,
+      "XAd_": 5
+    },
+    "undocumented": 13
+  },
+  "W10": {
+    "title": "基础控件与通知",
+    "priority": "P2",
+    "count": 173,
+    "dependencies": "W03; W08; W05 resources; W02 events",
+    "families": {
+      "XBtn_": 26,
+      "XDateTime_": 12,
+      "XMonthCal_": 7,
+      "XNotifyMsg_": 10,
+      "XProgBar_": 10,
+      "XSBar_": 18,
+      "XSView_": 28,
+      "XSliderBar_": 10,
+      "XTabBar_": 26,
+      "XTextLink_": 6,
+      "XToolBar_": 11,
+      "XTrayIcon_": 9
+    },
+    "undocumented": 1
+  },
+  "W11": {
+    "title": "列表、树、组合框与表格",
+    "priority": "P2",
+    "count": 466,
+    "dependencies": "W08; W09; W10 scrolling; W04 templates",
+    "families": {
+      "Table_": 4,
+      "XComboBox_": 52,
+      "XListBox_": 77,
+      "XListView_": 81,
+      "XList_": 131,
+      "XTableUI_": 31,
+      "XTable_": 21,
+      "XTree_": 69
+    },
+    "undocumented": 63
+  },
+  "W12": {
+    "title": "编辑器、属性表与文件编辑辅助",
+    "priority": "P2",
+    "count": 212,
+    "dependencies": "W08; W10; W11 tables; W05 fonts",
+    "families": {
+      "Edit_": 3,
+      "EditorTable_": 1,
+      "XEditColor_": 3,
+      "XEditFile_": 4,
+      "XEditFolder_": 2,
+      "XEditSet_": 1,
+      "XEdit_": 100,
+      "XEditorTable_": 17,
+      "XEditor_": 59,
+      "XPGrid_": 20,
+      "XPropertyList_": 2
+    },
+    "undocumented": 93
+  },
+  "W13": {
+    "title": "菜单、工具面板与框架窗口",
+    "priority": "P2",
+    "count": 86,
+    "dependencies": "W03; W08; W10; W11",
+    "families": {
+      "XFrameWnd_": 16,
+      "XMenuBar_": 8,
+      "XMenu_": 40,
+      "XPane_": 22
+    },
+    "undocumented": 0
+  },
+  "W14": {
+    "title": "未公开桥接、CSS 与特殊导出",
+    "priority": "P3",
+    "count": 45,
+    "dependencies": "owning W02-W13 contract; ABI gate first",
+    "families": {
+      "CSS_": 4,
+      "OTHER": 16,
+      "XCSS_": 2,
+      "XDraw_": 1,
+      "get_": 11,
+      "set_": 11
+    },
+    "undocumented": 34
+  }
+}

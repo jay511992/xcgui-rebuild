@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skeleton: dispatcher 0x180221240 type 1; recursive copy 0x180005370. -->
+<head name="ignored-head" resource="@not-loaded"/>
+<xc_template_tree name="ignored-holder" resource="@not-promoted">
+  <layoutEleUI itemID="100" name="树根" text="中文 &amp; &lt; &gt; &quot; &apos; &#65; &#x1F642;" reference="@未解析图标" spacing="  a  b  ">
+    <buttonUI itemID="101" name="按钮" text="确认">
+      <elementUI itemID="102"/>
+    </buttonUI>
+    <customWidget itemID="103" resource="资源.png"/>
+    <未知标签 itemID="104" 属性="字"/>
+  </layoutEleUI>
+  <layoutEleUI itemID="999"/>
+</xc_template_tree>

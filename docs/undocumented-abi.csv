@@ -1,0 +1,14 @@
+name,return_type,parameters,x64_evidence,static_artifact
+ImgFrame_Attach,void,"HIMAGE* slot, HIMAGE image","Pinned target gate PASS; RCX writable eight-byte caller slot; RDX borrowed frame; SDK void XBkObj_SetImage direct tail-jump; raw64 equality/store and low32 lookup; Release old then clear then validate/store/AddRef new",docs/abi-evidence/image-frame-attach/entry.txt
+XC_i64tow,const wchar_t*,__int64 value,"Function signature returns WCHAR pointer; __int64 passed by value; swprintf %I64d; no struct return",decompiled/0001/0000000180017c80.cpp
+XC_fftow,const wchar_t*,double value,"Function signature double; swprintf %.2f; x64 XMM0 floating argument; no struct return",decompiled/0001/0000000180017d30.cpp
+XC_HexToColor,COLORREF,const wchar_t* text,"UTF-16 code-unit reads; explicit 32-bit masks/return in EAX; scalar COLORREF",decompiled/0003/00000001800387c0.cpp
+XC_HexToColorA,COLORREF,const char* text,"Byte string reads; explicit 32-bit masks/return in EAX; scalar COLORREF",decompiled/0003/0000000180038960.cpp
+XC_HexToDec,DWORD,const wchar_t* text,"UTF-16 input; unsigned 32-bit accumulation and scalar return",decompiled/0003/0000000180038c80.cpp
+XC_HexToDecA,DWORD,const char* text,"Byte-string input; unsigned 32-bit accumulation and scalar return",decompiled/0003/0000000180038c00.cpp
+XC_ColorToHex,const wchar_t*,COLORREF color,"32-bit COLORREF formatting into a static wide buffer; pointer return",decompiled/0003/0000000180038b50.cpp
+XC_MakeFullPath,const wchar_t*,"const wchar_t* pszDir, const wchar_t* pszFile","Two LPCWSTR args (RCX,RDX); pointer return in RAX; returns caller pointer for drive-qualified input, else PathCombineW into a function-local static MAX_PATH buffer, else static empty string",decompiled/0003/0000000180038770.cpp
+XDebug_OutputDebugStringA,void,const char* text,"One pointer argument in RCX; void return; reads the CP_ACP byte string, converts it into a 1024-wide-char buffer when the UTF-8 global is set (otherwise forwards to OutputDebugStringA)",decompiled/0005/000000018005fa00.cpp
+XDebug_OutputDebugStringW,void,const wchar_t* text,"One pointer argument in RCX; void return; manual UTF-16 to UTF-8 byte encoder into a 2048-byte buffer when the UTF-8 global is set (otherwise forwards to OutputDebugStringW)",decompiled/0005/000000018005fa80.cpp
+XDebug_Print,DWORD,"int level, const char* text","Integer level in ECX plus pointer in RDX; 32-bit DWORD return; level>=2 takes the fatal branch, which with the default (uninitialised) flags reaches exit(0) without a message box",decompiled/0005/000000018005f400.cpp
+XDebug_Set_OutputDebugString_UTF8,void,int enable,"Single 32-bit integer argument in ECX; void return; stores it into the global UTF-8 output flag",decompiled/0005/000000018005fbe0.cpp

@@ -1,0 +1,5 @@
+#pragma code_page(65001)
+#include <windows.h>
+301 RCDATA "@FONT_PRIVATE_FIXTURES@/private-witness.ttf"
+302 XCFONT "@FONT_PRIVATE_FIXTURES@/private-witness.ttf"
+303 RCDATA "@FONT_PRIVATE_FIXTURES@/bad-font.bin"

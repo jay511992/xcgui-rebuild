@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skeleton: dispatcher 0x180221240 types 4/8; paired loader 0x180221D40. -->
+<head/>
+<xc_template_list name="ignored-holder">
+  <unusedMetadata/>
+  <list_Item name="ignored-item-section">
+    <layoutEleUI itemID="400" tempExtend.start="0" text="项一">
+      <elementUI itemID="401"/>
+    </layoutEleUI>
+    <layoutEleUI itemID="410" tempExtend.count="9999" text="项二"/>
+  </list_Item>
+  <listHeader_item name="ignored-header-section">
+    <ignoredColumn/>
+    <layoutEleUI itemID="300" tempExtend.start="2" tempExtend.count="3" text="列一">
+      <buttonUI itemID="301" tempExtend.start="-5"/>
+    </layoutEleUI>
+    <layoutObject itemID="310" tempExtend.start="" tempExtend.count="-1" text="列二"/>
+  </listHeader_item>
+  <listHeader_item><layoutEleUI itemID="900"/></listHeader_item>
+</xc_template_list>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skeleton: dispatcher 0x180221240 types 16/32/48; item precedes group. -->
+<xc_template_listView>
+  <listView_item>
+    <layoutObject itemID="600" text="视项" reference="@picture.png">
+      <shapePicture itemID="601" image="@picture.png"/>
+    </layoutObject>
+  </listView_item>
+  <listView_Group>
+    <layoutEleUI itemID="500" text="分组">
+      <shapeText itemID="501" text="组文本"/>
+    </layoutEleUI>
+    <layoutEleUI itemID="599"/>
+  </listView_Group>
+</xc_template_listView>

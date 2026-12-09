@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "purpose": "Input bytes only; no backend or rendering expected values",
+  "generator": "generate_fixtures.py",
+  "entries": [
+    {
+      "name": "9x5-opaque",
+      "width": 9,
+      "height": 5,
+      "format": "BGRA8-straight-top-down",
+      "bytes": 180,
+      "alpha_values": [
+        255
+      ],
+      "columns": [
+        [
+          "ff52264a",
+          "ff635151",
+          "ff747c58",
+          "ff85a75f",
+          "ff96d266"
+        ],
+        [
+          "ff713179",
+          "ff825c80",
+          "ff938787",
+          "ffa4b28e",
+          "ffb5dd95"
+        ],
+        [
+          "ff903ca8",
+          "ffa167af",
+          "ffb292b6",
+          "ffc3bdbd",
+          "ffd4e8c4"
+        ],
+        [
+          "ffaf47d7",
+          "ffc072de",
+          "ffd19de5",
+          "ffe2c8ec",
+          "fff3f320"
+        ],
+        [
+          "ffce5233",
+          "ffdf7d3a",
+          "fff0a841",
+          "ff1ed348",
+          "ff2f1f4f"
+        ],
+        [
+          "ffed5d62",
+          "ff1b8869",
+          "ff2cb370",
+          "ff3dde77",
+          "ff4e2a7e"
+        ],
+        [
+          "ff296891",
+          "ff3a9398",
+          "ff4bbe9f",
+          "ff5ce9a6",
+          "ff6d35ad"
+        ],
+        [
+          "ff4873c0",
+          "ff599ec7",
+          "ff6ac9ce",
+          "ff7bf4d5",
+          "ff8c40dc"
+        ],
+        [
+          "ff677eef",
+          "ff78a923",
+          "ff89d42a",
+          "ff9a2031",
+          "ffab4b38"
+        ]
+      ],
+      "count3": {
+        "integer_width": 3,
+        "remainder": 0
+      }
+    },
+    {
+      "name": "9x5-alpha",
+      "width": 9,
+      "height": 5,
+      "format": "BGRA8-straight-top-down",
+      "bytes": 180,
+      "alpha_values": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "columns": [
+        [
+          "0052264a",
+          "80635151",
+          "ff747c58",
+          "4085a75f",
+          "c096d266"
+        ],
+        [
+          "40713179",
+          "c0825c80",
+          "00938787",
+          "80a4b28e",
+          "ffb5dd95"
+        ],
+        [
+          "80903ca8",
+          "ffa167af",
+          "40b292b6",
+          "c0c3bdbd",
+          "00d4e8c4"
+        ],
+        [
+          "c0af47d7",
+          "00c072de",
+          "80d19de5",
+          "ffe2c8ec",
+          "40f3f320"
+        ],
+        [
+          "ffce5233",
+          "40df7d3a",
+          "c0f0a841",
+          "001ed348",
+          "802f1f4f"
+        ],
+        [
+          "00ed5d62",
+          "801b8869",
+          "ff2cb370",
+          "403dde77",
+          "c04e2a7e"
+        ],
+        [
+          "40296891",
+          "c03a9398",
+          "004bbe9f",
+          "805ce9a6",
+          "ff6d35ad"
+        ],
+        [
+          "804873c0",
+          "ff599ec7",
+          "406ac9ce",
+          "c07bf4d5",
+          "008c40dc"
+        ],
+        [
+          "c0677eef",
+          "0078a923",
+          "8089d42a",
+          "ff9a2031",
+          "40ab4b38"
+        ]
+      ],
+      "count3": {
+        "integer_width": 3,
+        "remainder": 0
+      }
+    },
+    {
+      "name": "10x7-opaque",
+      "width": 10,
+      "height": 7,
+      "format": "BGRA8-straight-top-down",
+      "bytes": 280,
+      "alpha_values": [
+        255
+      ],
+      "columns": [
+        [
+          "ff592c63",
+          "ff6a576a",
+          "ff7b8271",
+          "ff8cad78",
+          "ff9dd87f",
+          "ffae2486",
+          "ffbf4f8d"
+        ],
+        [
+          "ff783792",
+          "ff896299",
+          "ff9a8da0",
+          "ffabb8a7",
+          "ffbce3ae",
+          "ffcd2fb5",
+          "ffde5abc"
+        ],
+        [
+          "ff9742c1",
+          "ffa86dc8",
+          "ffb998cf",
+          "ffcac3d6",
+          "ffdbeedd",
+          "ffec3ae4",
+          "ff1a65eb"
+        ],
+        [
+          "ffb64d1d",
+          "ffc77824",
+          "ffd8a32b",
+          "ffe9ce32",
+          "ff171a39",
+          "ff284540",
+          "ff397047"
+        ],
+        [
+          "ffd5584c",
+          "ffe68353",
+          "ff14ae5a",
+          "ff25d961",
+          "ff362568",
+          "ff47506f",
+          "ff587b76"
+        ],
+        [
+          "fff4637b",
+          "ff228e82",
+          "ff33b989",
+          "ff44e490",
+          "ff553097",
+          "ff665b9e",
+          "ff7786a5"
+        ],
+        [
+          "ff306eaa",
+          "ff4199b1",
+          "ff52c4b8",
+          "ff63efbf",
+          "ff743bc6",
+          "ff8566cd",
+          "ff9691d4"
+        ],
+        [
+          "ff4f79d9",
+          "ff60a4e0",
+          "ff71cfe7",
+          "ff821bee",
+          "ff934622",
+          "ffa47129",
+          "ffb59c30"
+        ],
+        [
+          "ff6e8435",
+          "ff7faf3c",
+          "ff90da43",
+          "ffa1264a",
+          "ffb25151",
+          "ffc37c58",
+          "ffd4a75f"
+        ],
+        [
+          "ff8d8f64",
+          "ff9eba6b",
+          "ffafe572",
+          "ffc03179",
+          "ffd15c80",
+          "ffe28787",
+          "fff3b28e"
+        ]
+      ],
+      "count3": {
+        "integer_width": 3,
+        "remainder": 1
+      }
+    },
+    {
+      "name": "10x7-alpha",
+      "width": 10,
+      "height": 7,
+      "format": "BGRA8-straight-top-down",
+      "bytes": 280,
+      "alpha_values": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "columns": [
+        [
+          "00592c63",
+          "806a576a",
+          "ff7b8271",
+          "408cad78",
+          "c09dd87f",
+          "00ae2486",
+          "80bf4f8d"
+        ],
+        [
+          "40783792",
+          "c0896299",
+          "009a8da0",
+          "80abb8a7",
+          "ffbce3ae",
+          "40cd2fb5",
+          "c0de5abc"
+        ],
+        [
+          "809742c1",
+          "ffa86dc8",
+          "40b998cf",
+          "c0cac3d6",
+          "00dbeedd",
+          "80ec3ae4",
+          "ff1a65eb"
+        ],
+        [
+          "c0b64d1d",
+          "00c77824",
+          "80d8a32b",
+          "ffe9ce32",
+          "40171a39",
+          "c0284540",
+          "00397047"
+        ],
+        [
+          "ffd5584c",
+          "40e68353",
+          "c014ae5a",
+          "0025d961",
+          "80362568",
+          "ff47506f",
+          "40587b76"
+        ],
+        [
+          "00f4637b",
+          "80228e82",
+          "ff33b989",
+          "4044e490",
+          "c0553097",
+          "00665b9e",
+          "807786a5"
+        ],
+        [
+          "40306eaa",
+          "c04199b1",
+          "0052c4b8",
+          "8063efbf",
+          "ff743bc6",
+          "408566cd",
+          "c09691d4"
+        ],
+        [
+          "804f79d9",
+          "ff60a4e0",
+          "4071cfe7",
+          "c0821bee",
+          "00934622",
+          "80a47129",
+          "ffb59c30"
+        ],
+        [
+          "c06e8435",
+          "007faf3c",
+          "8090da43",
+          "ffa1264a",
+          "40b25151",
+          "c0c37c58",
+          "00d4a75f"
+        ],
+        [
+          "ff8d8f64",
+          "409eba6b",
+          "c0afe572",
+          "00c03179",
+          "80d15c80",
+          "ffe28787",
+          "40f3b28e"
+        ]
+      ],
+      "count3": {
+        "integer_width": 3,
+        "remainder": 1
+      }
+    }
+  ],
+  "runtime_observed": false,
+  "gui_dbwin": "main",
+  "native_initialization": false
+}

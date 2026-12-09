@@ -1,0 +1,66 @@
+{
+  "gdi": {
+    "rect": [
+      "OBS|source-rect-0|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=0|pixels=ff123456,8000ff00,400000ff,00000000,ffffa500,803f1f0f,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|source-rect-1|created=1|size=2,2|format=2498570|bitmap=0|converter=0|refs=0|pixels=8000ff00,400000ff,ffffa500,803f1f0f,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|source-rect-2|created=1|size=1,1|format=2498570|bitmap=0|converter=0|refs=0|pixels=00000000,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|source-rect-3|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=0|pixels=00000000,ff123456,8000ff00,00000000,00000000,ffffa500,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|source-rect-4|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=0|pixels=803f1f0f,00000000,00000000,00000000,00000000,00000000,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|source-rect-5|created=1|size=2,2|format=2498570|bitmap=0|converter=0|refs=0|pixels=00000000,00000000,00000000,00000000,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|source-rect-6|created=0",
+      "OBS|source-rect-7|created=0",
+      "OBS|source-rect-8|created=0",
+      "OBS|source-empty|created=0",
+      "OBS|frame-rect-0|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=1|pixels=ff123456,8000ff00,400000ff,00000000,ffffa500,803f1f0f,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|frame-rect-1|created=1|size=2,2|format=2498570|bitmap=0|converter=0|refs=1|pixels=8000ff00,400000ff,ffffa500,803f1f0f,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|frame-rect-2|created=1|size=1,1|format=2498570|bitmap=0|converter=0|refs=1|pixels=00000000,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|frame-rect-3|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=1|pixels=00000000,ff123456,8000ff00,00000000,00000000,ffffa500,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|frame-rect-4|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=1|pixels=803f1f0f,00000000,00000000,00000000,00000000,00000000,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|frame-rect-5|created=1|size=2,2|format=2498570|bitmap=0|converter=0|refs=1|pixels=00000000,00000000,00000000,00000000,|file=4ece,5185,5b58,52a0,8f7d,",
+      "OBS|frame-rect-6|created=0",
+      "OBS|frame-rect-7|created=0",
+      "OBS|frame-rect-8|created=0",
+      "OBS|frame-empty|created=0"
+    ],
+    "clone": [
+      "OBS|source-clone-0|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=0|pixels=ff123456,8000ff00,400000ff,00112233,ffffa500,80402010,|file=NULL",
+      "OBS|source-clone-1|created=1|size=3,2|format=139273|bitmap=0|converter=0|refs=0|pixels=ff123456,ff00ff00,ff0000ff,ff112233,ffffa500,ff402010,|file=NULL",
+      "OBS|source-clone-2|created=1|size=3,2|format=137224|bitmap=0|converter=0|refs=0|pixels=ff123456,ff00ff00,ff0000ff,ff112233,ffffa500,ff402010,|file=NULL",
+      "OBS|frame-clone-0|created=1|size=3,2|format=2498570|bitmap=0|converter=0|refs=1|pixels=ff123456,8000ff00,400000ff,00112233,ffffa500,80402010,|file=NULL",
+      "OBS|frame-clone-1|created=1|size=3,2|format=139273|bitmap=0|converter=0|refs=1|pixels=ff123456,ff00ff00,ff0000ff,ff112233,ffffa500,ff402010,|file=NULL",
+      "OBS|frame-clone-2|created=1|size=3,2|format=137224|bitmap=0|converter=0|refs=1|pixels=ff123456,ff00ff00,ff0000ff,ff112233,ffffa500,ff402010,|file=NULL"
+    ]
+  },
+  "d2d": {
+    "rect": [
+      "OBS|source-rect-0|created=1|size=3,2|format=1|bitmap=1|converter=0|refs=0|pixels=ff123456,80008000,40000040,00000000,ffffa500,80201008,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|source-rect-1|created=1|size=2,2|format=1|bitmap=1|converter=0|refs=0|pixels=80008000,40000040,ffffa500,80201008,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|source-rect-2|created=1|size=1,1|format=1|bitmap=1|converter=0|refs=0|pixels=00000000,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|source-rect-3|created=1|size=2,2|format=1|bitmap=1|converter=0|refs=0|pixels=ff123456,80008000,00000000,ffffa500,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|source-rect-4|created=1|size=1,1|format=1|bitmap=1|converter=0|refs=0|pixels=80201008,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|source-rect-5|created=0",
+      "OBS|source-rect-6|created=0",
+      "OBS|source-rect-7|created=0",
+      "OBS|source-rect-8|created=0",
+      "OBS|source-empty|created=0",
+      "OBS|frame-rect-0|created=1|size=3,2|format=1|bitmap=1|converter=0|refs=1|pixels=ff123456,80008000,40000040,00000000,ffffa500,80201008,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|frame-rect-1|created=1|size=2,2|format=1|bitmap=1|converter=0|refs=1|pixels=80008000,40000040,ffffa500,80201008,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|frame-rect-2|created=1|size=1,1|format=1|bitmap=1|converter=0|refs=1|pixels=00000000,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|frame-rect-3|created=1|size=2,2|format=1|bitmap=1|converter=0|refs=1|pixels=ff123456,80008000,00000000,ffffa500,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|frame-rect-4|created=1|size=1,1|format=1|bitmap=1|converter=0|refs=1|pixels=80201008,|file=4ece,5185,5b58,52a0,8f7d,003a,",
+      "OBS|frame-rect-5|created=0",
+      "OBS|frame-rect-6|created=0",
+      "OBS|frame-rect-7|created=0",
+      "OBS|frame-rect-8|created=0",
+      "OBS|frame-empty|created=0"
+    ],
+    "clone": [
+      "OBS|source-clone-0|created=0",
+      "OBS|source-clone-1|created=0",
+      "OBS|source-clone-2|created=0",
+      "OBS|frame-clone-0|created=0",
+      "OBS|frame-clone-1|created=0",
+      "OBS|frame-clone-2|created=0"
+    ]
+  }
+}
