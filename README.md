@@ -80,7 +80,7 @@ exit $LASTEXITCODE
 
 
 
-严格全库门禁独立运行：`python -B .\xcgui_rebuild\tools\check_full_exports.py --dll .\xcgui_rebuild\dist\x64\XCGUI_rebuilt.dll`。本次结果仍为 `names=193/2006, slots=193/2006, missing=1813, extra=0, original-ordinal mismatches=193`，退出 1。
+严格全库门禁独立运行：用 `tools\check_full_exports.py` 对构建产物执行导出检查。本次结果仍为 `names=193/2006, slots=193/2006, missing=1813, extra=0, original-ordinal mismatches=193`，退出 1。
 
 
 
@@ -104,7 +104,7 @@ exit $LASTEXITCODE
 
 
 
-`dist/x64/` 共 **28 件**：DLL 与匹配 LIB、三份公共头、**17 个正常测试 EXE**（包括新增 `xcgui_draw_gdi_test.exe`）、一个动态卸载 EXE、一个插件夹具 DLL、四份 XML 样本。17 个正常测试导入新 DLL；动态卸载测试无静态新库导入。全量公共头中的声明不代表未实现 API 已导出。[正式报告的逐文件哈希表](docs/VERIFICATION-193.md)与[产物清单](.scratch/xcgui-510b546b/evidence/release-193-reconciliation.json)对应实际交付，不以早期 backend／QA scratch 产物替代。
+`dist/x64/` 共 **28 件**：动态库与匹配导入库、三份公共头、**17 个正常测试 EXE**（包括新增 `xcgui_draw_gdi_test.exe`）、一个动态卸载 EXE、一个插件夹具动态库、四份 XML 样本。17 个正常测试导入新动态库；动态卸载测试无静态新库导入。全量公共头中的声明不代表未实现 API 已导出。[正式报告的逐文件哈希表](docs/VERIFICATION-193.md)与[产物清单](.scratch/xcgui-510b546b/evidence/release-193-reconciliation.json)对应实际交付，不以早期 backend／QA scratch 产物替代。
 
 
 
@@ -156,11 +156,12 @@ exit $LASTEXITCODE
 
 
 
-## 上一批：Direct2D 后端查询与插件 DLL 加载器（5 项）
+## 上一批：Direct2D 后端查询与插件动态库加载器（5 项）
+
+`XC_GetD2dFactory`、`XC_GetWicFactory`、`XC_GetDWriteFactory` 返回 `XInitXCGUI` 真正创建的 `ID2D1Factory`／`IWICImagingFactory`／`IDWriteFactory`，`XC_IsEnableD2D` 返回后端标志（参考实现全局状态 `+704`，由初始化写入）；四者与参考实现一样不加锁，初始化前全为 0。加载器接口执行 `LoadLibraryW`，命中导出 `void(void)` 调用插件入口点，再返回模块句柄。
 
 
 
-`XC_GetD2dFactory`、`XC_GetWicFactory`、`XC_GetDWriteFactory` 返回 `XInitXCGUI` 真正创建的 `ID2D1Factory`／`IWICImagingFactory`／`IDWriteFactory`，`XC_IsEnableD2D` 返回后端标志（参考实现全局状态 `+704`，由初始化写入）；四者与参考实现一样不加锁，初始化前全为 0。`XC_LoadDll` 执行 `LoadLibraryW`，命中 `LoadDll` 导出即以 `void(void)` 调用插件入口点，再返回模块句柄。
 
 
 
@@ -432,11 +433,11 @@ Ex12 仅解释顶层列的非空 `tempExtend.start`，按十进制前缀转换�
 
 
 
-- 使用全量 [公共头](<.\include\xcgui_rebuild.h>) 并链接新生成的 `XCGUI_rebuilt.lib`；不要同时包含官方 `module_xcgui.h`，同名类型／枚举会冲突。头中未实现声明仍无法链接调用。
+- 使用全量 [公共头](<.\include\xcgui_rebuild.h>) 并链接构建产物中的导入库；不要同时包含官方 `module_xcgui.h`，同名类型／枚举会冲突。头中未实现声明仍无法链接调用。
 
 - 只向本工程传入本工程创建的句柄；不支持参考实现句柄、内部布局、虚表或分配器互操作。
 
-- Release 依赖已有的 Windows 系统 DLL 与 MSVC 2015–2022 x64 运行库；本任务不安装运行库。
+- Release 依赖已有的 Windows 系统运行库与 MSVC 2015–2022 x64 运行库；本任务不安装运行库。
 
 - [独立解析器](<.\src\temp_xml.cpp>)、[六项加载桥接](<.\src\temp_api_load.cpp>)、[XML 实际调用测试](<.\tests\temp_xml_test.cpp>)、[不变的旧测试](<.\tests\temp_api_test.cpp>)。
 
