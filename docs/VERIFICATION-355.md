@@ -14,7 +14,7 @@
 
 公共验收已闭合115项；CTest复用139项有效结果、定向补验3项，共142/142项通过。r2参考退出1与两项资源测量失败记录保留；修复只涉及两个资源测试，产品构建产物与原通过包相同。修复后重新编译测试、验证实际dist卸载并执行公共尚未运行尾段，续验期间构建输入未变。旧34个实际包场景通过。410个名称与原ordinal准确，ABI、无参考实现依赖及无转发检查通过。六模式、自然尺寸和既有图片输入回归继续通过。恢复副本位于本次验收目录的`accepted-checkpoint/`。
 
-卸载测试保留18次实际动态库加载/卸载、9次预热及原句柄和WIC引用检查；4MiB增长上限改为约束HeapWalk统计的活跃堆分配，PrivateUsage与空闲堆字节逐轮记录为诊断。纯系统D3D11设备创建/释放也能触发旧的进程总commit超限，因此不再把该数值直接归因为本库泄漏；驱动和非堆内存上限未验证。copy资源检查在fixture同步完成GDI+通知初始化后，对process/GDI/USER句柄保持精确等值。真实DC增减、额外8MiB活跃堆分配及WIC额外引用的拒错证据见[资源测试修复](../.scratch/repair-20261204/image-adaptive-inputs/public-ctest-repair/report.md)。
+卸载测试保留18次实际动态库加载/卸载、9次预热及原句柄和WIC引用检查；4MiB增长上限改为约束HeapWalk统计的活跃堆分配，PrivateUsage与空闲堆字节逐轮记录为诊断。纯系统D3D11设备创建/释放也能触发旧的进程总commit超限，因此不再把该数值直接归因为本库泄漏；驱动和非堆内存上限未验证。copy资源检查在fixture同步完成GDI+通知初始化后，对process/GDI/USER句柄保持精确等值。真实DC增减、额外8MiB活跃堆分配及WIC额外引用的拒错证据见资源测试修复。
 
 ## 未验证与真实环境验收清单
 
@@ -30,4 +30,4 @@
 
 默认模板折叠按钮背景仍有GDI761/WIC24个历史灰阶差异，44个ListView支撑及11个Table绑定/销毁入口继续待补。严格全库门禁退出1：`missing=1596; extra=0; export-ordinal mismatches=0`；当前包为已验收子集。
 
-[正式收据](../.scratch/repair-20261204/release-355-image-adaptive-inputs-r2/receipt.json) · [包消费者](../.scratch/repair-20261204/release-355-image-adaptive-inputs-r2/image-adaptive-inputs-public-evidence/package-receipt.json) · [独立审查](../.scratch/repair-20261204/review-image-adaptive-inputs/report.md) · [完整候选证据](../.scratch/repair-20261204/image-adaptive-inputs/report.md) · [续作检查点](../.scratch/repair-20261204/progress.md)
+正式收据 · 包消费者 · 独立审查 · 完整候选证据 · 续作检查点

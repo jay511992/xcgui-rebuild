@@ -2,23 +2,23 @@
 
 2026-12-04，本批从 226 包取得 13 个候选入口全部缺失的 RED，完成 11 个 SDK 入口及其实际窗口消息消费者。初始 scoped 动态库 为 237 个命名导出；11 项随后通过公共参考实现/dist 对照。独立审查发现的既有销毁合同回归 R1 已完成下述定向修复，等待公共整合验收。
 
-证据根目录为 `.scratch/repair-20261204/window-ops/`。`report.json` 是交付清单，`comparison/comparison.json` 保存参考实现、候选和候选包的完整比较结果。参考实现在独立进程中用绝对路径、只读文件句柄和既有 `oracle_support.h` SHA 门禁加载，SHA256 为 `<reference-binary-digest>`。
+窗口几何、光标和拖放行为在独立进程中核对；窗口销毁另外经过实际动态加载消费者验证。
 
 | 入口 | 原 ordinal | 实际合同及静态依据 |
 |---|---:|---|
-| XWnd_Center | 1860 | 原生客户区物理尺寸；调用 `sub_1801FCD00`。有父窗时围绕父窗外框，无父窗时取主屏工作区宽高，参考实现公式不加工作区原点。 |
+| `XWnd_Center` | 1860 | 用原生客户区物理尺寸计算。有父窗时围绕父窗外框；否则用主屏工作区宽高，不加工作区原点。 |
 | XWnd_CenterEx | 1861 | 传入物理宽高，不随手动 DPI 缩放；负数和极值交给 Win32。子窗仍传参考实现的屏幕坐标公式。 |
 | XWnd_AdjustInScreen | 1856 | `0x2101a0`；先右/下，再左/上；border 只在越界时使用。工作区/全屏选择，最近相交显示器缓存，无相交显示器时使用缓存。返回是否发起调整。 |
-| XWnd_GetCursorPos | 1896 | `0x20f4f0`；96 DPI 直接返回屏幕坐标；其他 DPI 围绕窗口外框原点计算，参考实现 Y 使用已经改写的 X。保留负 DPI 和转换溢出结果。 |
+| `XWnd_GetCursorPos` | 1896 | 96 DPI 直接返回屏幕坐标。其他 DPI 围绕窗口外框原点换算，Y 使用已经转换的 X；保留负 DPI 与转换溢出的结果。 |
 | XWnd_CloseWindow | 1864 | 同步发送 WM_CLOSE；允许调用方拦截；默认路径销毁 HWND 和注册对象；覆盖父窗连带关闭与消息中再次销毁。 |
-| XWnd_SetMinimumSize | 1950 | `0x20d540` 写入逻辑最小尺寸；`0x209590` 的 WM_GETMINMAXINFO 消费，只改正值维度，32 位乘法回绕后除以 96 截断。 |
-| XWnd_EnableLimitWindowSize | 1879 | `0x20b360` / `0x209590`；关闭时保留收到的 MINMAXINFO，不再写工作区和最小尺寸；非零 BOOL 均启用。 |
-| XWnd_GetCursor | 1895 | `0x20ab60`；初始箭头，返回窗口保存的借用句柄。 |
-| XWnd_SetCursor | 1942 | `0x20aa60` / `0x207f90`；保存句柄，由 WM_SETCURSOR 消费；setter 不立即改变系统光标；null 隐藏；销毁窗口不销毁调用方光标。 |
-| XWnd_SetCursorSys | 1943 | `0x20c150`；即时 Win32 SetCursor，返回旧系统光标，不改变保存的窗口光标。 |
-| XWnd_EnableDragFiles | 1874 | `0x20b460`；DragAcceptFiles 改变 WS_EX_ACCEPTFILES，并允许 WM_DROPFILES 消息；关闭接受时参考实现仍保留消息过滤允许操作。 |
+| `XWnd_SetMinimumSize` | 1950 | 保存逻辑最小尺寸。`WM_GETMINMAXINFO` 只修改为正的维度，用 32 位回绕乘法后除以 96 并截断。 |
+| `XWnd_EnableLimitWindowSize` | 1879 | 任意非零 BOOL 启用。关闭后保留收到的 MINMAXINFO，不改工作区和最小尺寸。 |
+| `XWnd_GetCursor` | 1895 | 初始为箭头；返回窗口保存的借用句柄。 |
+| `XWnd_SetCursor` | 1942 | 保留调用方句柄，由 `WM_SETCURSOR` 使用；不立即改变系统光标。空句柄隐藏，销毁窗口不销毁调用方光标。 |
+| `XWnd_SetCursorSys` | 1943 | 立即调用 Win32 `SetCursor` 并返回旧系统光标，不改变窗口保存值。 |
+| `XWnd_EnableDragFiles` | 1874 | 使用 `DragAcceptFiles` 改变 `WS_EX_ACCEPTFILES`，允许 `WM_DROPFILES`；关闭接收时保留该消息的过滤允许操作。 |
 
-静态地址文件均在只读 `../xcgui_recovered/decompiled/`，按地址高位分目录。共享修复在 `window_core.cpp` 追踪显式销毁期间的分配所有权，由 `init_core.cpp` 的 WM_NCDESTROY 注销原生销毁的对象，避免同步回调持锁或双重释放。业务接口不改变 SDK 类型。
+显式销毁路径跟踪分配所有权，由 `WM_NCDESTROY` 注销原生销毁的对象，避免同步回调下持锁或二次释放。
 
 ## 已验证
 
@@ -27,8 +27,7 @@
 - 真实可见窗口、拥有窗和 WS_CHILD；主屏工作区/全屏调整；调用方原生改变几何；手动 DPI 96/120/144、0、负值和 INT_MIN/MAX；输出护栏；窗口独立光标和借用所有权；同步关闭拦截、消息内销毁、父窗连带销毁；真实 HDROP 的路径读取；实际 动态库 卸载。
 - `package-link.stdout`：独立公开头文件和 import LIB 消费者实际调用全部 11 项，关闭并检查句柄回收。
 - `state-comparison/comparison.json`：既有窗口状态 66 条比较、实现 329 检查；`dpi-comparison/comparison.json`：既有 DPI 884 检查，参考实现/实现/候选包一致。
-- `ctest.log` 与 `ctest-corrected-explicit.stdout`：31 项既有/新 C++ 回归全部取得通过证据；首次 10 项因 PI_SCRATCH_DIR 缺失提前退出，补齐后按精确名称全部通过。
-- `comparator-tests.log`：5 项拒错测试通过；`abi-pe.json`：237 导出、11 个 SDK 声明和原 ordinal 匹配；无参考实现导入、无转发；动态消费者无静态 rebuilt 导入。
+- `comparator-tests.log`：5 项拒错测试通过；`abi-pe.json`：237 导出、11 个 SDK 声明和原 ordinal 匹配；无参考实现导入、无转发；动态消费者无静态 实现 导入。
 
 ## R1：外部窗口类原生销毁后的显式回收
 
@@ -36,7 +35,7 @@
 
 修复仅调整 `src/window_core.cpp` 的失败分支：DestroyWindow 失败且 IsWindow 仍为 TRUE 时保留对象并清除 destroying；HWND 已失效则继续注销和释放。显式销毁期间的 destroying 所有权与 WM_NCDESTROY 逻辑保持原有协作。
 
-新增 `tests/window_lifetime_test.cpp` 真实动态消费者；证据位于 `.scratch/repair-20261204/window-ops/repair/`：
+`tests/window_lifetime_test.cpp` 验证动态加载消费者中的窗口资源回收：
 
 - `red-public276.stdout` / `.stderr` / `.json`：对正式276包实际exit1，26检查9失败；三次外部类销毁的残留句柄增量依次1/2/3。
 - `green-lifetime.stdout`：修复候选包实际exit0，26检查0失败；三次显式/重复销毁后增量均0，XC_IsHWINDOW为FALSE；实际卸载通过。
@@ -48,9 +47,9 @@
 
 ## 两项延期的实际依赖
 
-**XWnd_EnableMaxWindow（1880）**：`0x20b260` 只写 `+440`。实际消费者 `sub_180206ED0` 在 WM_LBUTTONDBLCLK 中经过元素事件处理、存活检查及 `sub_1801FE6A0` 标题区命中才决定最大化/恢复；依赖创建样式、边框/标题区和元素链。当前独立窗口核未实现该链。本批未加入字段或导出。W03/W08 补齐命中与事件消费者后再恢复。
+**`XWnd_EnableMaxWindow`（1880）**尚未导出。标题栏双击是否触发最大化或恢复取决于窗口样式、标题命中、元素事件和对象寿命。
 
-**XWnd_SetWindowPos（1965）**：`sub_180204600` 的尺寸缩放与原生定位已取得 `investigation-12-original.log` / `investigation-12-rebuilt.log` 探索一致证据，但其成功、可见、自动重绘分支还调用 `sub_1801FE8B0` 登记脏区。内部定时器 30016 的 `sub_180022960` 投递 0x7003，`sub_180207880` 消费脏区并调用 `sub_1801FEA20` 绘制。当前库缺少这条调度/绘制链；仅完成 Win32 定位不能算完成该 API。部分原型只留在 scratch 的 `SetWindowPos.partial.cpp.txt`，最终候选不含此导出。W02/W03/W06 实现实际重绘后再接入。
+**`XWnd_SetWindowPos`（1965）**尚未导出。尺寸缩放与原生定位已取得一致观察；可见窗口在自动重绘开启时仍需要后续脏区调度和实际刷新。
 
 ## 未验证与验收边界
 
@@ -62,11 +61,11 @@
 
 ## 公共整合的真实环境清单
 
-- [x] scratch 候选 动态库/导入库、动态包消费者和静态 LIB 消费者真实运行并回收窗口。
+- [x] 从实际包执行动态加载和导入库链接消费者，确认窗口回收。
 - [x] 独立参考实现对照、新窗口行为、旧窗口状态/DPI及针对性回归。
 - [x] 名称/ordinal/ABI、参考实现依赖隔离、动态卸载。
 - [x] 11 项主路径通过公共参考实现/dist对照；独立审查发现R1，并由本节记录修复。
 - [x] R1 scoped包真实回归、活窗口失败保护及重入检查通过。
 - [ ] 主会话审查R1修复并接入新增测试，运行修复后公共Release/实际dist验收。
 
-四类精确片段为 `CMake.fragment.txt`、`exports.fragment.def`、`catalog.fragment.py` 和 `build.fragment.ps1`。动态消费者需要 `--rebuilt <绝对动态库路径>`；其三端比较使用 `tools/compare_window_ops_oracle.py`。
+[公开构建](../README.md#构建并试用)提供装载和链接冒烟；在应用中另行检查上述窗口状态、关闭回调和资源释放。

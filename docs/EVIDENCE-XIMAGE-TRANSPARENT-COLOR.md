@@ -10,11 +10,11 @@
 
 GDI+自然、拉伸、adaptive九块、tile、fixed-ratio和非零边距的border六模式均消费过滤。未设边距的border保留参考实现空白控制。WIC/硬件D2D在同样调用下不做颜色过滤，符合SDK限制及参考实现实测。类型、center、scale/split、rotation和两个ModifyData入口继续沿已接受合同；本批未改变旋转模式边界。
 
-## 固定参考实现与可判别输入
+## 验收输入
 
-三个入口已通过根公共Release和实际动态库/导入库消费者验收，纳入正式**363行为/418导出/55待行为/341参考实现对照**。公共运行、实际包与恢复点见[正式363报告](VERIFICATION-363.md)。实现基线为`release-360-image-rotation-r1/receipt.json`的360/415/55/338及268构建输入。
+三个入口在 Release 和实际包消费者中通过验收。该批合计 **363 项已验收、418 项导出、55 项待补行为、341 项经过对照**，详见[验收报告](VERIFICATION-363.md)。
 
-参考实现<reference-version>仅经既有SHA-256 gate隔离加载。静态依据为`image-size-split-contract/transparent-color-contract.md`及参考实现wrapper/natural/stretch/adaptive实现。真实输入是33×21、34×23非对称BGRA，每个九宫格源块都有同RGB的alpha0/128/255和单通道邻色；另有全opaque的11×9后续guard。
+两种非对称 BGRA 输入为 33×21 与 34×23；各九宫格块包含 RGB 相同、alpha 分别为 0、128、255 的样本及单通道差异样本，用来区分精确 ARGB 匹配和近似匹配。
 
 最终参考实现覆盖：78场景×GDI/WIC，六模式、96/144DPI、原点16/17、65×49 type63、旋转/等分/尺寸组合。每后端372图，总744BMP、69,638,400完整client RGB像素，由600张旧非clip和144张新clip组成。新clip实际采集2进程144图，另单scene补采3图仅替换一张缓存hover baseline，逐stage来源保留。比较固定360×260全部像素，零容差、无排除；包括picture、外部背景、相邻绘制和滚动条。保留参考实现picture与父clip，外部覆盖范围不作可见外扩承诺。
 
@@ -30,38 +30,20 @@ T1修复仅调整clip：item150×100纵向排main101→peer102→guard103，cut�
 
 `ImageDrawState`保存独立enable与ARGB；`GetImageDrawState → PaintPicture → DrawImageModes`直接消费。GDI各绘制分支共用局部RAII `ImageAttributes`，设置原生remap到`0x00ffffff`，保留原WrapMode与坐标/取整/clip次序。私有`DrawNaturalImage`也接入同一属性，旧调用默认禁用。D2D不创建或使用remap。没有源像素预处理或软件fallback。
 
-测试EXE仅在链接时拦截真实GDI+属性API，正常调用仍转到系统gdiplus.dll。direct natural及六mode×两DPI×create/remap共28故障case全部命中：失败前后像素不变，clip/map恢复，后续成功绘制与正常filtered逐RGB一致，65次属性创建/65次销毁。实际保留一个属性对象的泄漏正对照被检测，释放后计数恢复。生产动态库不含故障hook。
+测试程序在链接时拦截 GDI+ 属性 API。直接自然绘制和六种模式在两种 DPI 下的创建或颜色映射故障共 28 个场景，全部命中：失败前后像素不变，裁剪和坐标映射恢复，后续绘制的 RGB 与正常过滤一致，65 次创建与 65 次销毁配对。故意保留一个属性对象的对照被检出，释放后计数恢复。发布库不含测试拦截器。
 
 独立state-only负对照动态库保留三个setter、ABI和所有权，仅关闭native remap。它通过1,277项状态检查，却在35/67张adaptive截图、34,883像素上被完整RGB比较拒绝。真实过滤是接受条件。
 
-## 可复核证据
+## 验收结果
 
-以下路径均相对本批`.scratch/repair-20261204/image-transparent-color/`：
-
-| 内容 | 证据 |
-| --- | --- |
-| 正式根公共Release | [正式报告](VERIFICATION-363.md)：130/130步骤、195/195CTest；24个完整新suite进程、1488BMP、139,276,800完整RGB像素零差异、12次动态卸载 |
-| 最终参考实现覆盖/逐stage来源 | `evidence/t1-final-original-freeze.json`、`evidence/t1-final-original-provenance.json` |
-| 最终输入源码/真实右裁与guard | `evidence/t1-final-source/`、`evidence/t1-final-input-audit.json`：24组通过 |
-| 当前候选定向验证 | `evidence/t1-candidate-final.json`：4进程、277BMP、25,927,200像素零差异、4卸载；含两clip及GDI mode2/WIC mode5完整suite |
-| 实际包clip增量 | `evidence/t1-package-r1/package-receipt.json`：2新编消费者、4进程、288BMP、26,956,800像素零差异、2动态卸载 |
-| 透明色最终包覆盖集 | `evidence/t1-package-coverage.json`：1,200旧非clip+288新clip=1,488BMP、139,276,800像素零差异；逐stage RGB/OBS与来源，不作为24个新完整suite进程 |
-| 当前消费者/包直接字节绑定 | `evidence/t1-final-bindings.json`、`changed-files.json` |
-| 六模式实际包回归 | `evidence/package-modes-r1/package-receipt.json`：20进程、388BMP、32,984,500像素零差异、10卸载 |
-| center/natural实际包回归 | `evidence/package-center-r1/package-receipt.json`：6进程、212BMP、4卸载，既有固定sample的`raster_differences={}` |
-| 新属性故障/正对照 | `evidence/native-failure-r1.stdout.log`、`evidence/state-only-negative-control.json` |
-| 回归与运行器修正 | `evidence/affected-ctest-r1.LastTest.log`、`evidence/adaptive-comparator-environment-r2.LastTest.log` |
-| ABI/台账/导出检查 | `evidence/offline-abi-coverage.json`，418签名和原ordinal、56测试通过 |
-| 环境/全部命令 | `evidence/environment.json`、`evidence/validation-index.json` |
-
-受影响126项CTest以125首轮通过加1补验闭合；唯一首轮失败是运行器漏设`PI_SCRATCH_DIR`，修正运行环境后旧adaptive比较器通过。T1当前比较器24方法通过，保留原16项并增加旧横排guard、不可见像素、无真实裁剪、无匹配色/无正对照、后绘制guard黑灰白污染等拒错。旧12模式与16方法证据是修复前结果，当前变动由新clip、两完整suite和24方法补验。
+- [正式 Release](VERIFICATION-363.md)：130 个步骤、195 项 CTest 均通过；24 个完整实包进程产生 1,488 张 BMP，139,276,800 个 RGB 像素无差异，确认 12 次动态卸载。418 个接口的签名和序号通过核验，相关工具测试共 56 项通过。
+- 裁剪与相邻绘制检查通过 24 组。定向绘制验证共 4 个进程、277 张 BMP、25,927,200 个像素无差异、4 次卸载；实包裁剪补验共 2 个新编消费者、4 个进程、288 张 BMP、26,956,800 个像素无差异、2 次卸载。汇总的 1,200 张未裁剪画布和 288 张裁剪画布不另计为完整实包进程。
+- 六模式实包回归通过 20 个进程、388 张 BMP、32,984,500 个像素无差异、10 次卸载。居中与自然绘制回归通过 6 个进程、212 张 BMP、4 次卸载，固定采样点无差异。
 
 参考实现初版WIC头部悬停5712像素、T1 r3 GDI单张缓存hover的参考图和修正收据均保留，当前probe移出鼠标后清窗口hover。T1 full-suite期望聚合曾写入10个缺席API的零调用项，导致合法运行被拒；修正为缺席，原RGB/OBS/checks未改，已保存进程离线复核，无需重跑。
 
-**已知未修复边界：** T1 r2的item150×110/cut48×140暴露既有ListView垂直滑块尺寸差，GDI cut96每图840、cut144每图1890像素由原`bebebe`变为候`e6e6e6`。诊断`evidence/t1-candidate-r1-diagnose.json`保留24张cut反例。r3仅将item高改为100以取消垂直滚动需求，同时保持真实右裁和可见guard；生产及动态库未改。该反例归主跟进的ListView/滚动条后继项，仍在55项支撑行为待完整范围。旧48×60下裁/native clip恢复证据保留，不能据此宣称r2已修复。
+**已知边界：** ListView 项为 150×110、视口为 48×140 时，24 张裁剪对照图暴露了垂直滑块尺寸差。GDI+ 在 96 DPI 和 144 DPI 下每张分别有 840 和 1,890 个像素从对照的 `bebebe` 变为 `e6e6e6`。将项高改为 100 的验收场景仍验证真实右侧裁剪和相邻绘制，但不需要垂直滚动；它没有修复滑块问题。该行为仍在 55 项待补行为之内。48×60 视口的底部裁剪及裁剪状态恢复另有覆盖。
 
-## 接线与验收边界
+## 适用环境
 
-`src/exports.def`及`tests/ordinal_load_test.cpp`接942/986/987。CMake新增公开dynamic/linked消费者、native故障测试及12模式oracle+native+comparator共14测试，注册总数195。`build.ps1`打包期望JSON/BGRA并默认运行新编公开头/LIB的24个完整suite，构建目录短名`trancolor-build`。T1验证器新增显式`--clip-only`供定向修复，默认行为不变；本次短构建目录`t1pub`。主根Release已对最终fixture运行24个完整新suite，RGB/OBS/calls/ordinal全部通过。候选包在`candidate/dist/x64/`。
-
-实测环境为Windows10.0.19045 x64、MSVC19.44.35227.0、SDK10.0.26100.0、Python3.14、RTX3060Ti驱动32.0.16.1047，使用GDI+与硬件D3D11/D2D，96/144DPI。其他GPU/驱动/DPI未验；调用级alpha结论限参考实现辅助实验，未交付的XDraw图片API不计入本批。完整195项CTest及根公共Release均通过，正式363已接受。
+验收使用 Windows 10 19045 x64、MSVC 19.44、SDK 10.0.26100.0、GDI+ 与硬件 Direct2D，覆盖手动 96/144 DPI。其他显卡、驱动或 DPI 未验证；调用级 alpha 结论限于辅助实验，未交付的绘图入口不计入本批。[公开构建](../README.md#构建并试用)只验证实包装载和链接。

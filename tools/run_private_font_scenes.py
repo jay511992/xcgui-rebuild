@@ -75,14 +75,14 @@ def run_probe(executable, dll, fixtures, resource, output, backend, source, life
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('original-probe', 'candidate-probe', 'candidate-dll', 'fixtures', 'resource-module', 'evidence-dir'):
+    for name in ('reference-module', 'original-probe', 'candidate-probe', 'candidate-dll', 'fixtures', 'resource-module', 'evidence-dir'):
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
     evidence = args.evidence_dir.resolve()
     if evidence.exists(): raise ValueError('fresh scene evidence directory required')
     evidence.mkdir(parents=True)
     receipt = dict(stage='NATIVE_PAIRED_RUN', status='FAIL', cases=[])
-    original = Path(r'.\XCGUI.dll')
+    original = args.reference_module.resolve(strict=True)
     try:
         for case in scene_cases():
             backend, source, lifetime = (case[key] for key in ('backend', 'source', 'lifetime'))

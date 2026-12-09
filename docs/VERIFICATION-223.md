@@ -14,7 +14,7 @@
 
 行为差异：NULL、伪造和测试中刚销毁的XCGUI窗口句柄沿用安全返回0/FALSE，并确认不会创建线程计时器；参考实现无效句柄进入致命错误路径，这部分不计参考实现等价。
 
-未验证：跨线程并发销毁竞争、非style0窗口策略、完整 `XC_RunXCGUI`／事件注册分派、极端周期、精确计时、长时压力和其他Windows版本；后续按各自生命周期及系统支持范围验收。GetOffsetWnd仍需匹配<reference-version>的权威类型或真实getter调用方，Task6保持4/5、未公开ABI获准0/236。
+未验证：跨线程并发销毁、非 style 0 窗口策略、完整 `XC_RunXCGUI` 循环、事件注册分派、极端周期、精确计时、长时压力和其他 Windows 版本。
 
 | 公共验收 | 结果 |
 |---|---:|
@@ -32,6 +32,6 @@
 - [x] 原ordinal、名称、正式覆盖台账和保护门禁通过。
 - [ ] GetOffsetWnd类型核定、其他Task7子批和全库2006项／36组地址别名验收。
 
-[参考实现合同与实现](../.scratch/repair-20261203/task7-timers/report.md) · [独立审查](../.scratch/repair-20261203/task7-timers-review/review.md) · [审查接收](../.scratch/repair-20261203/task7-timers-review-acceptance.json) · [正式包验收](../.scratch/repair-20261203/release-223-timers/receipt.json) · [公共命令](../.scratch/repair-20261203/release-223-timers/xcgui-acceptance-steps.json) · [产物清单](../.scratch/repair-20261203/release-223-timers/artifacts.json)。
+参考实现合同与实现 · 独立审查 · 审查接收 · 正式包验收 · 公共命令 · 产物清单。
 
 前一正式包见[221项报告](VERIFICATION-221.md)。

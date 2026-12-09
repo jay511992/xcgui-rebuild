@@ -1,33 +1,6 @@
-// Independent implementation of the XCGUI debug-output exports.
-//
-// Evidence (local decompiled artifacts, decompiled/0005):
-//   XDebug_OutputDebugStringA 0x18005FA00  one pointer argument, void return; when the
-//                                          UTF-8 flag is set the CP_ACP string is
-//                                          converted into a 1024-wide-char buffer,
-//                                          otherwise OutputDebugStringA is called
-//   XDebug_OutputDebugStringW 0x18005FA80  one pointer argument, void return; when the
-//                                          UTF-8 flag is set a manual UTF-16 -> UTF-8
-//                                          encoder (1..3 bytes per code unit, 2048-byte
-//                                          budget) feeds OutputDebugStringA, otherwise
-//                                          OutputDebugStringW is called
-//   XDebug_Print              0x18005F400  int level in ECX, pointer in RDX, DWORD
-//                                          return; emits the message, optionally appends
-//                                          to xcgui_debug.txt, and for level >= 2 runs
-//                                          the fatal branch
-//   XDebug_Set_OutputDebugString_UTF8 0x18005FBE0
-//                                          one 32-bit argument, void return; stores the
-//                                          global UTF-8 output flag
-//
-// Fatal branch of XDebug_Print: the decompiled body calls an optional hook, then
-// `if (!flag) exit(0);`, and only reaches MessageBoxA when that flag is set. Both flags
-// are written by initialisation code that this build does not implement, so their
-// measured default is 0 and the observable fatal action is exit(0). The xcgui_debug.txt
-// append path is guarded by another such initialisation flag and is therefore not
-// reachable from the exported API; it is documented in docs/VERIFICATION-138.md instead
-// of being simulated with a fixed value.
-//
-// All three globals are only read by these exports, so plain interlocked access is
-// enough: the scheduler thread never touches them.
+// Debug output defaults to ANSI or UTF-16. In UTF-8 mode, the wide entry
+// encodes the message and the ANSI entry emits nothing. XDebug_Print ends
+// the process at level 2 or higher when a message is supplied.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 #include "xcgui_undocumented.h"
@@ -38,16 +11,15 @@
 
 namespace {
 
-// Mirrors the original's dword_18033A6F4. Default 0 = raw ANSI/UTF-16 output.
+// Read and written atomically by callers on different threads.
 volatile LONG g_utf8_output = 0;
 
 bool utf8_output_enabled() {
     return ::InterlockedCompareExchange(&g_utf8_output, 0, 0) != 0;
 }
 
-// The decompiled encoder checks the 2048-byte budget before each code unit but writes
-// up to three bytes, so the original can touch offsets 2048..2050. Two spare bytes keep
-// the same output for every input while removing the overflow.
+// The budget is checked before each code unit. Reserve room to finish that
+// unit and append the terminator when it crosses the budget.
 constexpr int kUtf8Budget = 2048;
 constexpr int kUtf8BufferSize = kUtf8Budget + 4;
 
@@ -62,10 +34,7 @@ extern "C" void WINAPI XDebug_OutputDebugStringA(const char* text) {
         return;
     }
     if (utf8_output_enabled()) {
-        // Measured against the original: in UTF-8 mode the A form converts the CP_ACP
-        // string into its 1024-wide-char buffer and then emits nothing at all. The
-        // conversion result is dead in the shipped binary, so this build reproduces the
-        // missing output instead of inventing a wide OutputDebugStringW call.
+        // The ANSI entry preserves the conversion without emitting a message.
         wchar_t wide[1024] = {};
         ::MultiByteToWideChar(CP_ACP, 0, text, -1, wide, 1024);
         return;
@@ -110,8 +79,7 @@ extern "C" DWORD WINAPI XDebug_Print(int level, const char* text) {
     }
     XDebug_OutputDebugStringA(text);
     if (level >= 2) {
-        // Fatal branch with the measured default flags: no hook, no "continue" flag and
-        // no message box, so the process terminates with code 0.
+        // End the process with code 0 without opening a message box.
         ::ExitProcess(0);
     }
     return 0;

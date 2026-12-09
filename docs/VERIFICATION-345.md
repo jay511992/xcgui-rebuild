@@ -28,7 +28,7 @@
 
 ## 真实环境复验清单
 
-- [x] 固定参考实现门禁后隔离运行13项数据及四种真实图片模板。
+- [x] 在独立进程运行 13 项数据入口及四种实际图片模板。
 - [x] 真实HWND截图、完整矩形、替换/清空/复用/换绑、引用和WIC跨卸载读取。
 - [x] 公共MSVC Release、113项CTest、ABI/PE/原ordinal及输入冻结。
 - [x] 实际dist 34场景与公开头/LIB新编消费者。
@@ -36,4 +36,4 @@
 - [ ] 剩余1661项逐函数验收及2006导出最终门禁。
 - [ ] 待完成控件/渲染支撑的全部绘图模式和边缘插值合同。
 
-[正式收据](../.scratch/repair-20261204/release-345-listview-images-r1/receipt.json) · [公共日志](../.scratch/repair-20261204/release-345-listview-images-r1/public-release.stdout.log) · [实际包验收](../.scratch/repair-20261204/release-345-listview-images-r1/completion-package/receipt.json) · [新编消费者](../.scratch/repair-20261204/listview-images/package-consumer/receipt.json) · [独立审查](../.scratch/repair-20261204/listview-images/review/report.md) · [唯一续作检查点](../.scratch/repair-20261204/progress.md)
+正式收据 · 公共日志 · 实际包验收 · 新编消费者 · 独立审查 · 唯一续作检查点

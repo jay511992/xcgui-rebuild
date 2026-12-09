@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import struct
 
@@ -189,10 +190,11 @@ def sfnt(tables: dict[bytes, bytes]) -> bytes:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', type=Path, default=Path('C:/Windows/Fonts/arial.ttf'))
+    parser.add_argument('--source', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    source = args.source.resolve(strict=True)
+    font_path = args.source if args.source is not None else Path(os.environ['SystemRoot']) / 'Fonts' / 'arial.ttf'
+    source = font_path.resolve(strict=True)
     tables = tables_from(source.read_bytes())
     original = dict(tables)
     original_names = read_names(tables[b'name'])

@@ -45,7 +45,7 @@ struct ease_entry { const char* name; ease_fn fn; };
 int wmain() {
 #ifdef XCGUI_ORIGINAL_ORACLE
     if (!absent(L"XCGUI_rebuilt.dll")) { return 3; }
-    HMODULE module = LoadLibraryW(L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll");
+    HMODULE module = LoadLibraryW(XCGUI_ORIGINAL_DLL_PATH);
     if (!module) { return 4; }
 #else
     if (!absent(L"XCGUI.dll")) { return 3; }

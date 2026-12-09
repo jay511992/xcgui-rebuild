@@ -1,7 +1,4 @@
-﻿// Public ABI for the independently rebuilt XCGUI template subset.
-// Prototypes mirror module_xcgui.h for the 16 phase-1 and 6 XML-loading APIs.
-// This header intentionally contains no original XCGUI.dll dependency or
-// implementation detail.
+﻿// Public declarations for template objects and XML loading.
 #ifndef XCGUI_REBUILD_TEMP_H
 #define XCGUI_REBUILD_TEMP_H
 

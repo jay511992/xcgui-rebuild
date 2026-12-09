@@ -2,11 +2,11 @@
 
 当前公共包验收 **360/2006 个行为入口，剩余1646项行为未完成**。PE导出415项，其中55项仍待补完整行为，另有1591项尚未导出。公共Release 129/129步骤、181/181 CTest通过；实际dist 34场景及旋转新编消费者通过，原ordinal零差异。
 
-`float WINAPI XImage_SetRotateAngle(HIMAGE, float)@983` 已纳入 [dist/x64](../dist/x64/) 的动态库、LIB和公共头。它返回先前角度，保存frame独立状态，真实绘制遵循各后端参考实现路径。完整2006项实现继续进行。
+`float WINAPI XImage_SetRotateAngle(HIMAGE, float)` 的导出序号为 983。它返回先前角度，在图片帧上独立保存新角度；绘制规则随后端和模式而异。
 
 ## 旋转行为按实际调用路径保留
 
-GDI六种图片模式均消费旋转角。type63的D2D模式0、2、3、5消费角度；模式1、4的installed stretch/fixed-ratio路径按参考实现保持不旋转。显式源/目标矩形绘制是另一调用路径，不能据此扩大mode1/4的结论。机器分支与参考实现完整像素依据见[独立输入审查](../.scratch/repair-20261204/review-image-rotation/input-review-r3.md)。
+GDI六种图片模式均消费旋转角。type63的D2D模式0、2、3、5消费角度；模式1、4的installed stretch/fixed-ratio路径按参考实现保持不旋转。显式源/目标矩形绘制是另一调用路径，不能据此扩大mode1/4的结论。机器分支与参考实现完整像素依据见独立输入审查。
 
 角度不取模或归一化。参考实现GDI模式1/2的360°与0°仍分别有4/20个像素差异。自然绘制的中心使用frame有效尺寸，adaptive中心保留各后端取整规则；ScaleSize、SplitEqual及两个ModifyData后的绘制均纳入固定场景。
 
@@ -27,7 +27,7 @@ type63参考实现自身启用picture clip。验收检查完整客户区，包�
 
 旧值返回按float位模式检查，包括正负0、90、−45、360、22.5、正负Inf、qNaN payload与FLT_MAX。非有限值只用于状态检查，进入窗口绘制前恢复有限角。source/native像素、两frame独立状态及有效尺寸继续保持各自含义。
 
-此前22个像素反例的尺寸/等分矩阵继续通过根实际包回归：1028进程、1804BMP、154,992,152个固定范围RGB像素零差异、514次动态卸载。旧六模式、adaptive、ExtractIcon、center/natural及原34场景smoke一并通过；详细收据由[本次正式验收记录](../.scratch/repair-20261204/release-360-image-rotation-r1/receipt.json)绑定。
+此前22个像素反例的尺寸/等分矩阵继续通过根实际包回归：1028进程、1804BMP、154,992,152个固定范围RGB像素零差异、514次动态卸载。旧六模式、adaptive、ExtractIcon、center/natural及原34场景smoke一并通过；详细收据由本次正式验收记录绑定。
 
 ## 采样与共享控件修正
 
@@ -47,10 +47,3 @@ type63参考实现自身启用picture clip。验收检查完整客户区，包�
 非有限/FLT_MAX角度的窗口绘制、任意外部非单位world transform、GDI+变换API自身故障注入、其它Windows/显示驱动和自动跨屏DPI切换未验证；状态位模式及installed相邻图片证据分别只证明状态保存和本调用链恢复。实际分配失败已覆盖GDI画布与D2D两个C++分配点的回收和后续成功绘制。
 
 44个ListView支撑入口与11个Table绑定/销毁入口仍待完整行为。严格全库门禁退出1：1591项尚未导出、1646项行为待完成，extra=0、export-ordinal mismatches=0。
-
-## 收据与恢复位置
-
-- [公共步骤及退出码](../.scratch/repair-20261204/release-360-image-rotation-r1/xcgui-acceptance-steps.json)、[公共运行摘要](../.scratch/repair-20261204/release-360-image-rotation-r1/summary.json)、[正式验收收据](../.scratch/repair-20261204/release-360-image-rotation-r1/receipt.json)。
-- [独立最终审查](../.scratch/repair-20261204/review-image-rotation/report.md)、[采用记录](../.scratch/repair-20261204/image-rotation-integration/adopted.json)。
-- [正式源码与实际包恢复点](../.scratch/repair-20261204/release-360-image-rotation-r1/accepted-checkpoint/)、[采用前备份](../.scratch/repair-20261204/image-rotation-integration/root-before/)。
-- [剩余函数](../.scratch/repair-20261204/pending-functions.csv)、[本批计划](superpowers/plans/2026-12-06-image-rotation.md)。下一批为三个透明色入口。

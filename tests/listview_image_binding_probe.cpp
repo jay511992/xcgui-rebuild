@@ -485,7 +485,7 @@ int wmain(int argc, wchar_t** argv) {
         need(path.is_absolute(), "absolute DLL path");
         std::filesystem::create_directories(c.output);
         const bool original = _wcsicmp(path.filename().c_str(), L"XCGUI.dll") == 0;
-        if (original) need(test_support::digest_file(path) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "fixed original integrity gate");
+        if (original) need(test_support::digest_file(path) == XCGUI_REFERENCE_SHA256, "fixed original integrity gate");
         need(test_support::absent(original ? L"XCGUI_rebuilt.dll" : L"XCGUI.dll"), "isolated process");
         module = LoadLibraryW(path.c_str()); need(module != nullptr, "load target");
 #define LOAD(name) p_##name.fn = reinterpret_cast<decltype(p_##name.fn)>(GetProcAddress(module, #name)); need(p_##name.fn != nullptr, "missing " #name);

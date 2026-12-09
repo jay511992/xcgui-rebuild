@@ -1,7 +1,6 @@
 {
   "cases": {
     "mutations": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\listview-contract\\p1-r0\\original.stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -246,10 +245,10 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: mutations"
     },
     "item-virtual": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\listview-contract\\p4-item-r0\\original.stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -392,10 +391,10 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: item-virtual"
     },
     "group-rebound": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\listview-contract\\p4-group-r0\\original.stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -538,10 +537,10 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: group-rebound"
     },
     "p2": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\grouped\\binding-next\\evidence\\original-p2\\stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -754,10 +753,10 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: p2"
     },
     "p3": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\grouped\\binding-next\\evidence\\original-p3\\stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -931,10 +930,10 @@
         "XWnd_GetHWND",
         "XWnd_Redraw",
         "XWnd_SetDPI"
-      ]
+      ],
+      "source": "recorded test observations: p3"
     },
     "defaults": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\grouped\\binding-next\\evidence\\original-defaults\\stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -1087,10 +1086,10 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: defaults"
     },
     "conditions": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\grouped\\binding-next\\evidence\\original-conditions-main-r0\\stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -1290,10 +1289,10 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: conditions"
     },
     "input": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\grouped\\binding-next\\evidence\\original-input-main-r0\\stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -1486,10 +1485,10 @@
         "XWnd_Redraw",
         "XWnd_SetDPI",
         "XWnd_SetFocusEle"
-      ]
+      ],
+      "source": "recorded test observations: input"
     },
     "lifetime": {
-      "source": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\repair-20261204\\grouped\\binding-next\\evidence\\original-lifetime-r0\\stdout.log",
       "records": [
         "OBS|bound|list-type=29|adapter-ref=2",
         "EVENT|create=0,-1|flag=1|layout-type=-1",
@@ -1637,7 +1636,8 @@
         "XWnd_DestroyWindow",
         "XWnd_GetHWND",
         "XWnd_Redraw"
-      ]
+      ],
+      "source": "recorded test observations: lifetime"
     }
   }
 }

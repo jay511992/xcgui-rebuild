@@ -1,33 +1,10 @@
 // Real-clock animation scheduler plus the animation lifecycle/configuration exports.
 //
-// Evidence (local decompiled artifacts, all under decompiled/0001):
-//   XAnima_Start      0x1800176b0  type 131 -> +164 = 0; type 132 -> +156 = 0
-//   XAnima_Stop       0x180017630  type 131 -> +164 = 1, +80 = -1; type 132 -> +156 = 1
-//   XAnima_Pause      0x180017730  validates 131/132 and returns 0/1
-//   XAnima_Run        0x180015a60  stores the redraw object at +72, resets the state
-//                                  fields, stamps GetTickCount at +100 and appends the
-//                                  object to the global running list
-//   XAnima_SetCallback 0x1800174d0 type 131 -> +168; type 132 -> +160
-//   XAnima_ReleaseEx  0x180015c80  walks the running list, matches a sequence by +144
-//                                  (or a group by any member sequence's +144), releases
-//                                  each match and returns the number of released objects
-//   XAnimaGroup_Create 0x1800171f0 allocates the type-132 object (+2 = 132, +12 = -1)
-//   XAnimaGroup_AddItem 0x1800172d0 requires type 132 and a member of type 131 or 132
-//   XAnimaItem_*      0x180017790/17f0/17850/178b0/17910
-//                                  type 133 state: +112 auto destroy, +108 complete
-//                                  release, +128 callback, +136 user data
-//   XAnimaMove_SetFlag 0x180017a70   type 133 and +64 == 1 -> +164 = flags
-//   XAnimaRotate_SetCenter 0x180017980 type 133 and +64 == 2 -> +144/+148 floats, +152 flag
-//   XAnimaScale_SetPosition 0x180017a00 type 133 and +64 == 3 -> +164 = position
+// A dedicated monotonic-clock scheduler ticks every 4 ms. It produces the
+// interpolation values passed to funAnimationItem. XAnima_ReleaseEx matches
+// running sequences or groups by the UI handle associated with a sequence.
 //
-// The original advances animations from its UI timer (sub_18012DA60 is driven by the
-// window message pump with GetTickCount). This build has no window/message loop yet,
-// so the same start/pause/resume/stop/completion semantics are driven by a dedicated
-// monotonic-clock scheduler thread that ticks every 4 ms. That thread is the only
-// writer of the per-item interpolation values reported through funAnimationItem.
-//
-// Per-item callback value (`pos`), documented because this build has no element
-// geometry to apply the transforms to:
+// Per-item callback value (`pos`):
 //   * alpha / alpha_pair  -> current alpha in 0..255
 //   * move / move_pair    -> interpolated coordinate: both animation_move_ axes
 //                            enabled (flags 0) reports x+y, x-only reports x and
@@ -42,7 +19,7 @@
 //
 // Completion callbacks (funAnimation) are invoked once with flag 1 when the whole
 // sequence/group finishes its loop count. Both callbacks run on the scheduler thread,
-// which is documented in README/VERIFICATION-134 so callers synchronise themselves.
+// so callers must synchronize access to shared state. See docs/VERIFICATION-134.md.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 

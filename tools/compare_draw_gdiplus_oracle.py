@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-ORIGINAL_SHA256 = "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d"
+from reference_identity import ORIGINAL_SHA256
 APIS = (
     "XDraw_SetBrushColor", "XDraw_SetLineWidth", "XDraw_SetLineWidthF",
     "XDraw_SetClipRect", "XDraw_ClearClip", "XDraw_EnableSmoothingMode",

@@ -34,6 +34,6 @@
 - [x] 独立审查、原ordinal、名称、覆盖台账与保护门禁通过。
 - [ ] GetOffsetWnd类型核定、其他Task7子批及全库2006项／36组地址别名验收。
 
-[实现与参考实现合同](../.scratch/repair-20261203/task7-window-state/report.md) · [独立审查](../.scratch/repair-20261203/task7-window-state-review/review.md) · [审查接收](../.scratch/repair-20261203/task7-window-state-review-acceptance.json) · [正式包验收](../.scratch/repair-20261203/release-226-window-state-r1/receipt.json) · [公共命令](../.scratch/repair-20261203/release-226-window-state/xcgui-acceptance-steps.json) · [补验命令](../.scratch/repair-20261203/release-226-window-state-r1/commands.json) · [产物清单](../.scratch/repair-20261203/release-226-window-state-r1/artifacts.json)。
+实现与参考实现合同 · 独立审查 · 审查接收 · 正式包验收 · 公共命令 · 补验命令 · 产物清单。
 
 前一正式包见[223项报告](VERIFICATION-223.md)。

@@ -8,6 +8,8 @@ import struct
 import sys
 import tempfile
 import unittest
+
+from recorded_fixture import require_recording
 import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
@@ -17,7 +19,7 @@ from compare_image_draw_modes import ORDINALS, validate, verify_captures
 class ImageDrawModesOracleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fixture = json.loads(Path(__file__).with_name('image_draw_modes_expected.json').read_text(encoding='utf-8'))
+        cls.fixture = json.loads(require_recording(Path(__file__).with_name('image_draw_modes_expected.json')).read_text(encoding='utf-8'))
 
     def setUp(self):
         self.case = self.fixture['cases']['gdi']['supplement']

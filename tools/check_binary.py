@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from api_catalog import ALL_APIS
-from export_contract import ExportLayout, expected_subset_layout, load_original_ordinals
+from export_contract import API_ORDINALS, ExportLayout, expected_subset_layout, load_original_ordinals
 
 EXPECTED_EXPORTS = ALL_APIS
 
@@ -244,8 +244,8 @@ def main() -> int:
     parser.add_argument("--test", type=Path, action="append", required=True)
     parser.add_argument("--load-test", type=Path, action="append", default=[], help="dynamic unload tests must NOT statically import rebuilt DLL")
     parser.add_argument("--original-exports", type=Path,
-                        default=Path(__file__).resolve().parents[2] / "xcgui_recovered" / "exports.json",
-                        help="read-only original named_entries metadata for the sparse subset contract")
+                         default=API_ORDINALS,
+                         help="API name and ordinal metadata for the sparse subset contract")
     args = parser.parse_args()
     try:
         original_ordinals = load_original_ordinals(args.original_exports)

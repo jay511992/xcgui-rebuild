@@ -1,4 +1,4 @@
-﻿// Observations for the handle table, the type queries and the animation object.
+// Observations for the handle table, the type queries and the animation object.
 //
 // Compiled twice: once resolving every export from the isolated original XCGUI.dll
 // (XCGUI_ORIGINAL_ORACLE), once against the rebuilt import library. Only
@@ -110,7 +110,7 @@ static count_fn    p_count;
 int wmain() {
 #ifdef XCGUI_ORIGINAL_ORACLE
     if (!absent(L"XCGUI_rebuilt.dll")) { return 3; }
-    HMODULE module = LoadLibraryW(L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll");
+    HMODULE module = LoadLibraryW(XCGUI_ORIGINAL_DLL_PATH);
     if (!module) { return 4; }
     auto resolve = [&](const char* name) -> void* {
         void* address = reinterpret_cast<void*>(GetProcAddress(module, name));

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
-ORIGINAL_SHA256 = "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d"
+from reference_identity import ORIGINAL_SHA256
 EXPECTED_CALLS = {"XWnd_MaxWindow": 23, "XWnd_IsMaxWindow": 33, "XWnd_SetTop": 17}
 EXPECTED_ORDINALS = {"XWnd_MaxWindow": 1926, "XWnd_IsMaxWindow": 1923, "XWnd_SetTop": 1961}
 SAFETY = "SAFETY|invalid=null,forged,stale|max=noop|top=noop|query=0"

@@ -41,4 +41,4 @@
 - [ ] 目标部署机器的显卡、系统缩放与真人前台使用。
 - [ ] 其余1653项行为及完整2006导出最终门禁。
 
-[正式收据](../.scratch/repair-20261204/release-353-image-draw-modes-r1/receipt.json) · [公共日志](../.scratch/repair-20261204/release-353-image-draw-modes-r1/public-release.stdout.log) · [包消费者](../.scratch/repair-20261204/release-353-image-draw-modes-r1/image-draw-modes-public-smoke/package-receipt.json) · [逐API证据](EVIDENCE-XIMAGE-DRAW-MODES.md) · [独立审查](../.scratch/repair-20261204/review-image-draw-modes/report.md) · [两项修复确认](../.scratch/repair-20261204/image-draw-modes-integration/review-closure.json) · [续作检查点](../.scratch/repair-20261204/progress.md)
+正式收据 · 公共日志 · 包消费者 · [逐API证据](EVIDENCE-XIMAGE-DRAW-MODES.md) · 独立审查 · 两项修复确认 · 续作检查点

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Skeleton: dispatcher 0x180221240 types 16/32/48; item precedes group. -->
+<!-- ListView templates (types 16, 32 and 48), with the item before the group. -->
 <xc_template_listView>
   <listView_item>
     <layoutObject itemID="600" text="视项" reference="@picture.png">

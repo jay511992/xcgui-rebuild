@@ -1,32 +1,8 @@
 // Independent implementation of the XCGUI animation-item exports.
 //
-// Evidence (local decompiled artifacts, all under decompiled/0001):
-//   XAnima_Alpha             0x180016850  -> shared 0x1800168d0
-//   XAnima_AlphaEx           0x180016890  -> shared 0x1800168d0
-//   XAnima_Color             0x180016a00  -> shared 0x180016a80
-//   XAnima_Delay             0x180016d90
-//   XAnima_DelayEx           0x180016ea0
-//   XAnima_Show              0x180016fc0
-//   XAnima_DestroyObjectUI   0x1800170e0
-//   XAnima_Rotate            0x1800163d0
-//
-// Every creator follows the same measured shape: the sequence handle must resolve to
-// an object whose type is 131, otherwise the original reports a debug error; on
-// success it allocates an item, appends it to the sequence's item vector
-// (sequence +120 .. +136), registers a handle and returns it.
-//
-// Measured against the isolated original DLL (sequence already at handle 1):
-//   Alpha(...)    -> handle 3, live count 3, type 133, base type -1
-//   the remaining seven creators -> handles 4..10, live count 10, all type 133
-//   every handle distinct and strictly ascending.
-//
-// The original's invalid-sequence branch funnels through XC_DebugPrintf, which
-// terminates the process in a non-interactive host (measured), so that path is
-// implemented as a safe zero return and is excluded from the oracle comparison.
-//
-// The per-kind payload (duration, alpha pair, colour, angle, show flag, ...) is
-// stored in the item, but the SDK exposes no getter for it yet, so only the created
-// structure - handle, live count, object type - is compared against the original.
+// Each creator requires a sequence handle (type 131). On success it appends
+// an item (type 133, base type -1) and registers a distinct handle. An invalid
+// sequence returns zero. Per-kind arguments are stored for the scheduler.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 
@@ -37,8 +13,7 @@
 
 namespace {
 
-// Class discriminator measured at +64 in the original item objects. The three
-// configuration exports accept exactly one of these values.
+// Each configuration setter accepts its corresponding subtype.
 int subtype_of(xcgui::ItemKind kind) {
     switch (kind) {
     case xcgui::ItemKind::move:

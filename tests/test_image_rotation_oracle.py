@@ -7,6 +7,8 @@ import struct
 import sys
 import tempfile
 import unittest
+
+from recorded_fixture import require_recording
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
@@ -16,7 +18,7 @@ from compare_image_rotation import ORDINALS, stages, validate, verify_captures
 class RotationOracleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fixture = json.loads((Path(__file__).parent/'fixtures/image_rotation_expected.json').read_text(encoding='utf-8'))
+        cls.fixture = json.loads(require_recording(Path(__file__).parent / 'fixtures/image_rotation_expected.json').read_text(encoding='utf-8'))
         cls.backend, cls.suite = 'gdi', 'mode2'
         cls.case = cls.fixture['cases'][cls.backend][cls.suite]
         cls.temp = tempfile.TemporaryDirectory(prefix='rotation-comparator-')

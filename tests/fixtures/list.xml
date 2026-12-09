@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Skeleton: dispatcher 0x180221240 types 4/8; paired loader 0x180221D40. -->
+<!-- Paired list header and item templates (types 4 and 8). -->
 <head/>
 <xc_template_list name="ignored-holder">
   <unusedMetadata/>

@@ -1,10 +1,10 @@
 # 窗口对象核（`XWnd_*`）实测规范
 
-本文件记录用隔离探针在本机参考实现 `XCGUI` 上实测到的窗口核心语义，作为下一步实现 `XWnd_*` 与 `XDraw_Create` 的依据。探针只读加载参考实现、在独立进程中运行、不进入本工程交付链；参考实现哈希仍为 `fd3e5d32…880d`。
+本文记录 Windows 窗口核心行为、调用条件及后续验收中的修正。
 
 ## 一、前置条件
 
-- 必须先 `XInitXCGUI(FALSE)`（返回 1）。窗口类 `XCGUI` 由初始化注册，其实例句柄是**调用方 exe** 的 `GetModuleHandleW(nullptr)`（反编译 `XC_RegisterWindowClassName` 确认）。
+- 必须先 `XInitXCGUI(FALSE)`（返回 1）。窗口类 `XCGUI` 由初始化注册，其实例句柄是**调用方 exe** 的 `GetModuleHandleW(nullptr)`（内部分析 `XC_RegisterWindowClassName` 确认）。
 - 未初始化或句柄无效时，`XWnd_GetDPI`、`XWnd_Create` 等会走 `XC_DebugPrintf(2, …)` → `exit(0)`，**调用者不返回**（实测 `XWnd_GetDPI(nullptr)` 直接结束进程）。
 
 ## 二、`XWnd_Create(x, y, cx, cy, title, hParent, XCStyle)` 实测
@@ -48,7 +48,7 @@
 | 之后 `IsWindowVisible` | 0 |
 | `XWnd_DestroyWindow(h)` | `XC_IsHWINDOW(h)` 变 0，`XObj_GetType(h)` 变 `-1`（句柄槽已释放） |
 
-反编译确认：`XWnd_Show` 与 `XWnd_ShowWindow` 都转调同一个内部函数 `sub_180203250(obj, cmd)`，其中 `XWnd_Show(h, show)` 等价于 `cmd = show ? 5 : 0`；该函数返回 `ShowWindow(hwnd, cmd)` 的参考返回值，并按需要执行 `SetForegroundWindow`、重绘与布局刷新。
+`XWnd_Show(h, show)` 等价于使用 `show ? 5 : 0` 调用 `XWnd_ShowWindow`。窗口路径保留 `ShowWindow` 的返回值，并在需要时请求前台激活。
 
 ## 五、实现的直接结论
 
@@ -62,7 +62,7 @@
 
 既有运行观测保持：创建一个普通窗口，参考实现句柄计数增量为 **2**，实现库为 **1**；旧窗口测试对参考实现仅断言增量大于零。这不构成句柄计数等价证明。先前把第二个对象解释成“body 元素”属于静态误读，现予撤回；旧测试源码与历史批次报告原文保持不变。
 
-[advisor 的“两个对象”复核](../.scratch/xcgui-510b546b/evidence/advisor-window-contract-REPORT.md)与只读函数体表明：原窗口构造器 [RVA 0x1F7100:123](<./xcgui_recovered/decompiled/001f/00000001801f7100.cpp:123>) 调用 `XBkM_Create()`，将句柄存入窗口 `+608` 并 `XBkM_AddRef`；[XBkM_Create RVA 0x2EEF0:48](<./xcgui_recovered/decompiled/0002/000000018002eef0.cpp:48>) 通过统一句柄表登记对象。因此注册的 **XBkM 背景管理对象**解释了普通窗口的第二个句柄。
+普通窗口观测到的第二个句柄是窗口创建并持有的 **XBkM 背景管理对象**。
 
 这是**静态所有权与登记链解释**；本次未在运行中额外查询 XBkM 状态，也没有重跑窗口或参考实现探针。实现库尚未建立对应 XBkM，**句柄计数和背景绘制仍不等价**。此补正不增加已实现导出，不注册假 body，也不意味着 W1 的数值／重绘／布局路径已动态验收。
 

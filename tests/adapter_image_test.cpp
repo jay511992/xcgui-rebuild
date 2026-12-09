@@ -322,9 +322,9 @@ static int run_fixture(int argc, wchar_t** argv) {
         module_name = path.filename().wstring();
         require(path.is_absolute(), "absolute DLL path");
         if (original) {
-            require(test_support::digest_file(path) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "fixed original integrity gate");
+            require(test_support::digest_file(path) == XCGUI_REFERENCE_SHA256, "fixed original integrity gate");
             require(test_support::absent(L"XCGUI_rebuilt.dll"), "isolated original process");
-            std::puts("ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d");
+            std::puts("ORIGINAL_LOAD|sha256=" XCGUI_REFERENCE_SHA256);
         } else require(test_support::absent(L"XCGUI.dll"), "original absent");
         module = LoadLibraryW(path.c_str());
         require(module != nullptr, "load explicit DLL");

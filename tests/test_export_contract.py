@@ -17,7 +17,7 @@ import unittest
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 
-from export_contract import expected_subset_layout, load_original_ordinals
+from export_contract import API_ORDINALS, expected_subset_layout, load_original_ordinals
 from check_binary import PEError, PEImage, inspect, validate_subset_exports
 
 
@@ -283,7 +283,7 @@ class CommandLineTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(dir=os.environ.get("TASK3_TEST_TMP"))
         self.addCleanup(self.temp.cleanup)
         self.directory = Path(self.temp.name)
-        self.original_path = Path(api_catalog.__file__).resolve().parents[1].parent / "xcgui_recovered/exports.json"
+        self.original_path = API_ORDINALS
         entries = json.loads(self.original_path.read_text(encoding="utf-8-sig"))["named_entries"]
         self.accepted = sorted((e for e in entries if e["name"] in api_catalog.ALL_APIS), key=lambda e: e["name"])
         self.ordinals = {entry["ordinal"] for entry in self.accepted}
@@ -390,7 +390,7 @@ RESULT=PASS checks=32 failures=0
         self.validate = validate_output
         self.compare = compare_outputs
         self.rebuilt = self.OBSERVATIONS + self.COMMON + "SAFETY|invalid=null,forged,stale|send=0|post=0|queued=0\n"
-        self.oracle = ("ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d|path=I:/XCGUI.dll\n" +
+        self.oracle = ("ORIGINAL_LOAD|sha256=recorded-reference|path=recorded-test-input\n" +
                        self.OBSERVATIONS + self.COMMON)
 
     def test_messages_accept_complete_original_rebuilt_and_package(self):

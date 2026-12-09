@@ -303,7 +303,7 @@ int wmain(int argc, wchar_t** argv) {
         require(path.is_absolute() && fs::is_regular_file(path), "absolute real DLL path");
         require(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"), "no implicit test imports");
         if (original) {
-            require(test_support::digest_file(path) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            require(test_support::digest_file(path) == XCGUI_REFERENCE_SHA256,
                     "SHA256 pinned original before LoadLibrary");
         } else { require(_wcsicmp(path.filename().c_str(), L"XCGUI_rebuilt.dll") == 0, "rebuilt DLL basename"); }
         module = LoadLibraryExW(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);

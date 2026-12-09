@@ -9,7 +9,7 @@ import subprocess
 import zlib
 
 ORDINALS = {'XImage_EnableCenter': 941, 'XImage_IsCenter': 952}
-ORIGINAL_SHA256 = 'fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d'
+from reference_identity import ORIGINAL_SHA256
 PALETTE = (0xe5312d, 0xeea422, 0x2867e3, 0xa049c7, 0x20bbc5,
            0xe86d9a, 0x1fb870, 0x765432, 0x273849)
 STAGES = ({f'matrix{dpi}-{odd}-{image}-{center}' for dpi in (96, 144)

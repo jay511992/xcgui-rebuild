@@ -2,11 +2,11 @@
 
 本批实现 `XImage_EnableCenter@941` 与 `XImage_IsCenter@952`。每个frame保存默认TRUE的原样BOOL，既有type63模板在每次绘制时读取当前frame：0按picture左上绘制，任意非零值按自然尺寸居中。超出picture的图片按参考实现裁剪。源码位于 `src/images/image_model.cpp` 和 `src/element_model.cpp`，没有新增公共声明。
 
-根公共Release已通过92步骤、118项CTest与实际dist新编消费者，正式覆盖345→347，402导出中55支撑pending继续保留。候选参考证据根为 `.scratch/repair-20261204/image-center/`；本次正式证据见[347报告](VERIFICATION-347.md)。
+本批正式覆盖从 345 增至 347。在 402 个导出中，55 个支撑入口仍待补行为。92 个 Release 步骤、118 项 CTest 和实际包新编消费者通过，见[验收报告](VERIFICATION-347.md)。
 
 ## 参考实现和候选证明了哪些行为
 
-固定参考实现经既有 `tests/oracle_support.h::digest_file` gate隔离加载。最终参考实现记录是 `evidence/original-gdi-position/` 和 `evidence/original-wic-position/`，各有34个真实HWND截图，分别557/559个观察、52种正调用、118/120个sanity checks。每后端居中setter实际调用34次、getter45次。参考实现进程退出0、handle delta0、实际卸载；WIC native在frame/source和动态库卸载后仍可读取，最终Release0。
+GDI+、WIC 对照各捕获 34 张真实窗口截图，分别完成 557、559 条观测及 118、120 项检查，覆盖 52 种实际调用。每后端设置居中 34 次、查询 45 次。两侧确认句柄无净增长及实际卸载；独立持有的 WIC 对象在帧、来源和库释放后仍可读取，最终 `Release` 返回 0。
 
 - 新frame默认1。同source另建frame仍默认1，主frame保持原值；释放后再建也恢复1。
 - BOOL 2和-7原值返回；两者按非零消费，与TRUE保持相同位置。状态变更不改引用、source尺寸或native BGRA。
@@ -28,18 +28,13 @@
 
 最终受影响CTest为64/64，覆盖图片源/frame/native、复制、adapter、ListView绑定/生命周期/分配回滚、ABI头、402 ordinal和5个新增居中测试。原113 CTest加5项后总注册118项，本轮没有重复跑不受影响的其余54项。
 
-`tools/verify_image_center_package.py` 使用实际候选包公开头及LIB新编动态/linked消费者；GDI/WIC四个进程完整验证34场景，各动态进程真实卸载。linked程序记录UNLOAD0，静态import生命周期没有被冒充为卸载。`evidence/public-package/package-receipt.json` 含所有编译和运行命令/退出码。包PE检查402导出、原ordinal无偏差、无forwarder、无参考实现import；动态消费者无实现库静态import。
+`tools/verify_image_center_package.py` 使用实际包的公共头和导入库新编两个消费者。GDI+/WIC 四个进程完整验证 34 场景，动态消费者确认实际卸载，链接消费者保持映射至进程退出。402 个导出序号均匹配且无转发；动态消费者没有静态导入本库。
 
-比较器拒绝非零进程、stderr、伪/提前/重复PASS、缺失/重复/错误ordinal、OBS和CALL、BOOL2规范化、错误完整矩形/位置、缺失卸载、错误参考实现gate及与stdout不一致的receipt。14个拒错测试通过。每个真实BMP都回读核对nonwhite、bounds、palette与sample RGB。当前96/144DPI均采用参考实现精确值，旧pending比较分支已移除。
+14 项拒错测试覆盖异常退出、缺失或重复结果、序号和调用数、`BOOL` 值 2 被误规范化、错误几何和未卸载。每张 BMP 回读核对非白像素、范围、调色板和样本 RGB；96、144 DPI 均按所记录的精确值比对。
 
-## 使用和验收入口
+## 测试入口
 
-```text
-xcgui_image_center_test.exe <absolute-library> <evidence-dir> <gdi|wic>
-xcgui_image_center_package_test.exe <absolute-library> <evidence-dir> <gdi|wic>
-python -B tools/compare_image_center.py --probe <exe> --library <library> --backend gdi --role rebuilt --expected tests/image_center_expected.json --evidence-dir <output>
-python -B tools/verify_image_center_package.py --package <dist/x64> --cmake <cmake.exe> --build-dir <scratch/public-build> --evidence-dir <scratch/public-smoke>
-```
+定向测试在 [CMakeLists.txt](../CMakeLists.txt) 注册，名称以 `xcgui_image_center_` 开头，覆盖 GDI+ 与 WIC 的动态加载和导入库消费者。[测试源码](../tests/image_center_test.cpp) 使用真实控件绘制；[期望记录](../tests/image_center_expected.json) 保存各场景的检查值。
 
 真实环境验收：
 

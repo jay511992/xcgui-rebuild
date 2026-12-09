@@ -9,6 +9,8 @@ import tempfile
 import unittest
 import zlib
 
+from recorded_fixture import require_recording
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import compare_image_file_inputs as subject
 
@@ -143,7 +145,7 @@ class PixelChecks(unittest.TestCase):
 
 class InventoryChecks(unittest.TestCase):
     def test_each_s1_consumer_field_is_required(self):
-        document = json.loads((Path(__file__).parent / 'image_file_inputs_expected.json').read_text(encoding='utf-8'))
+        document = json.loads(require_recording(Path(__file__).with_name('image_file_inputs_expected.json')).read_text(encoding='utf-8'))
         row = document['cases']['gdi']['s1']
         fields = [f's1.first{i}.{suffix}' for i in range(5) for suffix in
                   ('load.source-file', 'after.native-present', 'after.native', 'after.native-identity', 'consume.events-before')]

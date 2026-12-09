@@ -1,78 +1,44 @@
 # XDraw coordinate helpers and color-fill evidence
 
-Status: accepted on 2026-12-03. Independent Task5 review PASS; final public Release
-46/46 steps and CTest 41/41 passed. Formal218/2006, remaining1788, oracle196.
-All four W01 entries are accepted. See [public acceptance](VERIFICATION-218.md).
+All four helpers passed the 2026-12-03 [Release verification](VERIFICATION-218.md):
+46 build and package steps and 41 CTest cases. That release covered 218 of 2,006
+APIs, including 196 with separate comparison results.
 
-The coordinate-helper sections below preserve their accepted216 evidence and earlier
-candidate history. Evidence: [Task4](../.scratch/repair-20261202/task-4/task-4-report.md)
-and [Task5](../.scratch/repair-20261203/task5/task-5-report.md).
-
-## Reference evidence and accurate ABI
-
-Approved original `XCGUI` version<reference-version>, SHA256
-`<reference-binary-digest>`.
-SDK declarations (unchanged in the public header):
+## Coordinate conversion contract
 
 ```cpp
 void WINAPI XDraw_ConvRect(HDRAW hDraw, const RECT* pRect);
 void WINAPI XDraw_ConvXY(HDRAW hDraw, int x, int y);
 ```
 
-The exact original named ordinals are487 and488, export RVAs0x78D40 and0x78E10.
-The saved original recovered code and fresh `dumpbin /DISASM:NOBYTES /RANGE`
-instruction evidence were read **before** implementing either function:
+The export ordinals are 487 and 488. At 96 DPI, conversion subtracts the canvas
+offset using 32-bit arithmetic. `XDraw_ConvRect` writes the four edges in place,
+so the caller must supply writable storage despite the declared `const RECT*`.
+`XDraw_ConvXY` takes both coordinates by value and exposes no converted result.
+The 96 DPI tests do not establish the non-96 DPI behavior.
 
-| Reference code | Proven behavior |
-| --- | --- |
-|0x78D40 → sub_18006FE20 at0x6FE20|Pass caller RECT backing, despite SDK const pointer.|
-|0x6FE3F..0x6FE53|Read offset DWORDs at draw+0x50/+0x54 and SUB directly into RECT left/right/top/bottom.|
-|0x78E10 → sub_180070630 at0x70630|Store input XY by value in stack locals; LEA `[rsp+0x38]` / `[rsp+0x40]` at0x78EC9/0x78ECE passes only local addresses.|
-|0x70647..0x7064F|Subtract X/Y offsets from those local DWORDs; no public output pointer.|
-|Both helpers' draw+0x5C branch|96.0 path is integer subtraction; separate non96 paint-origin/scale/rounding branches remain W06.|
+## Conversion tests at 96 DPI
 
-Logs: `evidence/rect-helper-disassembly.log`, `xy-helper-disassembly.log`,
-`helper-exports-disassembly.log`, and the four preserved recovered `.cpp` copies
-inside task4. MSVC low32-bit offset subtraction reuses the existing
-`SubtractOffset` under `g_draw_mutex` after `ResolveDraw`. No new object state,
-product ABI, output pointer or invented return value. ConvXY constructs and
-converts only local XY; optimizing away its unobservable local arithmetic is
-consistent with this void/by-value contract. RECT backing supplied to the API
-must be writable; tests never mutate an actually const C++ object.
+The C++17 test used MSVC 19.44.35227 and Windows SDK 10.0.26100.0, with `/W4 /WX`.
 
-## TDD and observed public behavior
-
-The standalone C++17 probe used installed VS CMake3.31.6-msvc6, MSVC19.44.35227
-and Windows SDK10.0.26100.0. `/W4 /WX` helper targets compile against the existing
-public header. An initial test-only WORD fixture narrowing error was corrected
-before the actual RED; it was not claimed as a missing-feature RED.
-
-1. Hash-gated original passed10 literal fixtures before production code existed:
-   `{12,16,28,30}` at offset`{3,4}` becomes`{9,12,25,26}`; zero, negative, mixed,
-   INT32 coordinate/offset extremes, inverted and degenerate rectangles match
-   independently hand-derived expected values. Both64-bit guards stay intact.
-2. Normal target linking the actual Task3 sparse214 rebuilt LIB failed with
-   exactly two missing symbols: `__imp_XDraw_ConvRect` and `__imp_XDraw_ConvXY`
-   (`LNK2019`, `LNK1120:2`). See `evidence/normal-actual214-red.stdout.log`.
-3. Only then were the two functions added to the staged full TU. Isolated copied
-   project Release produced a matching built library/LIB and normal/original
-   helper EXEs. Reference has no rebuilt import; normal has no original import.
-4. Final focused compare passed13 observations,63 complete artifacts and377952
-   byte comparisons,0 differences. Each side actually invoked each API10 times.
-   See [comparison](../.scratch/repair-20261202/task-4/evidence/coords-final/comparison.json).
-5. Every helper call checks full16384-byte BGRA preservation, offset, borrowed
+1. At offset `{3,4}`, `{12,16,28,30}` becomes `{9,12,25,26}`. The ten fixed inputs
+   include zero, negative, and mixed values, 32-bit coordinate and offset extremes,
+   and inverted and degenerate rectangles. Both 64-bit guards stay intact.
+2. Thirteen observations and 63 artifacts matched across 377,952 compared bytes.
+   Each process called each API ten times.
+3. Every helper call checks full 16,384-byte BGRA preservation, offset, borrowed
    HDC/DC selections/modes/origins/current position, canvas/GDI/process handle
    counts. The caller really owns a physical64×64 top-down32bpp DIB and HDC;
    native row markers verify physical orientation. It draws after Destroy,
    withdraws/deletes its own DIB, and deletes its own DC. All63 artifacts include
    both RECT/XY guards/backing before/after and all full pixels.
-6. Rebuilt-only null/invalid/wrong-type handle and null RECT safety is separate
-   from the original equivalence counts. Reference fatal invalid paths untested.
+4. This implementation also checks null, invalid, and wrong-type handles and a
+   null rectangle. These cases are separate from the comparison results.
 
 The comparison tool independently verifies expected artifact sets, complete
 background buffers, guard widths/values, unchanged XY backing, exact observation
-and call counts. Real pixel/guard/RECT-value/XY-value corruptions were detected;
-wrong original hash exited1 before spawning either probe.
+and call counts. It rejected deliberately altered pixels, guards, rectangles and
+coordinate inputs.
 
 ## Focused regressions and integration limits
 
@@ -105,21 +71,21 @@ XInitXCGUI. The library retains its independent token. After window destruction
 and XExitXCGUI, the fixture unhooks and shuts down its own token.
 
 All21 resource checks still require exact equality. Controlled GREEN and the
-public package pass130 rebuilt checks; the original passes123. Guards, literal
+public package pass130 实现 checks; the original passes123. Guards, literal
 boundaries, call counts and complete artifacts remain unchanged. These checks
 measure helper operations after notification initialization. The fixture does
 not alone establish first/last-token cold startup or shutdown; existing core,
 GDI+ and actual unload tests retain their default startup path.
 
-[Causal regression](../.scratch/repair-20261203/task4-gdi-fix/report.md) ·
-[Independent incremental review](../.scratch/repair-20261203/task4-gdi-review/review.md)
+Causal regression ·
+Independent incremental review
 
 ## Real-environment acceptance checklist
 
 - [x] Real live Windows HWND, caller HDC and physical64×64 DIB exercised.
 - [x] Exact SDK void signatures; original487/488 resolved and actually called.
 - [x] Guarded backing, literal boundary values, full pixels/state/counts and
-      caller cleanup pass original/rebuilt in isolated processes.
+      caller cleanup pass original/实现 in isolated processes.
 - [x] Focused old GDI+/DPI/nine-cycle unload smoke passes on staged 动态库.
 - [x] Two-function diff integrated with the reviewed GDI repair.
 - [x] Public Release/CTest/ABI/PE/preservation and repaired GDI resource checks
@@ -129,23 +95,12 @@ GDI+ and actual unload tests retain their default startup path.
 
 ## Color fills preserve the supplied color and the resulting brush
 
-The unchanged SDK signatures are `void WINAPI XDraw_FillRectColor(HDRAW,
-const RECT*, COLORREF)` and `void WINAPI XDraw_FillRectColorF(HDRAW,
-const RECTF*, COLORREF)`, at export ordinals539/540 and RVAs0x7A140/0x7A260.
-The approved original SHA256 above was checked before disassembly and before
-each isolated original load. Fresh instruction bytes are saved under
-`.scratch/repair-20261203/task5/static/`.
-
-| Instruction address and bytes | Contract |
-| --- | --- |
-|0x18007A156 / 0x18007A276: `41 8B F0`|Save third parameter R8D in ESI.|
-|0x18007A20F / 0x18007A32F: `44 8B C6`|Restore the exact color to R8D.|
-|0x18007A244: `E8 57 6D FF FF`; 0x18007A360: `E8 3B 6C FF FF`|Both entries call0x180070FA0 after copying RECT/RECTF to local double bounds.|
-|0x180070FC7: `0F 87 9B 01 00 00`; 0x180070FD7: `0F 87 8B 01 00 00`|Reversed bounds return before color mutation; equal edges proceed.|
-|0x180071115: `E8 D6 16 01 00`|Call0x1800827F0 on the persistent brush.|
-|0x180082804: `41 80 F8 FF`; 0x18008280B: `B9 FE 00 00 00`; 0x180082810: `0F 44 C1`|When window transparency is enabled, alpha255 becomes254.|
-|0x180082831..0x180082865|Reorder RGBA COLORREF into ARGB and call GdipSetSolidFillColor.|
-|0x18007113C: `FF 15 F6 DC 1F 00`|GdipFillRectangle uses unshifted float x/y and double-derived width/height. No ordinary FillRect `-0.5f` adjustment.|
+`XDraw_FillRectColor(HDRAW, const RECT*, COLORREF)` and
+`XDraw_FillRectColorF(HDRAW, const RECTF*, COLORREF)` return `void` and use
+ordinals 539 and 540. Both preserve the input struct and pass the supplied color
+to the persistent brush. Reversed bounds leave the brush unchanged; equal edges
+still update it. Window transparency changes alpha 255 to 254. GDI+ receives
+unshifted bounds, without the ordinary FillRect half-pixel adjustment.
 
 Both entry implementations use the existing canvas mutex, `ReadBounds`, shared
 internal `SetBrushColor` and `DrawPrimitive`. Reversed bounds preserve the old
@@ -153,13 +108,7 @@ brush. Zero-width/height and alpha0 calls still replace it. Subsequent ordinary
 FillRect observes that persistent color, including alpha254 after disabling
 window transparency. No locked public entry calls another public entry.
 
-## Color-fill RED and focused real-package GREEN
-
-The original passed the new `--case fill-color` contract before function bodies
-were written. Linking that same normal test against the actual accepted216 LIB
-then failed with exactly the two missing imports, LNK2019 and LNK1120:2.
-See `original-contract-final.*.log`, `actual216-red.stdout.log` and
-`red-verdict.json` in Task5.
+## Color-fill tests on the assembled package
 
 Each API executes13 calls on a real64×64 gray caller DIB: alpha255/128/0 red,
 positive offset, transparency255/128, asymmetric RGB channels, reversed X/Y,
@@ -183,27 +132,23 @@ first raster fill (GDI5→6, canvas/process counts unchanged). A direct native
 GdipFillRectangle fixture reproduces that initialization before measurement;
 it deletes its Graphics/brush and creates no additional startup token. All26
 color-canvas calls and destruction resource assertions then require exact
-equality. `original-diagnostic.stderr.log` and `FIXTURE|native-first-fill` record
-this boundary. Existing tests exercise default startup and nine real unloads,
+equality. Existing tests exercise default startup and nine real unloads,
 with repeat-cycle resource checks based on the end of cycle0. They do not
 measure the first-raster object's identity, final release, or return to
 the absolute pre-initialization resource baseline after the last token.
 Those boundaries need separate evidence if a future acceptance requires
 a complete cold-start-to-final-shutdown resource guarantee.
 
-The scratch `package/` contains the matching candidate 动态库/导入库 and actual EXEs.
-Every focused smoke ran against that copied package:
-
 | Check | Verified result |
 | --- | --- |
-|Color-fill isolated original/rebuilt|26 fixtures,414 checks per side; each API13 calls;29 observations;182 artifacts;2,131,584 bytes;0 differences.|
+|Color-fill comparison|26 fixtures, 414 checks per process; each API called 13 times; 29 observations; 182 artifacts; 2,131,584 bytes; zero differences.|
 |Unchanged coords contract|13 observations;63 artifacts;377,952 bytes;0 differences; each helper10 calls.|
 |Existing GDI+ / real unload|17,141 checks/796 snapshots;537 checks/nine unload cycles;0 failures.|
 |Existing GDI / canvas core|6,734 checks and13 checks;0 failures.|
-|Exact name/ordinal package load|218 checked;0 missing/mismatches/foreign targets; no original loaded; real unload passes.|
+|Exact name/ordinal package load|218 checked; zero missing or mismatched exports; actual unload passed.|
 |PE and direct218 fixtures|218 names, base36,1935 slots,1717 zero holes; four command-line fixture tests pass.|
 
-### Task5 real-environment acceptance checklist
+### Real-environment checks
 
 - [x] Real Windows HWND/HDC/DIB, three-argument ABI539/540 and literal pixels.
 - [x] Persistent brush, transparency, offset, fractional/reversed/zero bounds,

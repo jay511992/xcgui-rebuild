@@ -15,7 +15,7 @@ int wmain(int argc, wchar_t** argv) {
         const fs::path dll(argv[2]); const bool d2d = std::wstring(argv[3]) == L"d2d";
         require(dll.is_absolute() && fs::is_regular_file(dll), "absolute real DLL");
         if (original) {
-            require(test_support::digest_file(dll) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "original SHA gate");
+            require(test_support::digest_file(dll) == XCGUI_REFERENCE_SHA256, "original SHA gate");
         } else { require(_wcsicmp(dll.filename().c_str(), L"XCGUI_rebuilt.dll") == 0, "rebuilt only"); }
         for (int cycle = 0; cycle < 3; ++cycle) {
             require(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"), "modules absent before load");

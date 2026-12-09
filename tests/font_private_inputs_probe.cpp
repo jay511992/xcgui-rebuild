@@ -465,8 +465,8 @@ int wmain(int argc, wchar_t** argv) {
         mark("integrity-and-load");
 #ifdef XCGUI_ORIGINAL_ORACLE
         require(test_support::absent(L"XCGUI_rebuilt.dll"), "original process excludes rebuilt");
-        const fs::path original = L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll";
-        require(test_support::digest_file(original) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "pinned original gate");
+        const fs::path original = XCGUI_ORIGINAL_DLL_PATH;
+        require(test_support::digest_file(original) == XCGUI_REFERENCE_SHA256, "pinned original gate");
         module = LoadLibraryW(original.c_str());
         require(module != nullptr, "load gated original");
         wchar_t loaded[32768]{};

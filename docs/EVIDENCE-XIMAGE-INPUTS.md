@@ -16,7 +16,7 @@
 | XImage_LoadFromHICON | 961 | HICON hIcon |
 | XImgSrc_GetFile | 991 | HIMAGE hImage |
 
-八个构造器返回 HIMAGE；GetFile 返回 const wchar_t*；全部 WINAPI/x64。逐项 SDK 声明、恢复函数、参考实现和候选的正 CALL 数及 ordinal 证据在 `.scratch/repair-20261204/image-inputs/api-selection.json`。恢复的 `EC520` 局部伪代码对 GDI+ 返回值失真；`F0980` 完整资源加载链及独立参考实现实际调用确认成功路径，未据该局部伪代码删除 GDI+ 资源支持。
+八个构造入口返回 `HIMAGE`；路径查询入口返回 `const wchar_t*`。全部采用 Windows x64 调用约定，资源成功路径已在两个后端实际调用。
 
 ## 来源、像素与所有权
 
@@ -34,13 +34,11 @@
 
 内存 GetFile：GDI+ `从内存加载`，D2D `从内存加载:`。资源 GetFile：`资源ID(id),类型(从资源中加载的图片)`，已核实 PNG、自定义 CUSTOM_IMAGE、RCDATA、整数类型 250 以及 GDI+ RT_BITMAP。NULL 模块读取当前 EXE；显式 动态库 不回退到 EXE，错误 ID/type、NULL type、损坏资源均失败。类型字符串在返回后被改写，来源文本仍稳定。HBITMAP/HICON 始终归调用方；删除输入句柄后再读取库内图片。
 
-**实测参考实现差异：** D2D 参考实现借用显式资源 动态库 内存，卸载该 动态库 后 WIC CopyPixels 失败，初始失败在 `evidence/original-d2d-01.*`。正常参考实现对照保持资源模块有效至 Source 销毁。候选复制资源编码，单独验证提前卸载资源 动态库，以及保留 WIC 后跨 Source/实现动态库 卸载读取。这是候选提供的更强资源寿命保证，不能写成与参考实现提前卸载行为一致。
+**资源寿命：** 本库复制编码资源，已验证加载后提前卸载资源模块，以及销毁图片源、卸载本库后用另行保留的 WIC 引用读取像素。正常对照保持资源模块有效至图片源销毁；提前卸载时，对照的 `CopyPixels` 失败。
 
 ## 验证结果
 
-全部证据位于 `.scratch/repair-20261204/image-inputs/`。
-
-- 正式旧包 RED：九个入口均缺失，exit3；`evidence/red-01.*`。
+- 新增前的包缺少全部九个入口，检查以退出码 3 报告。
 - 独立参考实现/候选：GDI+ 603/594 checks，D2D 557/548 checks；严格比较 96+88=184 项固定 OBS。每个 API 正 CALL、名字与原 ordinal 实际指针一致，实际 FreeLibrary。
 - scoped CTest 28/28：新增来源、两后端 package 链接、40 轮输入/替换/失败清理、9 轮实际卸载、9 轮保留编码 WIC 跨 动态库 卸载，以及旧 24 图片、注册增长和旧发布回滚。
 - 新发布回滚：实际产品实现与实际注册表，仅注入 RegisterObject 返回0或 bad_alloc；1536 次注入，3208 checks；覆盖八构造器、Source/Frame 发布和调用方句柄所有权。
@@ -48,7 +46,7 @@
 - 比较器拒错：新增2项 unittest，覆盖每后端23个损坏记录条件；连同旧比较器共11项 unittest 通过。零/负/缺/重复/未知 CALL、错误 ordinal、零 checks、缺 OBS、错误像素/标签/格式/引用及错误进程状态均拒绝。
 - scoped 包 PE：x64，308 名称，原 ordinal 差异0，未命名槽位为0，无转发，无参考实现导入，无延迟导入；动态测试没有静态导入候选，确实可卸载。
 
-精确命令见 `evidence/acceptance/commands.json`、`evidence/package/commands.json`，CTest 参考输出和逐测试记录见 `evidence/acceptance/ctest-scoped.stdout.log` 与 `build/Testing/Temporary/LastTest.log`。
+当前[公开构建](../README.md#构建并试用)验证装载和链接，不重复上述完整图像矩阵。
 
 ## 未验与接入条件
 

@@ -4,7 +4,7 @@
 
 ## 本轮结果
 
-- Windows x64 MSVC Release：公共验收87/87步骤通过；全套104/104 CTest通过。`release-332-grouped-imagecopy-r1/` 保存步骤、构建日志、输入快照和产物清单，184项构建输入在验收期间未变化。
+- Windows x64 MSVC Release：87 个验收步骤及 104 项 CTest 全部通过；184 项构建输入在验收期间保持一致。
 - 新正式 `dist/x64/` 有55个文件。PE导出候选387/2006，base36、1935个序号槽、1548个空槽；所有已有导出保持原ordinal，ABI/导出/导入校验通过。
 - 实际dist包消费者30/30场景通过：分组数据24入口含177条预期观察、4825检查和9次卸载；图片Map/Table七入口两后端动态/链接消费者和实际卸载通过；ListView九个回调变更场景各127检查且清理为0并实卸载，1105控件增长6724检查；失败状态的空GDI+ Bitmap在GDI+/D2D链接包边界各11检查通过；12轮ListView包消费者1036检查且12次真实卸载。
 - 图片裁剪/复制参考实现与实际包对照、无效原生Bitmap边界对照通过。参考实现对照覆盖310个已核定入口。严格图片资源计数不使用容差或重试：通知线程由测试专用GDI+ token同步，正负原生DC控制能检出计数增减；发布失败路径3366检查、1536次故障注入通过。
@@ -33,4 +33,4 @@
 
 分组24个数据入口、7个Map/Table图片入口和4个图片裁剪/复制入口已通过本轮公共包核验。ListView回调删除/延迟销毁与1105控件增长已在实际包验证；44个控件支撑入口仍待完整行为验收，旧Table绑定相关11个入口也保留待补。下一批处理 `XAdListView_Group_GetTextEx`（ordinal 100）及12个Group/Item图片入口（ordinals 90、91、97、98、101、102、106、107、112、113、116、117）。
 
-**证据入口：** [本轮收据](../.scratch/repair-20261204/release-332-grouped-imagecopy-r1/receipt.json) · [公共Release日志](../.scratch/repair-20261204/release-332-grouped-imagecopy-r1/public-release.stdout.log) · [CTest与公共步骤](../.scratch/repair-20261204/release-332-grouped-imagecopy-r1/xcgui-acceptance-steps.json) · [实际dist 30场景收据](../.scratch/repair-20261204/release-332-grouped-imagecopy-r1/post-release-package-smoke/receipt.json) · [检查点](../.scratch/repair-20261204/progress.md)。
+**证据入口：** 本轮收据 · 公共Release日志 · CTest与公共步骤 · 实际dist 30场景收据 · 检查点。

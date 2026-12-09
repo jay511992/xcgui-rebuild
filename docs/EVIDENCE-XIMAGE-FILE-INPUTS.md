@@ -2,7 +2,7 @@
 
 本批新增 `XC_AddFileSearchPath@312`、`XRes_EnableDelayLoad@1457`、`XRes_SetLoadFileCallback@1464`、`XImgSrc_LoadFile@997`、`XImgSrc_LoadFileRect@998`、`XImage_LoadFileAdaptive@956`、`XImage_LoadFileRect@957`。两个既有模板文件入口、宽高、公开native getter、type63首次绘制及两路ModifyData一起接入真实消费者。
 
-参考实现为本地版本<reference-version>，固定SHA-256 gate：`<reference-binary-digest>`。参考实现只在独立探针进程中加载。`tests/image_file_inputs_expected.json`保留170个参考实现记录、664张360×260完整客户区BMP的RGB内容，比较零容差，不排除区域。修订采用140个受输入变化影响的场景，复用30个未变场景；实际证据目录由本批`evidence/original-overrides-r2.json`精确列出。
+隔离对照记录覆盖 170 个输入和 664 张 360×260 客户区画布，逐 RGB 通道精确比较，不排除区域。输入修改后重新验证 140 个受影响场景，复用另 30 个未变场景。
 
 ## 参考实现观测决定消费时机
 
@@ -33,10 +33,10 @@ ordinary和Ex的callback创建使用各自首次不存在的文件。两路分�
 
 实际候选包`package/x64`以包内公头和LIB新编dynamic/linked消费者：338个进程全部通过，1328张BMP、124,300,800个完整RGB像素零差异，172次动态真卸载。linked保持正常静态导入寿命，真卸载重载由dynamic消费者验证。包内模板和425项ordinal smoke通过。
 
-受影响CTest为316/316通过，另有init/factory/loader三项直接回归通过；台账相邻8项测试和425项ABI/PE核验通过。七项保持1 core + 2 resource + 4 image原分类，phase2严格为六个XML入口加两个文件控制，共8项完成、47项待补。逐API参考实现/包调用数量及路径见本批`evidence/api-evidence.json`，完整运行绑定见`report.json`。
+316 项受影响 CTest 以及初始化、工厂、加载入口三项直接回归通过；覆盖台账相关 8 项测试和 425 项 ABI 与导出核验通过。七个入口分为 1 个核心接口、2 个资源接口和 4 个图片接口。模板与资源阶段已完成 6 个 XML 入口和 2 个文件控制入口，仍有 47 项待补。
 
 本批已正式采用，当前370行为/425导出/55待行为/348参考实现对照。根公共Release、完整CTest与实际dist的结果见[370项正式报告](VERIFICATION-370.md)。
 
 本地验收环境为Windows x64，真实GDI+/WIC/D2D设备，手动96/144DPI。其他OS、远程文件系统、越过参考实现MAX_PATH缓冲的长路径未验证。本批不晋升含SVG分支的`XImage_LoadFile@955`，不实现ZIP或字体文件入口。
 
-逐API记录、参考实现目录映射及候选运行依据见[冻结候选报告](../.scratch/repair-20261204/image-file-inputs/report.md)；最终审查见[独立审查报告](../.scratch/repair-20261204/review-image-file-inputs/report.md)。
+逐API记录、参考实现目录映射及候选运行依据见冻结候选报告；最终审查见独立审查报告。

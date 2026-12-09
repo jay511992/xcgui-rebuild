@@ -471,7 +471,7 @@ void PaintListView(Widget& widget,HDC dc,POINT origin) {
     }
     if (!XC_IsEnableD2D()) {
         // The GDI content pass copies the existing canvas a second time,
-        // restricted to XSView_GetViewRect (sub_1800CE6D0 / sub_1800412D0).
+        // restricted to the content viewport.
         // Its source inset and absolute destination are rounded separately.
         // At a fractional origin this also moves the border backdrop under
         // transparent pictures; the scrollbar has its own later pass.
@@ -534,7 +534,7 @@ void PaintListView(Widget& widget,HDC dc,POINT origin) {
     }
     if(draw)XDraw_Destroy(draw);
     if(list.vertical_scrollbar){
-        // sub_180165560: square arrow buttons, a one-pixel gap, and a
+        // Square arrow buttons, a one-pixel gap, and a
         // minimum 20-unit slider within the available central track.
         const int track_height=height-2,available=std::max(0,track_height-2*ScrollBarWidth-2);
         const int thumb_height=std::min(available,std::max(20,available/3));

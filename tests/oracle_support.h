@@ -12,6 +12,12 @@
 #include <vector>
 #include "xcgui_rebuild.h"
 
+// Standalone public probes have no comparison input. An unset identity cannot
+// match the digest of a file, so a reference file is never loaded by default.
+#ifndef XCGUI_REFERENCE_SHA256
+#define XCGUI_REFERENCE_SHA256 ""
+#endif
+
 namespace test_support {
 inline int checks=0;
 inline void require(bool value,const char* message) { ++checks; if(!value) { throw std::runtime_error(message); } }

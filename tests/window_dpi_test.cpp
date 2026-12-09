@@ -14,6 +14,7 @@
 #include <limits>
 #include <initializer_list>
 
+#include "oracle_support.h"
 #include "xcgui_rebuild.h"
 
 #ifndef XCGUI_ORIGINAL_DLL_PATH
@@ -24,7 +25,7 @@ namespace {
 
 constexpr wchar_t kOriginalPath[] = XCGUI_ORIGINAL_DLL_PATH;
 constexpr char kExpectedOriginalSha256[] =
-    "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d";
+    XCGUI_REFERENCE_SHA256;
 int checks = 0;
 int failures = 0;
 unsigned call_get_dpi = 0;

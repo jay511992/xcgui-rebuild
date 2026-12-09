@@ -1,6 +1,5 @@
 ﻿// Independent native GDI+ font model; never loads or links original XCGUI.
-// Evidence: decompiled/000d/dc520,dc6e0,dc8d0,daaa0,dca90,dd230,dd550,
-// da6d0 (type chain {84}, refs 0, default auto destroy TRUE), dd690,dd920.
+// New font handles have type 84, zero references, and auto-destroy enabled.
 // Private sources retain their backend objects; internal consumers do not
 // depend on exposing a GDI+ object for a DirectWrite font.
 #define XCGUI_REBUILD_IMPLEMENTATION

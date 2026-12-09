@@ -28,4 +28,4 @@
 
 默认模板折叠按钮背景仍有GDI761/WIC24个历史灰阶差异，44个ListView支撑及11个Table绑定/销毁入口继续待补。严格全库门禁退出1：`missing=1594; extra=0; export-ordinal mismatches=0`。
 
-[正式收据](../.scratch/repair-20261204/release-357-image-extract-icon-r1/receipt.json) · [独立审查](../.scratch/repair-20261204/review-image-extract-icon/report.md) · [候选证据](../.scratch/repair-20261204/image-extract-icon/report.md) · [续作检查点](../.scratch/repair-20261204/progress.md)
+正式收据 · 独立审查 · 候选证据 · 续作检查点

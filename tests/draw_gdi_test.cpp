@@ -15,6 +15,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "oracle_support.h"
 #include "xcgui_rebuild.h"
 #include <objidl.h>
 #include <gdiplus.h>
@@ -114,7 +115,7 @@ struct Sha256 {
 
 #ifdef XCGUI_ORIGINAL_ORACLE
 HMODULE load_original() {
-    constexpr auto path = L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll";
+    constexpr auto path = XCGUI_ORIGINAL_DLL_PATH;
     // Keep a read-only handle open WITHOUT write/delete sharing through the load,
     // so the file checked here cannot be replaced between the hash and mapping.
     HANDLE file = ::CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, nullptr,
@@ -129,7 +130,7 @@ HMODULE load_original() {
         if (!count) break;
         sha.add(block, count);
     }
-    require(sha.finish() == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+    require(sha.finish() == XCGUI_REFERENCE_SHA256,
             "pinned original SHA256 before loading");
     HMODULE module = ::LoadLibraryExW(path, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR |
                                                   LOAD_LIBRARY_SEARCH_SYSTEM32);

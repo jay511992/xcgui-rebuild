@@ -1,15 +1,6 @@
-// Observations for the Direct2D backend queries and the plug-in DLL loader.
-//
-//   XC_GetD2dFactory   0x180021420  returns the ID2D1Factory created by XInitXCGUI
-//   XC_GetWicFactory   0x180021430  returns the IWICImagingFactory created by XInitXCGUI
-//   XC_GetDWriteFactory 0x180021440 returns the IDWriteFactory created by XInitXCGUI
-//   XC_IsEnableD2D     0x180019640  returns the backend flag (global state +704, set by init)
-//   XC_LoadDll         0x18001a700  LoadLibraryW + optional plug-in "LoadDll" entry point
-//
-// Compiled twice: once against the rebuilt import library, once resolving the same exports from
-// the hash-gated original XCGUI.dll. Every observation - the pre-init factory state, the whole
-// plug-in loader matrix and the post-init/post-exit backend state - is printed by both processes
-// so they compare line by line.
+// Check factory queries before initialization and after shutdown, backend
+// selection, and the plug-in loader with and without an initializer.
+// The optional comparison target reports the same observations.
 #include <windows.h>
 #include <psapi.h>
 #include <cstdint>
@@ -108,7 +99,7 @@ int wmain() {
         std::printf("FAIL the rebuilt DLL must stay absent from the oracle process\n");
         return 3;
     }
-    HMODULE module = ::LoadLibraryW(L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll");
+    HMODULE module = ::LoadLibraryW(XCGUI_ORIGINAL_DLL_PATH);
     if (!module) {
         std::printf("FAIL the pinned original DLL could not be loaded\n");
         return 4;

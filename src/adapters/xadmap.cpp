@@ -48,8 +48,7 @@ extern "C" BOOL WINAPI XAdMap_DeleteItem(HXCGUI hAdapter, const wchar_t* pName) 
     if (!map || !pName) return FALSE;
     const auto found = map->values.find(pName);
     if (found == map->values.end()) return FALSE;
-    // 0x180059D40 erases the node without releasing its image. Free our cell
-    // storage normally, while preserving that observable reference count.
+    // Deleting the entry frees its cell without dropping the image reference.
     if (auto* image = std::get_if<ImageCell>(found->second.get())) image->LeaveReference();
     map->values.erase(found);
     return TRUE;

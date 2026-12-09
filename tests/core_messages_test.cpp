@@ -318,7 +318,7 @@ int wmain() {
         pinned = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
         require(pinned != INVALID_HANDLE_VALUE, "pin original read-only before hashing/loading");
         const auto hash = test_support::digest_file(path);
-        require(hash == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "pinned original SHA256");
+        require(hash == XCGUI_REFERENCE_SHA256, "pinned original SHA256");
         original = LoadLibraryExW(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
         wchar_t loaded[32768]{};
         require(original && GetModuleFileNameW(original, loaded, 32768) && fs::equivalent(path, loaded), "load exact original absolute path");

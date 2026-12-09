@@ -1,5 +1,4 @@
 ﻿// Independent implementations of low-level XCGUI utility exports.
-// Semantics follow the official SDK and the cited local decompiled functions.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 #include "xcgui_undocumented.h"

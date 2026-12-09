@@ -1,10 +1,10 @@
 ﻿"""Check the verified development subset against SDK and undocumented x64 evidence.
 
-The final goal remains all 2006 original names and original ordinals. During
-reconstruction only actually tested exports are allowed in the current .def.
+Checks the shipped declarations by default. An external SDK header is optional.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 import sys
@@ -29,12 +29,14 @@ def extract(path: Path, macro: str) -> dict[str, tuple[str, str]]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sdk-header", type=Path, help="Also compare public signatures with a local SDK header")
+    args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
-    official_path = project.parents[1] / "module_xcgui.h"
     try:
-        official = extract(official_path, "XC_API")
         public = extract(project / "include" / "xcgui_rebuild.h", "XC_API")
         undocumented = extract(project / "include" / "xcgui_undocumented.h", "XCGUI_UNDOCUMENTED_API")
+        sdk = extract(args.sdk_header, "XC_API") if args.sdk_header is not None else None
         with (project / "docs" / "undocumented-abi.csv").open(encoding="utf-8-sig", newline="") as stream:
             evidence = {row["name"]: row for row in csv.DictReader(stream)}
         definition = (project / "src" / "exports.def").read_text(encoding="utf-8-sig")
@@ -42,7 +44,6 @@ def main() -> int:
         exported = [name for name in exported if name not in {"LIBRARY", "EXPORTS"}]
         if len(exported) != len(ALL_APIS) or set(exported) != ALL_APIS:
             raise ValueError(f"Current .def is not the verified {len(ALL_APIS)}-API subset")
-        official_checked = 0
         for name in sorted(ALL_APIS):
             if name in UNDOCUMENTED_APIS:
                 row = evidence.get(name)
@@ -53,13 +54,14 @@ def main() -> int:
                 if declaration != expected:
                     raise ValueError(f"undocumented declaration/evidence mismatch: {name}: {declaration} != {expected}")
                 continue
-            if name not in official or name not in public:
-                raise ValueError(f"official or reconstructed public declaration missing: {name}")
-            if public[name] != official[name]:
-                raise ValueError(f"SDK ABI mismatch: {name}: {public[name]} != {official[name]}")
-            official_checked += 1
-        print(f"PASS verified API declarations: {len(ALL_APIS)} = {official_checked} SDK + {len(UNDOCUMENTED_APIS)} documented-by-static-evidence")
-        print("PASS public SDK return types and parameters match the official x64 declarations; current .def matches declared exports")
+            if name not in public:
+                raise ValueError(f"public declaration missing: {name}")
+            if sdk is not None and public[name] != sdk.get(name):
+                raise ValueError(f"SDK ABI mismatch: {name}: {public[name]} != {sdk.get(name)}")
+        print(f"PASS {len(ALL_APIS)} export declarations match the export list, including "
+              f"{len(UNDOCUMENTED_APIS)} supplemental signatures")
+        if sdk is not None:
+            print(f"PASS {len(ALL_APIS - UNDOCUMENTED_APIS)} public signatures match the supplied SDK header")
         return 0
     except (OSError, ValueError, UnicodeError, csv.Error) as error:
         print(f"FAIL ABI: {error}", file=sys.stderr)

@@ -1,22 +1,20 @@
 // Window object core: XWnd_Create / destroy / identity / geometry / visibility / coordinate
 // mapping.
 //
-// Semantics measured on the isolated original DLL (docs/EVIDENCE-XWND-CORE.md):
-//   * the object type is 1 and base type is 1, so XC_IsHWINDOW() reports TRUE and O
+// Window behavior (docs/EVIDENCE-XWND-CORE.md):
+//   * the object type is 1 and base type is 1, so XC_IsHWINDOW() reports TRUE and
 //     XObj_GetType() reports 1;
 //   * XWnd_Create() makes a real Win32 window of class "XCGUI" with WS_POPUP, so the client
 //     area equals the requested size (no caption, no border) and the window is hidden until
 //     XWnd_Show()/XWnd_ShowWindow() asks otherwise;
 //   * the title is passed to the window only at creation: XWnd_SetTitle() updates the library
-//     field and does NOT call SetWindowTextW (verified with GetWindowTextW on the original);
+//     field without calling SetWindowTextW;
 //   * geometry follows the per-window DPI field (docs/EVIDENCE-XWND-DPI.md). SetPosition
 //     always uses physical coordinates, while SetRect scales each edge before moving;
 //   * XWnd_Show() forwards ShowWindow(hwnd, show ? SW_SHOW : SW_HIDE) and XWnd_ShowWindow()
 //     forwards the caller's command verbatim and returns ShowWindow()'s raw value.
 //
-// Deliberate deviation, documented in docs/VERIFICATION-164.md: an invalid window handle is a
-// safe no-op here. The original funnels invalid handles through XC_DebugPrintf(2, ...), which
-// terminates the calling process under the default flags (measured: XWnd_GetDPI(NULL) exits).
+// An invalid window handle is a safe no-op. See docs/EVIDENCE-XWND-DPI.md.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 
@@ -128,7 +126,7 @@ HWINDOW RegisterAndCreate(int x, int y, int cx, int cy, const wchar_t* title, HW
     }
     window->hwnd = nullptr;
     window->id = 0;
-    window->dpi = 96;  // Constructor RVA 0x1F7100; automatic DPI is not implemented yet.
+    window->dpi = 96;  // Starting DPI; the caller can update it explicitly.
     window->borderless_client = borderless_client;
     window->limit_size = TRUE;
     window->minimum_size = {100, 100};
@@ -227,8 +225,7 @@ bool xcgui::ApplyWindowMinMax(HWND hwnd, MINMAXINFO* info) {
     if (!found) return false;
     WindowObject& window = *found;
     if (!window.limit_size) return true;
-    // Original OnGetMinMaxInfo RVA0x209590 caches the most recent intersecting
-    // monitor and uses it if the window is subsequently moved off all monitors.
+    // Keep the last intersecting monitor when the window moves off all monitors.
     if (const HMONITOR current = ::MonitorFromWindow(hwnd, MONITOR_DEFAULTTONULL)) {
         window.last_monitor = current;
     }
@@ -483,7 +480,7 @@ extern "C" BOOL WINAPI XWnd_ClientToScreen(HWINDOW hWindow, POINT* pPt) {
     const __m128 scale = GeometryDPIScale(window->dpi);
     pPt->x = ScaleScreenCoordinate(pPt->x, origin.x, scale);
     pPt->y = ScaleScreenCoordinate(pPt->y, origin.y, scale);
-    // RVA 0x20F76E clears EAX; this branch updates the point but always returns FALSE.
+    // This branch updates the point but returns FALSE.
     return FALSE;
 }
 

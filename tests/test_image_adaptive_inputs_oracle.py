@@ -10,16 +10,17 @@ import tempfile
 import unittest
 import zlib
 
+from recorded_fixture import require_recording
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from compare_image_adaptive_inputs import ORDINALS, STAGES, validate, verify_capture, verify_captures
 
 
 class AdaptiveInputsOracleTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.fixture = json.loads(Path(__file__).with_name('image_adaptive_inputs_expected.json').read_text(encoding='utf-8'))
-
     def setUp(self):
+        fixture = ('image_adaptive_inputs_clip_expected.json' if self._testMethodName.startswith('test_parent_clip_')
+                   else 'image_adaptive_inputs_expected.json')
+        self.fixture = json.loads(require_recording(Path(__file__).with_name(fixture)).read_text(encoding='utf-8'))
         self.case = self.fixture['cases']['gdi']
         self.receipt = dict(status='PASS', role='rebuilt', backend='gdi', checks=self.case['checks'],
                             failures=0, unloaded=True, observations=copy.deepcopy(self.case['observations']),
@@ -35,8 +36,6 @@ class AdaptiveInputsOracleTests(unittest.TestCase):
                         self.receipt if receipt is None else receipt, 'gdi', suite=suite)
 
     def test_parent_clip_requires_real_resize_and_frozen_complete_geometry(self):
-        self.fixture = json.loads(Path(__file__).with_name('image_adaptive_inputs_clip_expected.json').read_text(encoding='utf-8'))
-        self.setUp()
         self.assertEqual(self.validate(suite='clip')['actual_unloads'], 1)
         for old,new in (('CALL|XEle_SetRect|4','CALL|XEle_SetRect|0'),
                         ('picture-rect|0,0,64,48','picture-rect|0,0,48,30'),
@@ -47,8 +46,6 @@ class AdaptiveInputsOracleTests(unittest.TestCase):
                 self.validate(lines,suite='clip')
 
     def test_parent_clip_preserves_scrollbar_overlap_and_outside_parent_pixels(self):
-        self.fixture = json.loads(Path(__file__).with_name('image_adaptive_inputs_clip_expected.json').read_text(encoding='utf-8'))
-        self.setUp()
         name = 'parent-clip-memory-144'; screen = self.case['screenshots'][name]
         rgb = zlib.decompress(base64.b64decode(screen['rgb']))
         bgra = b''.join(rgb[i:i+3][::-1]+b'\xff' for i in range(0,len(rgb),3))
@@ -56,7 +53,7 @@ class AdaptiveInputsOracleTests(unittest.TestCase):
         header = struct.pack('<2sIHHI',b'BM',54+len(bgra),0,0,54)
         header += struct.pack('<IiiHHIIiiII',40,width,-height,1,32,0,0,0,0,0,0)
         original = header + bgra
-        with tempfile.TemporaryDirectory(dir=os.environ['PI_SCRATCH_DIR']) as temp:
+        with tempfile.TemporaryDirectory(dir=os.environ.get('PI_SCRATCH_DIR')) as temp:
             path = Path(temp)/(name+'.bmp'); path.write_bytes(original)
             self.assertGreater(verify_capture(path,self.case,self.receipt,name)['pixels'],96*72)
             # All three points are in the immutable complete picture: scrollbar,
@@ -115,7 +112,7 @@ class AdaptiveInputsOracleTests(unittest.TestCase):
         width,height = screen['width'],screen['height']
         header = struct.pack('<2sIHHI',b'BM',54+len(bgra),0,0,54)
         header += struct.pack('<IiiHHIIiiII',40,width,-height,1,32,0,0,0,0,0,0)
-        with tempfile.TemporaryDirectory(dir=os.environ['PI_SCRATCH_DIR']) as temp:
+        with tempfile.TemporaryDirectory(dir=os.environ.get('PI_SCRATCH_DIR')) as temp:
             path = Path(temp)/(name+'.bmp'); original = header+bgra; path.write_bytes(original)
             self.assertGreater(verify_capture(path,self.case,self.receipt,name)['pixels'], 64*48)
             # Fixed ListView content point outside the complete picture.

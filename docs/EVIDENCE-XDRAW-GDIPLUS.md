@@ -1,10 +1,8 @@
 # XDraw GDI+ 状态与图元证据
 
-本批实现 17 个公共导出，使用真实 GDI+ Graphics 和 SolidBrush 绘制到调用方 HDC。验证于 Windows x64 的交互会话 1，使用有效 XCGUI 窗口和 `XInitXCGUI(FALSE)`。缓冲为 64×64、top-down、32bpp BGRA，每份 16,384 字节。完整需求、逐接口参考实现地址和源文件 SHA256 位于本批证据目录。[task-1-brief.md](../.scratch/sdd-20261201-gdiplus/task-1-brief.md) [api-evidence.json](../.scratch/sdd-20261201-gdiplus/api-evidence.json)
+17 项公开入口使用 GDI+ Graphics 和 SolidBrush 绘制到调用方 HDC。Windows x64 测试使用有效窗口和 `XInitXCGUI(FALSE)`，缓冲为 64×64 自上向下的 32 位 BGRA（16,384 字节）。
 
-公共头和新 LIB 组成正常测试入口。参考实现进程通过绝对路径和固定 SHA256 动态加载参考 动态库，加载前用只读句柄禁止替换，并验证实际模块路径。实现进程检查参考实现模块缺席，oracle 检查实现模块缺席，独立原生进程检查两者缺席。对照工具还审计 PE 导入和每个导出的实际调用计数。[draw_gdiplus_test.cpp](../tests/draw_gdiplus_test.cpp) [compare_draw_gdiplus_oracle.py](../tools/compare_draw_gdiplus_oracle.py)
-
-固定参考实现 SHA256 为 `<reference-binary-digest>`。本机实际 GDI+ 模块来自 Windows WinSxS，SHA256 为 `adcad7db421778d7a410c7a7e67e7d23ec5cd03e9ef886a12944ff4d94674d54`。逐进程 PID、模块路径、模块哈希、命令、退出码、stdout/stderr 和所有 BGRA 文件均写入比较结果引用的独立运行目录。[comparison.json](../.scratch/sdd-20261201-gdiplus/implementation/tom-acceptance/public-build/draw-gdiplus-comparison/comparison.json)
+测试分别使用本库导入库、隔离对照和系统 GDI+，三者各自运行。比较器还核对程序的静态导入和每个入口的调用数。[测试](../tests/draw_gdiplus_test.cpp) · [比较工具](../tools/compare_draw_gdiplus_oracle.py)
 
 ## 数值和资源契约
 
@@ -14,31 +12,31 @@
 - clip 先拒绝反向边序，再减 offset 并以整数 GDI+ replace clip 提交。连续 clip 的第二个矩形替换第一个，ClearClip 调用 reset。输入 RECT/RECTF 内容和保护字节均有断言。
 - 每个画布独占 Graphics 和 SolidBrush，轮廓用临时 Pen。正常顺序为销毁画布、销毁窗口、`XExitXCGUI`、FreeLibrary。调用方 HDC、DIB 和外部 GDI 对象借用，原有 20 个 GDI 操作继续按其已有所有权规则工作。
 
-上述契约来自已保存并校验的内部函数及缺失浮点参数的指令证据。构造、状态和图元涉及 `0x18006FA80`、`0x1800826F0`、`0x1800827F0`、`0x18006FF60`、`0x180070E10`、`0x180072660`、`0x180072B70` 和 `0x18006FB70`。实现位置集中于 draw_core.cpp。[static-evidence-validated.json](../.scratch/sdd-20261201-gdiplus/implementation/static-evidence-validated.json) [static-evidence.txt](../.scratch/sdd-20261201-gdiplus/implementation/static-evidence.txt) [draw_core.cpp](../src/draw_core.cpp)
+画布、状态和图元实现见 [draw_core.cpp](../src/draw_core.cpp)。
 
 ## 实际调用与逐接口检查
 
-下表计数来自一次主矩阵中参考实现和实现的公共调用。native 列表示独立控制操作次数。画布生命周期压力造成 SetBrushColor 的额外调用，GDI 混合行也造成少数参考实现与原生计数差异。安全扩展调用和额外 D2D 子进程单独记录。每行列出的检查点前缀对应保存的完整缓冲，机器可读逐接口证据列出具体文件名。[comparison.json](../.scratch/sdd-20261201-gdiplus/implementation/tom-acceptance/public-build/draw-gdiplus-comparison/comparison.json)
+下表计数来自一次主矩阵中参考实现和实现的公共调用。native 列表示独立控制操作次数。画布生命周期压力造成 SetBrushColor 的额外调用，GDI 混合行也造成少数参考实现与原生计数差异。安全扩展调用和额外 D2D 子进程单独记录。每行列出的检查点前缀对应保存的完整缓冲，机器可读逐接口证据列出具体文件名。comparison.json
 
-| 导出 | 参考实现 ordinal / RVA | 参考实现调用 | 实现调用 | native | 检查点和分支 |
+| 导出 | 参考实现 ordinal | 参考实现调用 | 实现调用 | native | 检查点和分支 |
 |---|---|---:|---:|---:|---|
-| XDraw_SetBrushColor | 603 / 0x79430 | 489 | 489 | 200 | basic、initial、transparent，颜色通道、alpha 和延迟透明修正 |
-| XDraw_SetLineWidth | 607 / 0x79950 | 30 | 30 | 30 | integer-width2、width0、width-negative |
-| XDraw_SetLineWidthF | 608 / 0x79a50 | 26 | 26 | 25 | float-width2p5、float-width-negative、fractional-smooth |
-| XDraw_SetClipRect | 604 / 0x79b50 | 12 | 12 | 12 | clip-offset、replace、反序保留、空 clip |
-| XDraw_ClearClip | 486 / 0x79c20 | 1 | 1 | 1 | clip-replace-clear-sequence 的 reset 后像素 |
-| XDraw_EnableSmoothingMode | 528 / 0x79d20 | 30 | 30 | 30 | smooth-on/off、斜线重置、轴线保留 |
-| XDraw_EnableWndTransparent | 529 / 0x79e20 | 3 | 3 | 3 | transparent-toggle-recolor-sequence |
-| XDraw_FillRect | 538 / 0x79f20 | 35 | 35 | 35 | 五行基础、fill-rect、clip、transparent |
-| XDraw_FillRectF | 541 / 0x7a030 | 21 | 21 | 20 | fill-rect-f、分数坐标、mixed |
-| XDraw_DrawRect | 511 / 0x7b700 | 19 | 19 | 19 | draw-rect、inset 和各线宽、initial |
-| XDraw_DrawRectF | 512 / 0x7b810 | 20 | 20 | 20 | draw-rect-f、分数坐标和线宽 |
-| XDraw_DrawLine | 506 / 0x7b920 | 16 | 16 | 16 | line 正反轴线、正反斜线、零长和 offset |
-| XDraw_DrawLineF | 507 / 0x7ba30 | 20 | 20 | 20 | line-f、亚像素短轴线、smoothing-line-f |
-| XDraw_FillEllipse | 531 / 0x7a380 | 18 | 18 | 18 | fill-ellipse、边序、零尺寸和 offset |
-| XDraw_FillEllipseF | 532 / 0x7a490 | 26 | 26 | 26 | fill-ellipse-f、分数和 smoothing 序列 |
-| XDraw_DrawEllipse | 499 / 0x7a5a0 | 18 | 18 | 18 | draw-ellipse、中心 pen 的线宽与退化尺寸 |
-| XDraw_DrawEllipseF | 500 / 0x7a6b0 | 21 | 21 | 20 | draw-ellipse-f、分数线宽、mixed |
+| XDraw_SetBrushColor |603 | 489 | 489 | 200 | basic、initial、transparent，颜色通道、alpha 和延迟透明修正 |
+| XDraw_SetLineWidth |607 | 30 | 30 | 30 | integer-width2、width0、width-negative |
+| XDraw_SetLineWidthF |608 | 26 | 26 | 25 | float-width2p5、float-width-negative、fractional-smooth |
+| XDraw_SetClipRect |604 | 12 | 12 | 12 | clip-offset、replace、反序保留、空 clip |
+| XDraw_ClearClip |486 | 1 | 1 | 1 | clip-replace-clear-sequence 的 reset 后像素 |
+| XDraw_EnableSmoothingMode |528 | 30 | 30 | 30 | smooth-on/off、斜线重置、轴线保留 |
+| XDraw_EnableWndTransparent |529 | 3 | 3 | 3 | transparent-toggle-recolor-sequence |
+| XDraw_FillRect |538 | 35 | 35 | 35 | 五行基础、fill-rect、clip、transparent |
+| XDraw_FillRectF |541 | 21 | 21 | 20 | fill-rect-f、分数坐标、mixed |
+| XDraw_DrawRect |511 | 19 | 19 | 19 | draw-rect、inset 和各线宽、initial |
+| XDraw_DrawRectF |512 | 20 | 20 | 20 | draw-rect-f、分数坐标和线宽 |
+| XDraw_DrawLine |506 | 16 | 16 | 16 | line 正反轴线、正反斜线、零长和 offset |
+| XDraw_DrawLineF |507 | 20 | 20 | 20 | line-f、亚像素短轴线、smoothing-line-f |
+| XDraw_FillEllipse |531 | 18 | 18 | 18 | fill-ellipse、边序、零尺寸和 offset |
+| XDraw_FillEllipseF |532 | 26 | 26 | 26 | fill-ellipse-f、分数和 smoothing 序列 |
+| XDraw_DrawEllipse |499 | 18 | 18 | 18 | draw-ellipse、中心 pen 的线宽与退化尺寸 |
+| XDraw_DrawEllipseF |500 | 21 | 21 | 20 | draw-ellipse-f、分数线宽、mixed |
 
 ## 整缓冲矩阵和验收入口
 
@@ -48,19 +46,18 @@
 
 D2D 激活且调用方未启动 GDI+ 时，参考实现返回空 `XDraw_CreateGDI`。本批修正实现构造的 `GdiplusNotInitialized` 分支，使其返回空且保持句柄数。调用方持有独立 GDI+ token 时，两边均可创建同 HDC 画布，基础红矩形为 224 像素。两个子场景均经参考实现、实现、暂存包三个独立进程执行，另有 16 次四阶段完整缓冲比较。这个范围只覆盖调用方 HDC 的 GDI+ 图形。
 
-新测试覆盖同 HDC 上 GDI/GDI+ 混合、库建 brush/pen/region 回收、外部对象和 caller HDC/DIB 存活、144 次双画布循环及热身后的 128 次精确 GDI 计数。动态测试执行 9 次真实 LoadLibraryExW/FreeLibrary，逐次确认模块消失且调用方 DC 仍可用。公共 build.ps1 的新增两条检查已在暂存目录实际执行。[tom-public-gdiplus.ps1](../.scratch/sdd-20261201-gdiplus/implementation/tom-public-gdiplus.ps1)
+测试覆盖同一 HDC 上的 GDI/GDI+ 混合绘制、库创建的画笔/刷子/区域回收、调用方的 HDC/DIB 和外部对象存活、144 次双画布循环及热身后的 128 次精确 GDI 计数。9 轮动态装载和卸载逐次确认模块消失，且调用方的 DC 仍可用。
 
-在项目根目录，通过已安装 Python 执行本批驱动的 `final-tests` 可复核 scoped 构建、公共新增命令、CTest、暂存 GDI/DPI 和隔离回归。驱动保留每次命令的绝对路径、退出码、日志及哈希。公共 Release 接入覆盖正常 GDI+ EXE、动态卸载 EXE、oracle/native 构建和比较工具。[tom-acceptance.py](../.scratch/sdd-20261201-gdiplus/implementation/tom-acceptance.py) [CMakeLists.txt](../CMakeLists.txt) [build.ps1](../build.ps1)
+[CMake 测试](../CMakeLists.txt)包括正常绘制、动态卸载和原生像素比较。当前[公开构建](../README.md#构建并试用)只验证发布包的装载与链接。
 
 ## 已验证、未验证和真机验收
 
 已验证范围为上述有限输入、当前 Windows/GDI+ 版本、正常销毁顺序和暂存包路径。NULL RECT、NULL/失效/错误类型句柄的安全处理仅在实现侧执行并验证缓冲及句柄数，参考实现可能终止进程的输入按安全扩展记录。Direct2D render target、`XDraw_Create`、透明窗口的自动类型继承、退出时仍存活的画布、跨线程并发调用及其他 Windows/GDI+ 版本均留待相应任务验证。
 
-- [x] 有效窗口、公共 SDK/new LIB 和 SHA-gated 参考实现分进程，记录实际模块路径和版本哈希。
+- [x] 在有效窗口中分别验证导入库链接消费者和隔离对照。
 - [x] 五行基础及有区分度矩阵保存四阶段完整 BGRA，所有 17 个导出有实际调用及逐接口文件证据。
 - [x] 正常资源生命周期、同 HDC 混合、caller ownership、句柄数及真实卸载通过。
 - [x] scoped 完整 CTest、暂存 GDI/DPI smoke 和独立参考实现回归通过。
-- [x] API catalogue 为 214、oracle-compared 为 192，scratch 生成预览验证 2006 项身份和新增 17 项 phase4。
-- [ ] 指挥独立审查及 Task 2 公共 Release 的完整安装包验收。
+- [x] 该批 214 项验收中 192 项经过对照；新增的 17 项归入绘图阶段。
 
-完整命令和保护检查以本批最终报告及审计为准。[task-1-report.md](../.scratch/sdd-20261201-gdiplus/task-1-report.md) [final-audit.json](../.scratch/sdd-20261201-gdiplus/implementation/tom-acceptance/final-audit.json)
+完整命令和保护检查以本批最终报告及审计为准。task-1-report.md final-audit.json

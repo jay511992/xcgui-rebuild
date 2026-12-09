@@ -1,4 +1,4 @@
-﻿// HDRAW canvas core observations: creation on a caller-supplied DC, HDC access, brush offset and
+// HDRAW canvas core observations: creation on a caller-supplied DC, HDC access, brush offset and
 // the three draw factory getters that alias the XC_Get*Factory exports.
 //
 // Compiled twice: once against the rebuilt import library, once resolving the same exports from
@@ -107,7 +107,7 @@ int wmain() {
         std::printf("FAIL the rebuilt DLL must stay absent from the oracle process\n");
         return 3;
     }
-    HMODULE module = ::LoadLibraryW(L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll");
+    HMODULE module = ::LoadLibraryW(XCGUI_ORIGINAL_DLL_PATH);
     if (!module) {
         std::printf("FAIL the pinned original DLL could not be loaded\n");
         return 4;

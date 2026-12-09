@@ -54,7 +54,7 @@ int run_once(int argc,wchar_t** argv) {
 #else
         require(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"),"isolated process");
 #endif
-        if (role==L"original") require(test_support::digest_file(dll)=="fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d","pinned original");
+        if (role==L"original") require(test_support::digest_file(dll)==XCGUI_REFERENCE_SHA256,"pinned original");
         else require(role==L"rebuilt" && dll.filename()==L"XCGUI_rebuilt.dll","candidate identity");
 #ifdef IMAGE_COPY_LINKED
         HMODULE module = GetModuleHandleW(L"XCGUI_rebuilt.dll");

@@ -1,6 +1,7 @@
 """Legal SFNT and TTC inputs for the private-memory boundary, using local fonts."""
 import argparse
 import json
+import os
 from pathlib import Path
 import struct
 
@@ -28,7 +29,8 @@ def main():
     font=a.witness.read_bytes()
     inputs=[('sfnt.ttf',font,str(a.witness)),('ttc1.ttc',collection(font,0x10000),'generated TTC v1, two faces'),
             ('ttc2.ttc',collection(font,0x20000),'generated TTC v2, two faces, null DSIG')]
-    installed=[path for path in Path('C:/Windows/Fonts').glob('*.otf') if path.read_bytes()[:4]==b'OTTO']
+    fonts = Path(os.environ['SystemRoot']) / 'Fonts'
+    installed=[path for path in fonts.glob('*.otf') if path.read_bytes()[:4]==b'OTTO']
     if installed: inputs.append(('cff.otf',installed[0].read_bytes(),str(installed[0])))
     rows=[];rc='#pragma code_page(65001)\n#include <windows.h>\n'
     for index,(name,data,source) in enumerate(inputs):

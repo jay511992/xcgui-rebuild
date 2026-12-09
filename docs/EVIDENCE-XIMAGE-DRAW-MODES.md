@@ -1,6 +1,6 @@
 # 六项XImage绘制模式已由native路径真实消费
 
-Frame保存独立模式和signed边距，经ListView/type63进入GDI+或硬件D2D。六项已正式验收：353行为/408导出/55待行为。根公共Release 105步骤、132项CTest全部通过，211项构建输入未变；实际dist消费者20进程、388BMP、32,984,500 RGB像素零差异及10次真卸载。[正式报告](VERIFICATION-353.md)与[收据](../.scratch/repair-20261204/release-353-image-draw-modes-r1/receipt.json)记录最终结果。本批R1/R2修复证据位于`.scratch/repair-20261204/image-draw-modes/`。
+图片帧保存独立的模式和有符号边距，由 ListView 的 type63 节点在 GDI+ 或 Direct2D 后端使用。六项正式验收后覆盖为 353 项行为、408 项导出、55 项已导出待补。105 个 Release 步骤、132 项 CTest 通过；实际包 20 个消费者进程核对了 388 张画布、32,984,500 个 RGB 像素，零差异，完成 10 次实际卸载。见[验收报告](VERIFICATION-353.md)。
 
 | API | 原ordinal | 十套候选实际调用次数 |
 |---|---:|---:|
@@ -21,6 +21,6 @@ fixture参考实现来自旧174张、审查8张及本修复新controls12张。�
 
 每次capture核native全图与frame/source引用，128次模式切换资源增量0；WIC持有native跨卸载可读、最终Release0。旧119CTest/214工具收据复用；修复后8条受影响回归通过，包括自然尺寸38/后端、center和六模式分配/硬件失败恢复。supplement的small-*实际64×48，4×3/65×49由geometry明确RefreshData并断言。
 
-入口：`report.json`、`review-repairs.json`、`evidence/repair-modes-r3/receipt.json`、`evidence/repair-package-r3/package-receipt.json`、`evidence/repair-counterexamples-closed.json`及`verification-commands.json`。CMake/build.ps1接线两后端五suite：legacy/supplement/geometry/origin/origin-controls；包消费者动态累计真实结果。
+两后端均验证已有场景、补充输入、绘制几何、画布原点及原点对照五组；实包消费者单独统计实际执行结果。
 
 本机Windows10 19045 x64、MSVC19.44.35227、SDK10.0.26100.0、GDI+与硬件D2D、96/144手动DPI。跨GPU/驱动/DPI和真人前台使用未验证。signed边距未穷尽int全域；故障实测为分配和surface/texture创建。XDraw_ImageSuper、scale/rotate/split/透明色及组合属后继合同。

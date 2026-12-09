@@ -1,8 +1,6 @@
-// Internal handle/object model shared by the rebuilt exports.
-//
-// Semantics measured against the isolated original DLL:
-//   * handles start at 1; 1000 slots is the initial allocation, not a limit;
-//     the original 0x26510 grows the table while preserving existing handles;
+// Internal handle table shared by the object APIs:
+//   * handles start at 1; the table grows beyond its initial 1000 slots
+//     without changing existing handles;
 //   * every slot starts empty, XC_GetHandleCount() reports the live slot count;
 //   * out-of-range handles and empty slots make the type queries return -1
 //     (0xFFFFFFFF == XC_ERROR) and the type predicates return FALSE;

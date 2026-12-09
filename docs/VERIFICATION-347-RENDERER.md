@@ -29,4 +29,4 @@
 - [ ] 默认模板完整外观、其余绘图模式及其余全库函数。
 - [ ] 目标部署机器显卡、系统缩放与真人交互。
 
-[收据](../.scratch/repair-20261204/release-347-image-renderer-r1/receipt.json) · [公共日志](../.scratch/repair-20261204/release-347-image-renderer-r1/public-release.stdout.log) · [新编消费者](../.scratch/repair-20261204/release-347-image-renderer-r1/image-center-public-smoke/package-receipt.json) · [独立审查](../.scratch/repair-20261204/review-image-renderer-final/report.md) · [实现证据](EVIDENCE-XIMAGE-RENDERER.md)
+收据 · 公共日志 · 新编消费者 · 独立审查 · [实现证据](EVIDENCE-XIMAGE-RENDERER.md)

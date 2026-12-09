@@ -1,4 +1,4 @@
-﻿// Utility behavior test and optional isolated original-DLL oracle.
+// Utility behavior test and optional isolated original-DLL oracle.
 // The rebuilt variant imports ONLY XCGUI_rebuilt.dll. The oracle variant loads
 // only the approved original absolute path; neither process loads the other.
 #include <windows.h>
@@ -198,7 +198,7 @@ static T symbol(const char* name) {
 int wmain() {
 #ifdef XCGUI_ORIGINAL_ORACLE
     if (!absent(L"XCGUI_rebuilt.dll")) { return 3; }
-    constexpr const wchar_t* path = L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll";
+    constexpr const wchar_t* path = XCGUI_ORIGINAL_DLL_PATH;
     original = LoadLibraryW(path);
     if (!original) { std::fwprintf(stderr, L"LoadLibrary failed %lu\n", GetLastError()); return 4; }
 #else

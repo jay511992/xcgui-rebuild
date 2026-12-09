@@ -225,7 +225,7 @@ static int run_once(int argc, wchar_t** argv) {
         fixtures = argv[4]; resource_dll = argv[5]; if (argc == 7) mode = argv[6];
         require(dll.is_absolute(), "absolute DLL path");
         require(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"), "isolated process");
-        if (original) require(test_support::digest_file(dll) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "pinned original SHA256");
+        if (original) require(test_support::digest_file(dll) == XCGUI_REFERENCE_SHA256, "pinned original SHA256");
         else require(_wcsicmp(dll.filename().c_str(), L"XCGUI_rebuilt.dll") == 0, "candidate filename");
         module = LoadLibraryExW(dll.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
         require(module != nullptr, "load selected DLL");

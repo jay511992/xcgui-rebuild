@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Skeleton: dispatcher 0x180221240 type 1; recursive copy 0x180005370. -->
+<!-- Tree template (type 1) with nested elements. -->
 <head name="ignored-head" resource="@not-loaded"/>
 <xc_template_tree name="ignored-holder" resource="@not-promoted">
   <layoutEleUI itemID="100" name="树根" text="中文 &amp; &lt; &gt; &quot; &apos; &#65; &#x1F642;" reference="@未解析图标" spacing="  a  b  ">

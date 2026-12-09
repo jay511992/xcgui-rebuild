@@ -8,7 +8,7 @@ import subprocess
 
 from image_frame_attach_inventory import CASES, HANDLES, INPUTS, PHASES, REQUIRED_CALLS
 
-ORIGINAL_SHA256 = 'fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d'
+from reference_identity import ORIGINAL_SHA256
 HEX64 = re.compile(r'[0-9a-f]{16}\Z')
 
 

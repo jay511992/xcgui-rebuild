@@ -6,7 +6,7 @@ import re
 import subprocess
 
 
-ORIGINAL_SHA256 = 'fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d'
+from reference_identity import ORIGINAL_SHA256
 ORDINALS = {
     'XAdListView_Group_AddItemImage': 90,
     'XAdListView_Group_AddItemImageEx': 91,

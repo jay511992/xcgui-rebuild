@@ -1,9 +1,11 @@
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
 spec = importlib.util.spec_from_file_location('adapter_oracle', ROOT / 'tools/compare_adapter_data_oracle.py')
 oracle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oracle)

@@ -7,6 +7,8 @@ import struct
 import sys
 import tempfile
 import unittest
+
+from recorded_fixture import require_recording
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +19,7 @@ from compare_image_size_split import GROUPS, ORDINALS, SUITES, validate, verify_
 class SizeSplitOracleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fixture = json.loads((ROOT/'tests/fixtures/image_size_split_expected.json').read_text(encoding='utf-8'))
+        cls.fixture = json.loads(require_recording(ROOT / 'tests/fixtures/image_size_split_expected.json').read_text(encoding='utf-8'))
 
     def setUp(self):
         self.suite = 'visible-tile-d144-o17-clip'

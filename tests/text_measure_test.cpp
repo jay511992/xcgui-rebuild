@@ -1,4 +1,4 @@
-﻿#include "oracle_support.h"
+#include "oracle_support.h"
 #include <objidl.h>
 #include <gdiplus.h>
 #include <algorithm>
@@ -156,8 +156,8 @@ int wmain() {
         require(n>0 && n<32768 && fs::path(scratch).is_absolute(),"absolute session scratch");
 #ifdef XCGUI_ORIGINAL_ORACLE
         require(absent(L"XCGUI_rebuilt.dll"),"original process isolation");
-        const fs::path original=L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll";
-        require(digest_file(original)=="fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d","pinned original SHA256");
+        const fs::path original=XCGUI_ORIGINAL_DLL_PATH;
+        require(digest_file(original)==XCGUI_REFERENCE_SHA256,"pinned original SHA256");
         module=LoadLibraryW(original.c_str()); require(module!=nullptr,"load verified original");
         wchar_t loaded[32768]{}; require(GetModuleFileNameW(module,loaded,32768) && fs::equivalent(loaded,original),"actual absolute original");
 #define BIND(field,name) api.field=reinterpret_cast<decltype(api.field)>(GetProcAddress(module,#name)); require(api.field!=nullptr,#name)

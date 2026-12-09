@@ -15,7 +15,7 @@
 | 4 fixed-ratio | 按既有等比目标几何旋转 | 保存角度，绘制不消费角度 |
 | 5 adaptive-border | 与adaptive共用中心和变换，跳过中间格 | 与adaptive共用中心和变换，跳过中间格 |
 
-WIC模式1/4走`074C80→074930→06AD00`，末端不读取角度。会旋转的显式源/目标矩形入口`06A7D0`属于另一调用路径；WIC模式3经`074B40→06C220→06A120`消费角度。机器分支和参考实现负角/复位对照见[独立输入审查](../.scratch/repair-20261204/review-image-rotation/input-review-r3.md)。
+WIC 的 type63 拉伸与等比模式不读取角度；显式源、目标矩形的绘制不属于这两条路径。平铺模式按自然尺寸路径绘制，每块完成后恢复变换。
 
 角度不取模、不钳制。参考实现GDI模式1/2的360°与0°仍分别有4/20个RGB像素差异。旧值返回逐位覆盖`+0`、`-0`、90、−45、360、22.5、±Inf、带payload的qNaN和FLT_MAX；非有限值及极值只验证状态，绘制前恢复有限角度。两个frame、mode切换、ScaleSize/SplitEqual及两个ModifyData入口保持各自状态与source引用。
 
@@ -27,7 +27,7 @@ WIC模式1/4走`074C80→074930→06AD00`，末端不读取角度。会旋转的
 
 实际公开头/LIB新编dynamic与linked消费者共28个隔离进程、560张BMP、52,416,000个完整客户区RGB像素零差异，14次真实动态卸载。13项比较器拒错测试覆盖缺调用/场景、旧float或source变化、缩小geometry、缺失/截断BMP、单通道及灰阶污染、残留句柄与漏卸载；独立审查另以20项离线变异确认固定输入的判别力。
 
-参考实现fixture最终版本只重取WIC mode3的23张图，排除鼠标hover；22张不变，另一张仅表头12,024像素改变，OBS/calls与receipt不变。其余13份参考实现记录复用，期望来自参考实现。记录见[参考实现r3冻结](../.scratch/repair-20261204/image-rotation/evidence/original-matrix-r3-freeze.json)。
+参考实现fixture最终版本只重取WIC mode3的23张图，排除鼠标hover；22张不变，另一张仅表头12,024像素改变，OBS/calls与receipt不变。其余13份参考实现记录复用，期望来自参考实现。记录见参考实现r3冻结。
 
 ## 裁剪、后续绘图与失败恢复
 
@@ -47,4 +47,4 @@ GDI画布真实分配失败与D2D两个C++分配点同时覆盖0°和22.5°，�
 
 未验证非有限/FLT_MAX角度绘制、任意外部非单位world transform、GDI+变换API本身的失败注入、其它GPU/驱动/DPI和自动跨屏DPI切换。状态保存及本调用链恢复证据不扩大到这些条件。
 
-完整实现、失败历史、命令及候选包收据见[实现报告](../.scratch/repair-20261204/image-rotation/report.md)，冻结候选接受依据见[独立最终审查](../.scratch/repair-20261204/review-image-rotation/report.md)。
+完整实现、失败历史、命令及候选包收据见实现报告，冻结候选接受依据见独立最终审查。

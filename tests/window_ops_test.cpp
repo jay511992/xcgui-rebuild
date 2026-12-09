@@ -255,7 +255,7 @@ int wmain(int argc,wchar_t** argv) {
             pin=CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
             require(pin!=INVALID_HANDLE_VALUE,"pin original");
             const auto hash=test_support::digest_file(path);
-            require(hash=="fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d","original SHA gate");
+            require(hash==XCGUI_REFERENCE_SHA256,"original SHA gate");
             std::printf("ORIGINAL_LOAD|sha256=%s|path=%s\n",hash.c_str(),path.u8string().c_str());
         } else require(_wcsicmp(path.filename().c_str(),L"XCGUI_rebuilt.dll")==0,"rebuilt filename");
         const auto module=LoadLibraryExW(path.c_str(),nullptr,LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR|LOAD_LIBRARY_SEARCH_SYSTEM32);

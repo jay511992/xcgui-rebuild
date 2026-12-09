@@ -2,13 +2,27 @@ cmake_minimum_required(VERSION 3.20)
 project(XCGUI_rebuild LANGUAGES CXX)
 
 if(NOT MSVC)
-    message(FATAL_ERROR "This reconstruction phase targets the installed MSVC x64 toolchain.")
+    message(FATAL_ERROR "XCGUI requires the MSVC x64 toolchain.")
 endif()
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
-    message(FATAL_ERROR "XCGUI x64 reconstruction requires a 64-bit build.")
+    message(FATAL_ERROR "XCGUI requires a 64-bit build.")
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
+
+set(XCGUI_ORIGINAL_DLL_PATH "" CACHE FILEPATH "Optional local input for isolated comparison tests")
+set(XCGUI_REFERENCE_SHA256 "" CACHE STRING "Expected SHA-256 of that comparison input")
+if(XCGUI_ORIGINAL_DLL_PATH OR XCGUI_REFERENCE_SHA256)
+    string(LENGTH "${XCGUI_REFERENCE_SHA256}" reference_sha256_length)
+    if(NOT IS_ABSOLUTE "${XCGUI_ORIGINAL_DLL_PATH}" OR
+       NOT EXISTS "${XCGUI_ORIGINAL_DLL_PATH}" OR
+       NOT reference_sha256_length EQUAL 64 OR
+       NOT XCGUI_REFERENCE_SHA256 MATCHES "^[0-9a-f]+$")
+        message(FATAL_ERROR "Isolated comparisons require an existing absolute input path and its expected lowercase SHA-256.")
+    endif()
+    file(TO_CMAKE_PATH "${XCGUI_ORIGINAL_DLL_PATH}" XCGUI_ORIGINAL_DLL_PATH)
+    add_compile_definitions("XCGUI_REFERENCE_SHA256=\"${XCGUI_REFERENCE_SHA256}\"")
+endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -323,14 +337,7 @@ target_link_libraries(xcgui_draw_gdi_original_probe PRIVATE psapi gdi32 user32 g
 add_test(NAME xcgui_draw_gdi_original_probe COMMAND xcgui_draw_gdi_original_probe)
 set_tests_properties(xcgui_draw_gdi_test xcgui_draw_gdi_original_probe PROPERTIES TIMEOUT 60)
 
-# Isolated W1 DPI geometry probe. The original is a dedicated process and is
-# compared by compare_window_dpi_oracle.py; no private output path is required.
-if(NOT DEFINED XCGUI_ORIGINAL_DLL_PATH OR XCGUI_ORIGINAL_DLL_PATH STREQUAL "")
-    get_filename_component(XCGUI_ORIGINAL_DLL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../XCGUI.dll" ABSOLUTE)
-endif()
-# The path is also embedded in C++ literals; native Windows separators must
-# not become escape sequences in the isolated-original probes.
-file(TO_CMAKE_PATH "${XCGUI_ORIGINAL_DLL_PATH}" XCGUI_ORIGINAL_DLL_PATH)
+# Isolated DPI probe and normal geometry regression share one source file.
 add_executable(xcgui_window_dpi_test tests/window_dpi_test.cpp)
 target_include_directories(xcgui_window_dpi_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_compile_definitions(xcgui_window_dpi_test PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX "XCGUI_ORIGINAL_DLL_PATH=L\"${XCGUI_ORIGINAL_DLL_PATH}\"")
@@ -383,10 +390,12 @@ target_link_libraries(xcgui_ordinal_load_test PRIVATE psapi)
 add_dependencies(xcgui_ordinal_load_test XCGUI_rebuilt)
 add_test(NAME xcgui_ordinal_load_test COMMAND xcgui_ordinal_load_test)
 
-# Standard-library verification tools are part of public acceptance.
-set(XCGUI_VERIFY_PYTHON "C:/Program Files/Python314/python.exe")
-if(NOT EXISTS "${XCGUI_VERIFY_PYTHON}")
-    message(FATAL_ERROR "Required installed Python verification runtime is missing")
+# Python runs the fixture generators at configure time and the verification tools in CTest.
+if(NOT DEFINED XCGUI_VERIFY_PYTHON)
+    find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    set(XCGUI_VERIFY_PYTHON "${Python3_EXECUTABLE}")
+elseif(NOT EXISTS "${XCGUI_VERIFY_PYTHON}")
+    message(FATAL_ERROR "XCGUI_VERIFY_PYTHON must point to an installed Python interpreter")
 endif()
 add_test(NAME xcgui_tool_contract_tests
     COMMAND "${XCGUI_VERIFY_PYTHON}" -B -m unittest discover
@@ -489,7 +498,7 @@ target_link_libraries(xcgui_adapter_package_test PRIVATE XCGUI_rebuilt psapi)
 add_test(NAME xcgui_adapter_package_test COMMAND xcgui_adapter_package_test)
 set_tests_properties(xcgui_adapter_data_test xcgui_adapter_package_test PROPERTIES TIMEOUT 30)
 add_test(NAME xcgui_adapter_data_oracle
-    COMMAND "C:/Program Files/Python314/python.exe" -Xutf8 -B
+    COMMAND "${XCGUI_VERIFY_PYTHON}" -Xutf8 -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tools/compare_adapter_data_oracle.py"
         --probe $<TARGET_FILE:xcgui_adapter_data_test>
         --original-dll "${XCGUI_ORIGINAL_DLL_PATH}"
@@ -654,8 +663,8 @@ target_compile_definitions(xcgui_grouped_package_test PRIVATE GROUPED_LINKED_CON
 target_compile_options(xcgui_grouped_package_test PRIVATE /W4 /WX /permissive- /EHsc /utf-8)
 target_link_libraries(xcgui_grouped_package_test PRIVATE XCGUI_rebuilt psapi bcrypt)
 add_test(NAME xcgui_grouped_package_test COMMAND xcgui_grouped_package_test --linked $<TARGET_FILE:XCGUI_rebuilt>)
-add_test(NAME xcgui_grouped_comparator_test COMMAND "C:/Program Files/Python314/python.exe" -Xutf8 -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_grouped_data_oracle.py")
-add_test(NAME xcgui_binding_comparator_test COMMAND "C:/Program Files/Python314/python.exe" -Xutf8 -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_listview_binding_comparator.py")
+add_test(NAME xcgui_grouped_comparator_test COMMAND "${XCGUI_VERIFY_PYTHON}" -Xutf8 -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_grouped_data_oracle.py")
+add_test(NAME xcgui_binding_comparator_test COMMAND "${XCGUI_VERIFY_PYTHON}" -Xutf8 -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_listview_binding_comparator.py")
 
 # TDD probe for the next ListView adapter text/image export batch.
 foreach(target IN ITEMS xcgui_image_center_test xcgui_image_center_package_test)
@@ -1193,6 +1202,7 @@ foreach(suite IN ITEMS contract scenes)
     endif()
     add_test(NAME xcgui_font_private_${suite} COMMAND "${XCGUI_VERIFY_PYTHON}" -Xutf8 -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tools/run_private_font_${suite}.py"
+        --reference-module "${XCGUI_ORIGINAL_DLL_PATH}"
         --original-probe "$<TARGET_FILE:xcgui_font_private_original_probe>"
         --candidate-probe "$<TARGET_FILE:xcgui_font_private_dynamic_probe>"
         --candidate-dll "$<TARGET_FILE:XCGUI_rebuilt>" --fixtures "${FONT_PRIVATE_FIXTURES}"
@@ -1200,6 +1210,19 @@ foreach(suite IN ITEMS contract scenes)
         --evidence-dir "${CMAKE_CURRENT_BINARY_DIR}/font/${font_suite_index}")
     set_tests_properties(xcgui_font_private_${suite} PROPERTIES RUN_SERIAL TRUE TIMEOUT 1200
         FIXTURES_REQUIRED font_private_system)
+endforeach()
+
+# The public build exercises its own package. Live comparisons require a
+# separately supplied input; it is never looked up relative to the checkout.
+get_property(registered_tests DIRECTORY PROPERTY TESTS)
+foreach(test_name IN LISTS registered_tests)
+    if(test_name MATCHES "_original_probe$" OR test_name MATCHES "^xcgui_(adapter_data_oracle|font_private_contract|font_private_scenes)$")
+        if(XCGUI_ORIGINAL_DLL_PATH)
+            set_property(TEST ${test_name} APPEND PROPERTY ENVIRONMENT "XCGUI_REFERENCE_SHA256=${XCGUI_REFERENCE_SHA256}")
+        else()
+            set_tests_properties(${test_name} PROPERTIES DISABLED TRUE)
+        endif()
+    endif()
 endforeach()
 foreach(backend IN ITEMS gdi dwrite)
     if(backend STREQUAL "gdi")
@@ -1238,4 +1261,27 @@ foreach(backend IN ITEMS gdi wic)
             --evidence-dir "${CMAKE_CURRENT_BINARY_DIR}/file/${backend}/${image_file_input_suite_index}" --fresh-run)
         set_tests_properties(xcgui_image_file_inputs_${backend}_${suite} PROPERTIES RUN_SERIAL TRUE)
     endforeach()
+endforeach()
+
+# Reference consumers share the configured input path.
+foreach(target IN ITEMS
+    xcgui_anima_state_original_probe
+    xcgui_utility_original_probe
+    xcgui_factory_original_probe
+    xcgui_debug_original_probe
+    xcgui_draw_original_probe
+    xcgui_draw_gdi_original_probe
+    xcgui_ease_original_probe
+    xcgui_font_clone_original_probe
+    xcgui_font_format_original_probe
+    xcgui_font_private_original_probe
+    xcgui_font_sources_original_probe
+    xcgui_font_original_probe
+    xcgui_init_original_probe
+    xcgui_loader_path_original_probe
+    xcgui_object_model_original_probe
+    xcgui_text_measure_original_probe
+    xcgui_window_original_probe
+)
+    target_compile_definitions(${target} PRIVATE "XCGUI_ORIGINAL_DLL_PATH=L\"${XCGUI_ORIGINAL_DLL_PATH}\"")
 endforeach()

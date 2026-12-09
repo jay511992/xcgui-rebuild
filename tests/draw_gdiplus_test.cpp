@@ -89,7 +89,7 @@ void images(const char* phase) {
                              OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     require(file != INVALID_HANDLE_VALUE, "original read-only replacement-denied pin");
     const auto hash = test_support::digest_file(path);
-    if (hash != "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d") {
+    if (hash != XCGUI_REFERENCE_SHA256) {
         CloseHandle(file);
         require(false, "approved original SHA256 before load");
     }

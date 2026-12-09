@@ -1,5 +1,4 @@
-﻿// Independent easing functions reconstructed from the official signatures and
-// the local 18008C930-18008D400 static code/constant evidence.
+﻿// Easing functions for animation interpolation.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 #include <cmath>

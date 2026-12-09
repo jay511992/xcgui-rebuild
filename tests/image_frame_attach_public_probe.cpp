@@ -285,9 +285,9 @@ int wmain(int argc, wchar_t** argv) {
 #else
             need(false, "original execution is not enabled for package consumers");
 #endif
-            need(test_support::digest_file(dll) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "fixed original integrity");
+            need(test_support::digest_file(dll) == XCGUI_REFERENCE_SHA256, "fixed original integrity");
             gate = true;
-            std::puts("ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d");
+            std::puts("ORIGINAL_LOAD|sha256=" XCGUI_REFERENCE_SHA256);
         } else need(_wcsicmp(dll.filename().c_str(), L"XCGUI_rebuilt.dll") == 0, "rebuilt DLL name");
         module = LoadLibraryW(dll.c_str());
 #endif
@@ -343,7 +343,7 @@ int wmain(int argc, wchar_t** argv) {
         out << "{\n\"schema\":1,\"status\":\"" << (failures ? "FAIL" : "PASS") << "\",\"role\":" << quote(role)
             << ",\"case\":" << quote(name) << ",\"backend\":\"" << (wic ? "wic" : "gdi") << "\",\"ordinal\":22"
             << ",\"checks\":" << checks << ",\"failures\":" << failures << ",\"unloaded\":" << (unloaded ? "true" : "false")
-            << ",\"original_gate\":" << (gate ? "\"fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d\"" : "null")
+            << ",\"original_gate\":" << (gate ? "\"" XCGUI_REFERENCE_SHA256 "\"" : "null")
             << ",\"observations\":"; mapping(out, observations);
         out << ",\"fixture_runtime\":"; mapping(out, fixture_runtime);
         out << ",\"resource_stages\":"; mapping(out, resource_stages);

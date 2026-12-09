@@ -30,7 +30,7 @@ GDI+持有真实PrivateFontCollection、family和Font。Mem借用caller字节，
 
 core/font统一一个GDI+ startup/notification注册，最后owner对称释放。两个独立token即使都SuppressBackgroundThread仍会在动态库 loader lock内死锁，旧超时保留。最终覆盖Destroy/XExit后真卸载、font-first/core-first、clean/live卸载及未XInit普通font。
 
-故障注入覆盖分配、句柄发布和DWrite九个loader/native边界；后续合法输入恢复。最终GDI624、DWrite699检查及DWrite专用161检查通过。文件在进程退出后可能暂被系统FontCache锁定：Restart Manager实测Windows Font Cache Service PID6136持锁，1.573秒后独占可写，未加载同字节对照始终可写。runner仅在error32下最多31次、间隔0.1秒复查，其他错误立即失败；最终两后端wrapper均验证释放。旧fault3的1秒检查FAIL保持。
+故障注入覆盖分配、句柄发布和DWrite九个loader/native边界；后续合法输入恢复。最终GDI624、DWrite699检查及DWrite专用161检查通过。文件在进程退出后可能暂被系统FontCache锁定：Restart Manager实测Windows Font Cache Service 持锁，1.573秒后独占可写，未加载同字节对照始终可写。runner仅在error32下最多31次、间隔0.1秒复查，其他错误立即失败；最终两后端wrapper均验证释放。旧fault3的1秒检查FAIL保持。
 
 ## Mem/Res目录校验的范围
 
@@ -44,9 +44,9 @@ formats1中，参考实现GDI拒绝坏资源，参考实现DWrite在坏资源处
 
 cache2的外部直接GDI+ AddMemoryFont(bad)控制保留为恢复差异：参考实现exit0/35 checks，候选在valid resource recovers失败；双方外部调用status0/families0，库入口坏资源观察均为cached.present0。这些结果属于旧日志，旧控制源码/exe未单独保存；后续实现控制保存完整源码、输入和实物，分开引用。
 
-两次实现运行的参考实现坏资源结果不同：`cache-diag7/original.log`为cached.present1、cached.family=XCPriv_20261207_A；`cache-key-pair1/original.log`为cached.present0。候选在这两次均拒绝坏资源，随后合法恢复仍NULL；两次参考实现的合法恢复均核实真实私有family、四指标及8192像素与暖身对照一致。未见caller内存/collection/runtime寿命违约。
+两次对照对坏资源的返回不同，一次命中已缓存的测试字体，另一次返回空值；后续合法输入均恢复，字体家族、四项指标及 8,192 个像素与热身对照一致。本库两次均拒绝坏资源，随后合法输入也返回空值。两组测试均遵守调用方的内存、集合和运行时寿命要求。
 
-cache-key3纯系统和cache-key-pair1成对动态追踪定位了具体native机制：GDI+把内部stream指针用作DWrite的8字节collection/file key；坏输入产生空集合后stream已最终释放。候选恢复时内部stream地址复用，两个loader均未重入，得到原来的空集合。参考实现这一次用不同stream key重新解析成功。改变释放顺序或name+collection构造均不能稳定恢复，因此未以这些布局变化修生产。调用者直接向同一GDI+注册坏字体之后，当前候选仍可能拒绝后续合法Mem/Res；这是已实证的底层缓存负边界与兼容差异，不能计为候选恢复PASS。完整因果、反例及源快照缺口见`evidence/cache2-ruling.md`；cache3和实际包不替代这项。
+系统测试与配对观测表明，GDI+ 把内部流指针用作 DirectWrite 的 8 字节集合和文件键。坏输入产生空集合后释放流；本库处理合法输入时复用该地址，命中先前的空集合。使用另一键的对照重新解析成功。改变释放顺序或字体家族构造方式不能稳定恢复。因此，调用方直接向同一 GDI+ 集合注册损坏字体后，本库仍可能拒绝后续的合法内存或资源输入。该边界不计入本库拒绝坏输入后成功恢复的场景。
 
 cache-library1另以目录范围合法、缺必要表的28字节SFNT，仅通过本库Mem/Res各执行一次坏输入→合法恢复。两端native均产生status0/families0、本库拒绝，随后真实私有family、四指标、8192像素及真卸载均通过，8232 checks/进程。此输入未复现本库自污染；目录校验并非完整字体解析器，不把这次结果推广到所有畸形字体或heap序列。
 
@@ -56,18 +56,7 @@ fixture只读本机Arial，生成未安装家族XCPriv_20261207_A，ABCD映射�
 
 184合同聚合PASS，17项参考实现native负边界单列；上述定向坏资源DWrite AV另记，不并入17。实际p4包与f4 fresh公头/LIB消费者完成386进程：dynamic196、linked190（208复用+178新增），两类各12场景及184/178合同。linked生命周期不含FreeLibrary，dynamic严格验证真卸载。普通default/core/font_sources/测量四项回归、最终template/ListView八项UI回归通过。
 
-所有参考证据位于`.scratch/repair-20261204/font-private-direct-inputs/`：
-
-- `evidence/cl4/collection-receipt.json`、`evidence/or1/receipt.json`、`evidence/contract4/contract-receipt.json`。
-- `evidence/clone-gate1/receipt.json`、`evidence/core-order1/receipt.json`、`evidence/unload-findings.md`。
-- `evidence/sc2/scene-receipt.json`、`evidence/package4/package-receipt.json`，实物`p4/`与`f4/`。
-- `evidence/measure-padding-green1/receipt.json`、`evidence/core-smoke1/receipt.json`、`evidence/ctest-final1/receipt.json`。
-- `evidence/file-owner1/receipt.json`、`evidence/formats1/receipt.json`、`evidence/cache2/receipt.json`、`evidence/cache3/receipt.json`。
-- `evidence/cache-final-dwrite/receipt.json`：最终暖身分支的DWrite拒绝/恢复定向CTest PASS。
-- `evidence/cache2-ruling.md`、`evidence/cache-diag7/receipt.json`、`evidence/cache-key3/receipt.json`、`evidence/cache-key-pair1/receipt.json`：外部native坏输入后的真实兼容差异及stream key复用机制。
-- `report.json`、`changed-files.json`、`candidate.diff`、`FROZEN.json`绑定最终文件与环境；`evidence/actual-public-paths.json`记录父按实际正式会话`.scratch/repair-20261204/release-374-font-private-inputs-r1`核验的4688项路径PASS，最长190、exe最长164字符。`evidence/final-offline/`中的174/148使用少一层repair-20261204的旧路径，保留为历史。
-
-新增可执行文件使用短名称，CTest/包场景使用font/编号/backend/编号路径，不以长suite名称叠加exe路径。实际环境为Windows x64、MSVC Release、SDK10.0.26100.0、本机GDI+/DirectWrite和参考实现<reference-version>。跨OS/字体/驱动版本、CFF及其他未列输入未覆盖。父在同次最终独立审查接受后采用，再运行根公共Release与实际dist验收，生成正式coverage及374记录。
+验证环境为 Windows x64、MSVC Release、Windows SDK 10.0.26100.0，以及系统 GDI+ 和 DirectWrite。未覆盖其他系统、字体或驱动版本、CFF 及未列出的输入。
 
 ## 正式根验收 · 2026-12-08
 

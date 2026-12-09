@@ -173,10 +173,8 @@ T OwnGdiObject(DrawObject& draw, T object) {
 }
 
 void RestoreGdiObjects(DrawObject& draw) {
-    // sub_18006FD40 first restores four saved SelectObject slots, then deletes
-    // this list. Those slots start NULL and none of this API subset writes them:
-    // do not invent a SaveDC/RestoreDC or snapshot of caller-owned selections.
-    // Native SelectObject callers must deselect a borrowed object before cleanup.
+    // This list owns objects but does not own the caller's DC selections.
+    // Callers using SelectObject must deselect borrowed objects before cleanup.
     for (HGDIOBJ object : draw.owned_gdi_objects) {
         ::DeleteObject(object);
     }
@@ -298,8 +296,8 @@ extern "C" void WINAPI XDraw_GetOffset(HDRAW hDraw, int* pX, int* pY) {
     }
 }
 
-// Original 0x78D40 -> sub_18006FE20 writes the caller's writable backing
-// despite the SDK const RECT*. Caller-HDC canvases use its DPI96 DWORD SUB path.
+// The RECT must be writable despite the const signature. For caller-HDC
+// canvases, offsets are subtracted using 32-bit coordinate arithmetic.
 extern "C" void WINAPI XDraw_ConvRect(HDRAW hDraw, const RECT* pRect) {
     const std::lock_guard<std::mutex> guard(g_draw_mutex);
     DrawObject* draw = ResolveDraw(hDraw);
@@ -315,8 +313,7 @@ extern "C" void WINAPI XDraw_ConvXY(HDRAW hDraw, int x, int y) {
     const std::lock_guard<std::mutex> guard(g_draw_mutex);
     DrawObject* draw = ResolveDraw(hDraw);
     if (!draw) return;
-    // Original 0x78E10 passes addresses of its by-value stack locals to
-    // sub_180070630. No converted result is returned to the caller.
+    // This signature accepts coordinates by value and returns no result.
     POINT local{x, y};
     local.x = SubtractOffset(local.x, draw->offset_x);
     local.y = SubtractOffset(local.y, draw->offset_y);
@@ -505,8 +502,7 @@ extern "C" BOOL WINAPI XDraw_GDI_Ellipse(HDRAW hDraw, const RECT* pRect) {
     if (draw == nullptr || pRect == nullptr || pRect->left > pRect->right || pRect->top > pRect->bottom) {
         return FALSE;
     }
-    // The original call at RVA 0x781E8 returns Ellipse's EAX unchanged.
-    // Preserve the native BOOL value; the decompiled && is misleading here.
+    // Preserve the native BOOL value without normalizing it.
     return ::Ellipse(draw->hdc,
         SubtractOffset(pRect->left, draw->offset_x), SubtractOffset(pRect->top, draw->offset_y),
         SubtractOffset(pRect->right, draw->offset_x), SubtractOffset(pRect->bottom, draw->offset_y));

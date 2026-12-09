@@ -8,6 +8,8 @@ import struct
 import sys
 import tempfile
 import unittest
+
+from recorded_fixture import require_recording
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
@@ -18,7 +20,7 @@ from compare_image_center import ORIGINAL_SHA256
 class ExtractIconOracleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fixture = json.loads(Path(__file__).with_name('image_extract_icon_expected.json').read_text(encoding='utf-8'))
+        cls.fixture = json.loads(require_recording(Path(__file__).with_name('image_extract_icon_expected.json')).read_text(encoding='utf-8'))
 
     def record(self, backend='gdi', suite='window', role='rebuilt'):
         case = self.fixture['cases'][backend][suite]

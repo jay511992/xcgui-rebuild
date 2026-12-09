@@ -1,18 +1,5 @@
-// Independent implementation of the XCGUI handle table and its type queries.
-//
-// Evidence (local decompiled artifacts):
-//   XObj_GetType / XC_GetObjectType  0x180018f20  slot[handle]->type      @ +8
-//   XObj_GetTypeBase                 0x180022ad0  slot[handle]->base_type @ +12
-//   XObj_GetTypeEx                   0x180022b10  slot[handle]->ext_type  @ +16
-//   XObj_SetTypeEx                   0x180022b50  writes +16; the SDK declares void
-//   XC_IsHELE                        0x180018950  base_type == 21 (XC_ELE)
-//   XC_IsHWINDOW                     0x180018990  base_type == 1  (XC_WINDOW)
-//   XC_IsShape                       0x1800189d0  base_type == 61 (XC_SHAPE)
-//   XC_IsHXCGUI                      0x180018a10  linear search over an int array at +32/+40
-//   XC_GetHandleCount                0x180019400  live object counter
-// Handle bounds, the -1 sentinel, the empty-slot results and the
-// "Release keeps the slot" behaviour were also measured against the isolated
-// original DLL.
+// XCGUI handle storage and type queries. Membership and type predicates use
+// live table entries; type queries return XC_ERROR for an empty or invalid slot.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 

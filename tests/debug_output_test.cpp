@@ -209,7 +209,7 @@ int wmain(int argc, wchar_t** argv) {
         std::printf("FAIL the rebuilt DLL must stay absent from the oracle process\n");
         return 3;
     }
-    HMODULE module = ::LoadLibraryW(L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll");
+    HMODULE module = ::LoadLibraryW(XCGUI_ORIGINAL_DLL_PATH);
     if (!module) {
         std::printf("FAIL the pinned original DLL could not be loaded\n");
         return 4;

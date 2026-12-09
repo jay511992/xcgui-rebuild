@@ -1,27 +1,9 @@
 // Core initialization exports: XInitXCGUI / XExitXCGUI / XC_IsInit /
 // XC_RegisterWindowClassName.
 //
-// Evidence (local decompiled artifacts):
-//   XC_IsInit                  0x180022570  returns the global init flag (n2 != 0)
-//   XInitXCGUI                 0x180022460  forwards to sub_180021900(bD2D)
-//   XExitXCGUI                 0x180022560  thunk to XExitXCGUI_0
-//   XC_RegisterWindowClassName 0x180018CD0  GetClassInfoExW hit -> 1, else RegisterClassExW
-//                                          (CS_DBLCLKS, cbSize 80, library WndProc) and push the
-//                                          name into a global vector; failure -> 0
-//   sub_180021900              CoInitialize + HeapSetInformation + hInstance + register the
-//                              "XCGUI" class (retry "XCGUI:%d" up to 100 times) + two clipboard
-//                              formats + Shcore!GetDpiForMonitor + optional D3D11 probe and
-//                              d2d1/DWrite/WIC factories + GdiplusStartup + backend selection;
-//                              second call logs and returns 0
-//   XExitXCGUI_0               closes the internal window, stops animations, tears the backend
-//                              down, GdiplusShutdown, CoUninitialize, UnregisterClassW for every
-//                              tracked name, clears the flag and calls the optional exit callback
+// Initialization owns the backend factories, its registered window classes,
+// and its COM initialization. Call shutdown after destroying dependent objects.
 //
-// This build has no window or control model yet, so the internal top-level window, the animation
-// list and the optional exit callback do not exist. Everything that is observable in this build -
-// the init state machine, the registered window classes, the clipboard formats, the GDI+ token and
-// the D2D/WIC/DWrite factories - is implemented for real. docs/VERIFICATION-142.md records the
-// remaining gaps explicitly.
 // xcgui_rebuild.h is deliberately not included here: its `struct POINTF` (the official header
 // tells users to comment that definition out when it clashes) collides with the `POINTF` that
 // ocidl.h declares for the COM headers this file needs. None of the exports below uses an XCGUI
@@ -69,8 +51,7 @@ LRESULT CALLBACK XCGUIWindowProc(HWND window, UINT message, WPARAM wparam, LPARA
     if (xcgui::HandleDeferredWindowDestroyMessage(window, message)) return 0;
     LRESULT element_result = 0;
     if (xcgui::ui::DispatchWindow(window, message, wparam, lparam, element_result)) return element_result;
-    // Original WndProc RVA0x220f0 returns WVR_REDRAW without DefWindowProc's
-    // client inset. In particular, minimized borderless windows retain their
+    // Skip the default inset so a minimized borderless window retains its
     // native minimized rectangle as client size instead of 0x0.
     if (message == WM_NCCALCSIZE && xcgui::UsesBorderlessWindowClient(window)) {
         return WVR_REDRAW;
@@ -107,9 +88,8 @@ bool RegisterClassLocked(const wchar_t* name) {
     return true;
 }
 
-// Releases the Direct2D/WIC/DWrite objects and modules. The backend flag is deliberately NOT
-// touched here: the original writes it only from XInitXCGUI (sub_180028CA0), and the measured
-// original behaviour after XExitXCGUI is `XC_IsEnableD2D() == 1` with all factories released.
+// Release the backend objects without changing the last selected backend flag.
+// After shutdown the flag can still be true while every factory is null.
 void ReleaseBackend() {
     xcgui::images::ReleaseNaturalRenderer();
     if (g_dwrite_factory != nullptr) {
@@ -301,11 +281,8 @@ extern "C" BOOL WINAPI XC_IsInit() {
     return g_initialized ? TRUE : FALSE;
 }
 
-// Backend accessors. The original returns the raw globals written by sub_180021900
-// (qword_18033A378 / ppv / qword_18033A380) and the backend flag stored in the global state at
-// +704 (written by sub_180028CA0). The official declarations type the factories as `vint`
-// (__int64), so the pointer value is passed through unchanged. Neither takes a lock in the
-// original either, so a caller that reads during XExitXCGUI sees the same torn state.
+// The factory accessors return borrowed pointer values as vint. Callers must
+// not read or use those pointers concurrently with shutdown.
 extern "C" intptr_t WINAPI XC_GetD2dFactory() {
     return reinterpret_cast<intptr_t>(g_d2d_factory);
 }

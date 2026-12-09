@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from compare_window_timers_oracle import validate_output, compare_outputs
+from reference_identity import RECORDED_REFERENCE
 
 
 class WindowTimersComparatorTests(unittest.TestCase):
@@ -30,7 +31,7 @@ CALL|XWnd_KillTimer|count=12
 RESULT=PASS checks=45 failures=0
 '''
     safety = 'SAFETY|invalid=null,forged,stale|set=0|kill=0|thread-timers=0\n'
-    load = 'ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d|path=I:/XCGUI.dll\n'
+    load = 'ORIGINAL_LOAD|sha256=recorded-reference|path=recorded-test-input\n'
 
     def setUp(self):
         self.normal = self.observations + self.common + self.safety
@@ -75,7 +76,7 @@ RESULT=PASS checks=45 failures=0
 
     def test_rejects_wrong_original_gate_and_unexpected_output(self):
         for output, role in [(self.observations + self.common, 'oracle'), (self.original, 'rebuilt'),
-                             (self.original.replace('fd3e5d3', '0000000'), 'oracle'),
+                             (self.original.replace(RECORDED_REFERENCE, 'wrong-recording'), 'oracle'),
                              (self.normal + 'garbage\n', 'rebuilt'), (self.original, 'typo')]:
             with self.subTest(role=role), self.assertRaises(ValueError):
                 validate_output(output, '', 0, role)

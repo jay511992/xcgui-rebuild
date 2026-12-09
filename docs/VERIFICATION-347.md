@@ -16,7 +16,7 @@
 
 ## 尚未完成的行为
 
-144 DPI完整RGB仍有确定的渲染差异：每后端12场景、84,540像素，GDI有3,890个不同RGB像素，WIC有4,652个，WIC部分场景还包含一行/列边缘差异。居中位置和完整几何验证通过，像素差异由原55项支撑pending保留；本批没有宣称144 DPI渲染完全相同。[后继修复计划](superpowers/plans/2026-12-05-image-renderer-parity.md)将替换当前AlphaBlend采样，采用对应GDI+/硬件D2D路径。
+144 DPI完整RGB仍有确定的渲染差异：每后端12场景、84,540像素，GDI有3,890个不同RGB像素，WIC有4,652个，WIC部分场景还包含一行/列边缘差异。居中位置和完整几何验证通过，像素差异由原55项支撑pending保留；本批没有宣称144 DPI渲染完全相同。后继修复计划将替换当前AlphaBlend采样，采用对应GDI+/硬件D2D路径。
 
 全库还剩1659项行为，其中55项已导出但行为待补，1604项尚未导出。严格全库门禁按预期退出1：`names=402/2006; missing=1604; extra=0; export-ordinal mismatches=0`。当前包是已验收子集，不能作为完整参考实现替换。
 
@@ -33,4 +33,4 @@
 - [ ] 目标部署机器的系统缩放、显卡和真人交互。
 - [ ] 全部2006项行为与严格全库门禁。
 
-[正式收据](../.scratch/repair-20261204/release-347-image-center-r1/receipt.json) · [公共日志](../.scratch/repair-20261204/release-347-image-center-r1/public-release.stdout.log) · [实际居中包消费者](../.scratch/repair-20261204/release-347-image-center-r1/image-center-public-smoke/package-receipt.json) · [34场景包验收](../.scratch/repair-20261204/release-347-image-center-r1/completion-package/receipt.json) · [逐接口证据](EVIDENCE-XIMAGE-CENTER.md) · [独立审查](../.scratch/repair-20261204/review-image-center/report.md) · [唯一续作检查点](../.scratch/repair-20261204/progress.md)
+正式收据 · 公共日志 · 实际居中包消费者 · 34场景包验收 · [逐接口证据](EVIDENCE-XIMAGE-CENTER.md) · 独立审查 · 唯一续作检查点

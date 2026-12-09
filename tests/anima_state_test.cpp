@@ -1,4 +1,4 @@
-﻿// Observations for the animation lifecycle/group/item exports added by the
+// Observations for the animation lifecycle/group/item exports added by the
 // 134-export increment.
 //
 // Compiled twice: once resolving every export from the isolated original XCGUI.dll
@@ -129,7 +129,7 @@ int wmain() {
         std::fprintf(stderr, "the rebuilt DLL must stay absent from the oracle process\n");
         return 3;
     }
-    HMODULE module = LoadLibraryW(L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll");
+    HMODULE module = LoadLibraryW(XCGUI_ORIGINAL_DLL_PATH);
     if (!module) {
         std::fprintf(stderr, "cannot load the pinned original DLL\n");
         return 4;

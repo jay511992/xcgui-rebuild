@@ -11,6 +11,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from recorded_fixture import require_recording
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('image_oracle', ROOT / 'tools/compare_image_data_oracle.py')
 oracle = importlib.util.module_from_spec(spec)
@@ -22,10 +24,10 @@ class ImageComparatorTests(unittest.TestCase):
     def run_records(self, mutate=lambda text, backend, mode: text, returncode=0, stderr=b''):
         def recorded_run(command, **kwargs):
             role, backend, mode = command[1][2:], command[3], command[4]
-            stdout = (RECORDS / f'{role}-{backend}-{mode}.stdout.log').read_text(encoding='utf-8-sig')
+            stdout = require_recording(RECORDS / f'{role}-{backend}-{mode}.stdout.log').read_text(encoding='utf-8-sig')
             return SimpleNamespace(stdout=mutate(stdout, backend, mode).encode('utf-8'), stderr=stderr, returncode=returncode)
 
-        with tempfile.TemporaryDirectory(dir=os.environ['PI_SCRATCH_DIR']) as evidence:
+        with tempfile.TemporaryDirectory(dir=os.environ.get('PI_SCRATCH_DIR')) as evidence:
             arguments = ['compare_image_data_oracle.py', '--probe', 'recorded-probe', '--original-dll', 'recorded-original',
                          '--rebuilt-dll', 'recorded-rebuilt', '--evidence-dir', evidence]
             with patch.object(oracle.subprocess, 'run', side_effect=recorded_run), patch.object(sys, 'argv', arguments), contextlib.redirect_stdout(io.StringIO()):

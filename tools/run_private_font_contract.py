@@ -7,9 +7,6 @@ from compare_private_font import FAMILY, check_clone_bridge, check_format_order,
 from private_font_cases import CLONE_LIFETIMES, case_output, contract_cases, format_order_input
 from run_private_font_scenes import run_probe
 
-ORIGINAL = Path(r'.\XCGUI.dll')
-
-
 def reference_boundary(case):
     """Exact observed original failures; no other abnormal exit is accepted."""
     if case['lifetime'] == 'after-xexit':
@@ -160,7 +157,7 @@ def compare_bridge_scenes(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('original-probe', 'candidate-probe', 'candidate-dll', 'fixtures', 'resource-module', 'evidence-dir'):
+    for name in ('reference-module', 'original-probe', 'candidate-probe', 'candidate-dll', 'fixtures', 'resource-module', 'evidence-dir'):
         parser.add_argument('--' + name, type=Path, required=True)
     args = parser.parse_args()
     evidence = args.evidence_dir.resolve()
@@ -173,7 +170,8 @@ def main():
             row = dict(input=case)
             result['cases'].append(row)
             parsed = {}
-            for side, exe, dll in (('original', args.original_probe, ORIGINAL), ('candidate', args.candidate_probe, args.candidate_dll)):
+            for side, exe, dll in (('original', args.original_probe, args.reference_module),
+                                   ('candidate', args.candidate_probe, args.candidate_dll)):
                 row[side] = run_probe(exe, dll, args.fixtures, args.resource_module,
                                       case_output(evidence, case, side[0]), case['backend'], case['source'],
                                       case['lifetime'], case['size'], case['style'])

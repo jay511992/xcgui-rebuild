@@ -23,8 +23,8 @@ int wmain(int argc, wchar_t** argv) {
         need(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"), "isolated process");
         if (original) {
             role = "original";
-            need(test_support::digest_file(path) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "fixed original gate");
-            std::puts("ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d");
+            need(test_support::digest_file(path) == XCGUI_REFERENCE_SHA256, "fixed original gate");
+            std::puts("ORIGINAL_LOAD|sha256=" XCGUI_REFERENCE_SHA256);
         }
         module = LoadLibraryW(path.c_str());
 #endif

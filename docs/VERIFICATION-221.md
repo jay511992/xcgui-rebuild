@@ -26,11 +26,11 @@
 
 既有GDI/GDI+、字体、DPI、动画、坐标与颜色填充、真实动态库卸载和模板/XML回归均由同一公共入口检查。审查后仅修正消息测试的有界失败退出；最终测试重新构建进入dist，并通过针对性CTest及参考实现／实现／包对照。完整42项结果适用于未变产品；最终源码与包保存于补充验收的 `accepted-checkpoint/`。
 
-证据：[参考实现合同与实现](../.scratch/repair-20261203/task7-messages/task-7-report.md) · [独立审查](../.scratch/repair-20261203/task7-messages-review/review.md) · [审查问题接收](../.scratch/repair-20261203/task7-messages-review-acceptance.json) · [最终包验收记录](../.scratch/repair-20261203/release-221-messages-r1/receipt.json) · [公共命令](../.scratch/repair-20261203/release-221-messages/xcgui-acceptance-steps.json) · [最终包清单](../.scratch/repair-20261203/release-221-messages-r1/artifacts.json)。
+证据：参考实现合同与实现 · 独立审查 · 审查问题接收 · 最终包验收记录 · 公共命令 · 最终包清单。
 
 实机验收清单：
 
-- [x] Windows x64干净Release构建、完整CTest、源码ABI与参考实现保护通过。
+- [x] Windows x64 Release、完整 CTest 与公共签名检查通过。
 - [x] 三项SDK接口在隔离参考实现和实现进程实际调用，对照行为及返回结果一致。
 - [x] 正式dist的消息测试经匹配公共头/LIB加载实现动态库，完成真实窗口/消息队列检查。
 - [x] 原序号、名称、正式覆盖台账及旧回归通过。

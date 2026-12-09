@@ -1,6 +1,5 @@
 ﻿// Independent GDI+ text measurement. Never loads/calls original XCGUI.
-// Evidence: decompiled/0001/19650,19b70,19e00,1a0b0; 0008/8bd30;
-// 0002/21840. PE 2e7090 is {0,0,10000,10000}; tabs are {offset0,step20}.
+// Unbounded measurement uses a 10000-by-10000 layout and tab stops every 20 units.
 #define XCGUI_REBUILD_IMPLEMENTATION
 #include "xcgui_rebuild.h"
 #include "font_native.h"

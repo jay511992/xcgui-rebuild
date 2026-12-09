@@ -1,4 +1,4 @@
-# ImgFrame_Attach 的槽替换与引用寿命已通过候选验收
+# ImgFrame_Attach：图片槽替换与引用寿命
 
 `void WINAPI ImgFrame_Attach(HIMAGE* slot, HIMAGE image)` 使用原 ordinal22。调用者提供可读写的8字节 `HIMAGE` 存储；成功存入的有效 frame 持有一份引用。
 
@@ -10,21 +10,15 @@ ImgFrame_Attach(&slot, nullptr); // 释放 slot 的引用并清槽
 
 完整 raw64 相等时直接返回，包括相同的失效值和非 frame 值。不同值按顺序执行：查找并 Release 旧 frame、清槽、查找新 frame、保存完整 raw64、AddRef。注册表使用 low32 查找。raw64 不同但 low32 相同的最后一份引用会先销毁对象，因此新查找失败、槽归零。`refs0` 与关闭 auto-destroy 时的负引用、失效旧值、共享 source 和外持 native 均按参考实现实测。已有 adapter `ImageCell::Set` 保持其原顺序。
 
-## ABI 先于实现通过
+## 名称、序号和实际调用
 
-固定参考实现版本 `<reference-version>`，SHA256 `<reference-binary-digest>`；入口 RVA `0xf6340`、ordinal22。`docs/abi-evidence/image-frame-attach/entry.txt` 保存49条完整指令；`caller-XBkObj_SetImage.txt` 绑定 SDK 返回 void 的调用方及 RVA `0x300bf` 的直接尾跳。
-
-未改动的门禁返回0，`failed=[]`、`passed=["ImgFrame_Attach"]`，绑定完整两参数、调用者可写8字节槽及固定目标 PE。`HIMAGE*` 是项目接口拼写。原 `XDraw_GetOffsetWnd` 未决记录保留。基线425导出的缺入口动态 RED 与 `__imp_ImgFrame_Attach` 链接 RED 均保留。
-
-## 同版参考实现、候选与实际包
-
-31项输入各覆盖 GDI+/WIC。每个进程通过名称附加一次，通过 ordinal22 清空一次，并记录槽 raw64/护栏、frame/source 类型与引用、native 身份、完整3×2像素及清理。期望文件 `tests/image_frame_attach_expected.json` 逐项等于实际 `original-r4` receipt。
+31 项输入各覆盖 GDI+ 和 WIC。每个进程按名称附加图片，按序号 22 清空槽，并检查槽的完整 64 位值、缓冲区边界、图片与来源的类型和引用、完整 3×2 像素及资源清理。
 
 | 验收实物 | 进程 | 检查 | 行为观测 | 公共调用 | 真正动态卸载 |
 |---|---:|---:|---:|---:|---:|
-| 固定 gate 参考实现 original-r4 | 62 | 372 | 2642 | 3400 | 62 |
-| 候选 candidate-r4 | 62 | 372 | 2642 | 3400 | 62 |
-| 新编实际包 dynamic/linked | 124 | 744 | 5284 | 6800 | 62 |
+| 对照 | 62 | 372 | 2642 | 3400 | 62 |
+| 送验构建 | 62 | 372 | 2642 | 3400 | 62 |
+| 实际包的动态加载与链接消费者 | 124 | 744 | 5284 | 6800 | 62 |
 
 每组名称与 ordinal22 调用数分别为62、62、124。全部最终248个矩阵进程通过；比较器逐字段核对实际参考实现。实际包用包内公头/LIB新编两个消费者，在两个后端各执行31项；linked 进程保留映射直到进程结束，dynamic 进程确认 `FreeLibrary` 后模块消失。包内 ABI 消费者及426项名称/原 ordinal/地址归属 smoke 另行通过。
 
@@ -40,18 +34,6 @@ ImgFrame_Attach(&slot, nullptr); // 释放 slot 的引用并清槽
 
 普通默认runtime仍覆盖在已通过的10项数据/资源/卸载/包/registry-growth回归中；相关测试和 `src/init_core.cpp` 与base逐字节相同。同步fixture只改变本探针的测量前提。比较器另有缺清理和Hook窗口泄漏的拒错RED→GREEN。
 
-## 证据与正式采用
+## 适用范围
 
-所有owner证据位于 [.scratch/repair-20261204/image-frame-attach](../.scratch/repair-20261204/image-frame-attach/)：
-
-- `evidence/final-acceptance-inventory-r4.json`：逐API调用、逐case参考实现/候选/包、fixture完整清理、普通默认runtime范围。
-- `evidence/package-r4/package-receipt.json`：真实包 `package/x64`，fresh public消费者构建目录 `attach-public-build-r4`。
-- `evidence/regressions-r4/ctest-inventory.json`、`ctest-results.xml`、`LastTest.log`：实际27项回归。
-- `evidence/abi-gate-pass.json`、`offline-final-checks.json`、`strict-full-contract-r4.run.json`：ABI、426声明/导出、计数与严格全库gate。
-- `evidence/resource-baseline-r1/`、`resource-baseline-r2/`、`candidate-r1/`、`candidate-r2/`、`resource-pair-r3/`：旧测量前提、期望与失败。
-
-候选计数为371行为 /426导出 /55已导出待行为 /349参考实现对照；严格全库gate预期exit1，remaining1635、missing1580，W05余21。正式根仍以主采用及公共Release收据为准；生成 `coverage.csv`/`COVERAGE.md` 由该Release再生成。NULL或不可写slot不属于可调用前提。其他操作系统与未列输入未执行。
-
-## 正式根验收 · 2026-12-07
-
-实际dist已通过公共Release 134/134步骤、433/433 CTest聚合验收及124个新编消费者进程。正式371行为/426导出/55待行为/349参考实现对照；[正式报告与环境边界](VERIFICATION-371.md)。
+空指针或不可写的槽不在支持范围。2026-12-07 的实际包通过 134 个 Release 步骤、433 项 CTest 和 124 个新编消费者进程。当时共验收 371 项行为、导出 426 项，55 项已导出待补行为。见[正式报告与环境边界](VERIFICATION-371.md)。

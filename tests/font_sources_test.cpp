@@ -1,4 +1,4 @@
-﻿// Native Font/query/clone ownership tests. Private file/memory/RC experiments are
+// Native Font/query/clone ownership tests. Private file/memory/RC experiments are
 // retained in PI scratch with their failures and are NOT counted as implemented.
 #include <windows.h>
 #include <objidl.h>
@@ -12,6 +12,7 @@
 #include <stdexcept>
 #include <vector>
 #define wmain unused_legacy_font_entry
+#include "oracle_support.h"
 #include "font_test.cpp"
 #undef wmain
 
@@ -73,8 +74,8 @@ int wmain() {
         require(n>0 && n<32768 && fs::path(scratch).is_absolute(),"absolute session scratch required");
 #ifdef XCGUI_ORIGINAL_ORACLE
         require(absent(L"XCGUI_rebuilt.dll"),"no rebuilt DLL in original probe");
-        const fs::path original=L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll";
-        require(digest_file(original)=="fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d","pinned original hash");
+        const fs::path original=XCGUI_ORIGINAL_DLL_PATH;
+        require(digest_file(original)==XCGUI_REFERENCE_SHA256,"pinned original hash");
         module=LoadLibraryW(original.c_str()); require(module!=nullptr,"load exact original");
         wchar_t loaded[32768]{}; require(GetModuleFileNameW(module,loaded,32768) && fs::equivalent(loaded,original),"loaded original path");
 #define BIND(pointer,name) pointer=reinterpret_cast<decltype(pointer)>(GetProcAddress(module,#name)); require(pointer!=nullptr,#name)

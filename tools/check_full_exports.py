@@ -2,21 +2,20 @@
 from __future__ import annotations
 import argparse
 import csv
-import json
 from pathlib import Path
 from check_binary import PEImage
+from export_contract import API_ORDINALS, load_original_ordinals
+from generate_coverage import COVERAGE_CSV
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dll", type=Path, required=True)
     args = parser.parse_args()
-    project = Path(__file__).resolve().parents[1]
-    entries = json.loads((project.parent / "xcgui_recovered/exports.json").read_text(encoding="utf-8-sig"))["named_entries"]
-    expected = {e["name"]: e["ordinal"] for e in entries}
+    expected = load_original_ordinals(API_ORDINALS)
     image = PEImage(args.dll)
     names = image.export_names()
-    with (project / "docs/coverage.csv").open(encoding="utf-8-sig", newline="") as stream:
+    with COVERAGE_CSV.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     missing = sorted(set(expected) - set(names))
     extra = sorted(set(names) - set(expected))

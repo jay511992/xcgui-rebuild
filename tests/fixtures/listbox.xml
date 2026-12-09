@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Skeleton: dispatcher 0x180221240 type 2; old layoutObject root alias. -->
+<!-- List box template (type 2), using the layoutObject root alias. -->
 <xc_template_listBox>
   <layoutObject itemID="200" name="列表框根" text="行&#10;换&#x9;列">
     <editUI itemID="201" text="输入">

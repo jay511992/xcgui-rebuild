@@ -3,13 +3,15 @@ from pathlib import Path
 import sys
 import unittest
 
+from recorded_fixture import require_recording
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from compare_adapter_images import expected, validate
 
 class AdapterImageOracleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.log = (Path(__file__).parent / 'fixtures/adapter_images_ready_gdi.log').read_text(encoding='utf-8')
+        cls.log = require_recording(Path(__file__).parent / 'fixtures/adapter_images_ready_gdi.log').read_text(encoding='utf-8')
         cls.reference = expected('gdi')
 
     def reject(self, text, stderr='', code=0):

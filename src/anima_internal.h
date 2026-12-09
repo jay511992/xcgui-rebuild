@@ -36,9 +36,7 @@ enum class ItemKind : int {
     layout_size = 17,
 };
 
-// The original stores a per-item class discriminator at +64 (measured from the
-// decompiled XAnimaMove_SetFlag / XAnimaRotate_SetCenter / XAnimaScale_SetPosition
-// bodies: 1 = move, 2 = rotate, 3 = scale). Those setters reject every other kind.
+// Move, rotate and scale setters each require the matching item subtype.
 constexpr int kSubtypeNone = 0;
 constexpr int kSubtypeMove = 1;
 constexpr int kSubtypeRotate = 2;
@@ -63,18 +61,16 @@ struct AnimationItem {
     // getter, so their values are not part of any observable contract.
     int payload_a;
     int payload_b;
-    // State added for the 134-export increment (all measured against the original
-    // field offsets where the decompiled bodies expose one).
-    funAnimationItem callback;   // +128 in the original item
-    vint user_data;              // +136
-    BOOL auto_destroy;           // +112
-    BOOL complete_release;       // +108
-    BOOL released;               // this build: handle was withdrawn after completion
-    int move_flags;              // +164 for move items (animation_move_ bits)
-    float center_x;              // +144 for rotate items
-    float center_y;              // +148
-    BOOL center_offset;          // +152
-    int scale_position;          // +164 for scale items (position_flag_)
+    funAnimationItem callback;
+    vint user_data;
+    BOOL auto_destroy;
+    BOOL complete_release;
+    BOOL released;               // handle was withdrawn after completion
+    int move_flags;              // animation_move_ bits for move items
+    float center_x;
+    float center_y;
+    BOOL center_offset;
+    int scale_position;          // position_flag_ for scale items
 };
 
 // Created by XAnima_Create (type 131) and filled by the item creators.
@@ -89,8 +85,7 @@ struct AnimationSequence {
     AnimationItem** items;
     std::size_t item_count;
     std::size_t item_capacity;
-    // Scheduler state. `stop_flag` mirrors the original +164 flag that
-    // XAnima_Start clears and XAnima_Stop/XAnima_Run write.
+    // Scheduler state. XAnima_Start clears stop_flag; Stop and Run update it.
     funAnimation callback;
     HXCGUI redraw_ui;
     int stop_flag;
@@ -149,8 +144,7 @@ inline AnimationItem* AsItem(HXCGUI handle) {
     return reinterpret_cast<AnimationItem*>(header);
 }
 
-// Resolves an item and verifies its class discriminator, matching the original's
-// "type 133 and +64 == expected" guard for the three configuration exports.
+// Resolves a type-133 item and checks that its subtype matches the setter.
 inline AnimationItem* AsItemOfSubtype(HXCGUI handle, int subtype) {
     AnimationItem* item = AsItem(handle);
     if (item == nullptr || item->subtype != subtype) {

@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 
-ORIGINAL_SHA256 = 'fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d'
+from reference_identity import ORIGINAL_SHA256
 ORDINALS = dict(XWnd_Center=1860, XWnd_CenterEx=1861, XWnd_AdjustInScreen=1856,
     XWnd_GetCursorPos=1896, XWnd_CloseWindow=1864, XWnd_SetMinimumSize=1950,
     XWnd_EnableLimitWindowSize=1879, XWnd_GetCursor=1895, XWnd_SetCursor=1942,

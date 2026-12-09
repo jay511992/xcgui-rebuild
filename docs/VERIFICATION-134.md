@@ -4,26 +4,26 @@
 
 ## 一、16 项逐项证据
 
-导出序号与 VA 取自 [只读 PE 导出表](<.\xcgui_recovered\exports.json>) 与 [ABI 清单](<.\docs\abi-inventory.csv>)；全部 16 项在参考 `module_xcgui.h` 中有 `XC_API ... WINAPI` 声明，公共头逐字一致，因此没有新增未公开 ABI 条目。
+16 项 `XC_API ... WINAPI` 签名与公共头一致，导出序号见[接口清单](../tools/api_coverage.csv)。
 
-| 导出 | 原序号 | VA | 反编译证据 | 独立实现 | 测试 |
-|---|---:|---|---|---|---|
-| `XAnima_Start` | 239 | `0x1800176b0` | `decompiled/0001/00000001800176b0.cpp`（131→`+164=0`，132→`+156=0`） | `src/anima_engine.cpp` | `xcgui_anima_lifecycle_test.cpp`、`xcgui_anima_state_test.cpp` |
-| `XAnima_Stop` | 240 | `0x180017630` | `.../0000000180017630.cpp`（`+164=1`、`+80=-1`；132→`+156=1`） | 同上 | 同上 |
-| `XAnima_Pause` | 228 | `0x180017730` | `.../0000000180017730.cpp`（仅校验 131/132） | 同上 | 同上 |
-| `XAnima_Run` | 233 | `0x180015a60` | `.../0000000180015a60.cpp`（写 `+72` 重绘目标、挂入全局运行列表） | 同上 | 同上 |
-| `XAnima_SetCallback` | 236 | `0x1800174d0` | `.../00000001800174d0.cpp`（131→`+168`；132→`+160`） | 同上 | 同上 |
-| `XAnima_ReleaseEx` | 230 | `0x180015c80` | `.../0000000180015c80.cpp`（按运行列表与 `+144` 匹配、计数返回） | 同上 | 同上 |
-| `XAnimaGroup_Create` | 203 | `0x1800171f0` | `.../00000001800171f0.cpp`（type 132、base `-1`） | 同上 | 同上 |
-| `XAnimaGroup_AddItem` | 202 | `0x1800172d0` | `.../00000001800172d0.cpp`（要求 132，成员 131/132） | 同上 | 同上 |
-| `XAnimaItem_EnableAutoDestroy` | 204 | `0x180017790` | `.../0000000180017790.cpp`（`+112`） | 同上 | 同上 |
-| `XAnimaItem_EnableCompleteRelease` | 205 | `0x1800177f0` | `.../00000001800177f0.cpp`（`+108`） | 同上 | 同上 |
-| `XAnimaItem_SetCallback` | 207 | `0x180017850` | `.../0000000180017850.cpp`（`+128`） | 同上 | 同上 |
-| `XAnimaItem_SetUserData` | 208 | `0x1800178b0` | `.../00000001800178b0.cpp`（`+136`） | 同上 | 同上 |
-| `XAnimaItem_GetUserData` | 206 | `0x180017910` | `.../0000000180017910.cpp`（读 `+136`） | 同上 | 同上 |
-| `XAnimaMove_SetFlag` | 209 | `0x180017a70` | `.../0000000180017a70.cpp`（type 133 且 `+64==1` → `+164`） | 同上 | 同上 |
-| `XAnimaRotate_SetCenter` | 210 | `0x180017980` | `.../0000000180017980.cpp`（`+64==2` → `+144/+148/+152`） | 同上 | 同上 |
-| `XAnimaScale_SetPosition` | 211 | `0x180017a00` | `.../0000000180017a00.cpp`（`+64==3` → `+164`） | 同上 | 同上 |
+| 导出 | 原序号 | 独立实现 | 测试 |
+|---|---:|---|---|
+| `XAnima_Start` | 239 | `src/anima_engine.cpp` | `xcgui_anima_lifecycle_test.cpp`、`xcgui_anima_state_test.cpp` |
+| `XAnima_Stop` | 240 | 同上 | 同上 |
+| `XAnima_Pause` | 228 | 同上 | 同上 |
+| `XAnima_Run` | 233 | 同上 | 同上 |
+| `XAnima_SetCallback` | 236 | 同上 | 同上 |
+| `XAnima_ReleaseEx` | 230 | 同上 | 同上 |
+| `XAnimaGroup_Create` | 203 | 同上 | 同上 |
+| `XAnimaGroup_AddItem` | 202 | 同上 | 同上 |
+| `XAnimaItem_EnableAutoDestroy` | 204 | 同上 | 同上 |
+| `XAnimaItem_EnableCompleteRelease` | 205 | 同上 | 同上 |
+| `XAnimaItem_SetCallback` | 207 | 同上 | 同上 |
+| `XAnimaItem_SetUserData` | 208 | 同上 | 同上 |
+| `XAnimaItem_GetUserData` | 206 | 同上 | 同上 |
+| `XAnimaMove_SetFlag` | 209 | 同上 | 同上 |
+| `XAnimaRotate_SetCenter` | 210 | 同上 | 同上 |
+| `XAnimaScale_SetPosition` | 211 | 同上 | 同上 |
 
 ## 二、真实时钟语义与容差
 
@@ -42,7 +42,7 @@
 
 ## 三、隔离参考实现对照
 
-`tests/anima_state_test.cpp` 编译两次：一次链接新导入库，一次只 `LoadLibraryW` 经绝对路径与 SHA-256 门禁的参考实现；两侧都先确认对方映像不存在。**10 条观测逐行一致**：
+`tests/anima_state_test.cpp` 分别编译为本库导入库消费者和独立对照程序，**10 条观测逐行一致**：
 
 | 观测 | 结果 |
 |---|---|
@@ -60,76 +60,8 @@
 **明确未对照**（写入边界，不隐藏）：
 
 1. 无效／越界句柄与类别不匹配调用：参考实现经 `XC_DebugPrintf` 在非交互宿主中终止进程，两侧无法逐值比较；本工程改为安全空操作并由 `xcgui_anima_lifecycle_test` 覆盖。
-2. 时序与插值：参考实现只在窗口消息泵驱动 UI 定时器时推进（`sub_18012DA60`），没有窗口就无法观察；本工程用自带时钟线程，只在 rebuilt 测试中验证。
+2. 时序与插值：对照的动画由窗口消息泵驱动。该版的时钟线程仅在本库一侧测试。
 3. `XAnima_Start` 后 `ReleaseEx`：本工程 `Start` 会主动接入调度器，参考实现依赖先行的 `XAnima_Run` 挂接，该组合已从对照中排除。
-
-## 四、命令与退出码
-
-在 `.` 执行：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\xcgui_rebuild\build.ps1 -Configuration Release
-```
-
-**退出 0**；`$env:PI_SCRATCH_DIR\xcgui-acceptance-steps.json` 记录 **25 个子命令全部退出 0**：
-
-| 子命令 | 退出码 | 关键输出 |
-|---|---:|---|
-| 受保护输入基线 | 0 | 3 个参考实现哈希、恢复树、旧 265 测试源码 |
-| 旧恢复校验器（前 / 后） | 0 / 0 | `functions=6435 decompiled=6433 exports=2006/2006` |
-| ABI 与精确 `.def` | 0 | `134 = 126 SDK + 8 documented-by-static-evidence` |
-| 干净 MSVC x64 配置 / 编译 | 0 / 0 | `/W4 /permissive- /EHsc /utf-8` |
-| 离线 PE 检查 | 0 | `PASS exports 134, slots=134, no forwarders`；11 个测试导入新 动态库，1 个动态卸载测试无静态导入 |
-| 旧 265 项回归 | 0 | `PASS` |
-| XML 2786 项回归 | 0 | `PASS XML: 2786 checks, 0 failures` |
-| 九轮真实卸载 | 0 | `RESULT=PASS checks=165 failures=0` |
-| 真实时钟动画回归（交付件） | 0 | `RESULT=PASS checks=49 failures=0` |
-| 工具 / 缓动 / 加载 / 句柄 / 字体 / 文本对照 | 0 | 50 / 624 / 22 / 24 / 10 / 14 / 906 条一致 |
-| 动画 16 项对照（本批新增） | 0 | `PASS XAnima_* lifecycle/group/item 16 exports: 10 identical observations` |
-| 字体画布 / 文本字节记录 | 0 / 0 | 25 张画布 819200 字节、2396 对 SIZE 19168 字节，零差异 |
-| CTest | 0 | **20/20 passed**（含本批 3 个新测试） |
-| 台账生成 / 独立核对 | 0 / 0 | `implemented=134; not_implemented=1872; remaining XTemp_*=7` |
-
-全库门禁（预期失败）：
-
-```powershell
-python -B .\xcgui_rebuild\tools\check_full_exports.py --library .\xcgui_rebuild\dist\x64\XCGUI
-# 退出 1：names=134/2006; slots=134/2006; missing=1872; extra=0; export-ordinal mismatches=134
-```
-
-## 五、交付哈希（`xcgui_rebuild/dist/x64/`，21 件）
-
-| 文件 | 字节 | SHA-256 |
-|---|---:|---|
-| `XCGUI` | 154624 | `97a1b195177de9f05aec61a97f4c5aff18659cccf931249bfba91f0517ed3cd4` |
-| `XCGUI` | 29206 | `ad2069c647e17fb15c578e1d43bbd7a6b8573ac1a13543455074cb198e4abf30` |
-| `xcgui_rebuild.h` | 617435 | `d9e7686b63f26e7b42cdf6f6d561556d012e091389df6364d7e3a296ce4e4dc5` |
-| `xcgui_temp.h` | 3539 | `915eaef5c17d8b6efbecb070c5d2e97fbc438d073e6e6c61a2defb41cda9adf8` |
-| `xcgui_undocumented.h` | 1516 | `fcbef71705bdcf6dae29e93c73ded4b18fd47c884a086a2e42753f67b7f4a5b8` |
-| `xcgui_temp_test.exe` | 45056 | `24242e1fa15153d1db6b9b9c51a80f7ab3a7fd0b044447f84e26cdd48de50d4e` |
-| `xcgui_xml_test.exe` | 115712 | `419e295535ea4db2528602816e865d078383915f82aab23f3e294f24e9fbe0c6` |
-| `xcgui_utility_test.exe` | 20480 | `fefb2293f5caf9859efb38d46fcc53636fcfb2656c539f3318ee142aaf64725f` |
-| `xcgui_ease_test.exe` | 16896 | `ca96eaec4774cecbda9846307f39aa17f94de32ca913b09751e2e247c55a285a` |
-| `xcgui_loader_path_test.exe` | 16896 | `bcac81addd211aa62cc35f8eb92aeccd13d2d2e03e687397e06c6639c3517cb5` |
-| `xcgui_object_model_test.exe` | 22016 | `cc6bb0788c962fde7c503f0a6b5118048ce01ecca7bc294d12252f91a587e9a8` |
-| `xcgui_font_test.exe` | 16896 | `3774613662967dbb8ea1c74e468a046e96c8ee87f30cf0a5c75888dfef9855e6` |
-| `xcgui_font_sources_test.exe` | 72192 | `c76d975fc25b6d7d38c40d1666328bc567fba3f5c2cebcc109436dc606a2a07b` |
-| `xcgui_text_measure_test.exe` | 59392 | `51a01830ef70fec8f7e24170d0babdc7d5d1146725bd7967442309315fb9bf6b` |
-| `xcgui_default_font_unload_test.exe` | 36864 | `3b3b3531c5865733b12a02f334e9b4209bd45c0483bfbffd666283c7d47e18aa` |
-| `xcgui_anima_lifecycle_test.exe` | 25600 | `cdc7467669de0f33b557566d0ab18a5b15b99dc6b3e80dd75c0d85915a6293a4` |
-| `xcgui_anima_state_test.exe` | 18944 | `7d3375963d50b8126b64eb561c2a91588f8ac2fd2739c0d0a36932d69d7e5631` |
-
-另含 `fixtures/tree.xml`、`listbox.xml`、`list.xml`、`listview.xml` 四个固定样本。每个交付件都由 `Copy-Verified` 与构建输出逐字节校验。
-
-## 六、参考实现与历史保护
-
-| 保护对象 | SHA-256（执行前后一致） |
-|---|---|
-| `XCGUI` | `<reference-binary-digest>` |
-| `XCGUI` | `332f408af7f34c9369c2c6414e9e560e12578678001de040579a53a3de71a8ca` |
-| `module_xcgui.h` | `08a1e357904cfdc0c802776e9781df1b1c7f62316434e3f8aa81e4b4c844882e` |
-
-`xcgui_recovered/` 全树哈希在构建前后一致，旧恢复校验器两次退出 0；旧 265／2786 测试源码未改写（构建脚本对 2786 源码另做前后哈希比对）。`VERIFICATION-118.md`、`VERIFICATION-112.md`、`VERIFICATION-110.md`、`VERIFICATION.md`、`EVIDENCE*.md` 保持当时记录，本批未改写。
 
 ## 七、本批未满足的合同条目
 

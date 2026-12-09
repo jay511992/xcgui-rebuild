@@ -332,8 +332,8 @@ int wmain(int argc, wchar_t** argv) {
         require(mode == L"--original" || mode == L"--dll" || mode == L"--missing", "dynamic mode");
         require(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"), "no XCGUI image before explicit load");
         if (mode == L"--original") {
-            require(test_support::digest_file(path) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "fixed original SHA256 gate");
-            std::puts("ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d");
+            require(test_support::digest_file(path) == XCGUI_REFERENCE_SHA256, "fixed original SHA256 gate");
+            std::puts("ORIGINAL_LOAD|sha256=" XCGUI_REFERENCE_SHA256);
         } else {
             require(_wcsicmp(path.filename().c_str(), L"XCGUI_rebuilt.dll") == 0, "rebuilt DLL name");
         }

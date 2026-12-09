@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "suite": "clip",
-  "original_sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+  "original_sha256": "recorded-reference",
   "ordinals": {
     "XImage_LoadMemoryAdaptive": 964,
     "XImage_LoadResAdaptive": 967

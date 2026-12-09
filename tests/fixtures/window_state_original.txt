@@ -1,4 +1,4 @@
-ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d|path=I:/xcide/data/XC-Module/核心[官方]/炫彩界面库/x64/XCGUI.dll
+ORIGINAL_LOAD|sha256=recorded-reference|path=recorded-test-input
 ENV|minimized=160,28|ime=disabled-thread
 ENV|dpi=96|monitor=0,0,1920,1080|work=0,0,1920,1040|initial-style=860b0000|initial-ex=00000200
 OBS|state-96-hidden|zoom=0|visible=0|outer=80,80,400,280|client=320,200|placement=1|normal=80,80,400,280|style-delta=00000000

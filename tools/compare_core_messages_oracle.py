@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 
-ORIGINAL_SHA256 = "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d"
+from reference_identity import ORIGINAL_SHA256
 EXPECTED_CALLS = {"XC_SendMessage": 6, "XC_PostMessage": 4, "XC_PostQuitMessage": 4}
 EXPECTED_ORDINALS = {"XC_SendMessage": 388, "XC_PostMessage": 383, "XC_PostQuitMessage": 384}
 EXPECTED_OBSERVATIONS = {

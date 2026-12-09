@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from compare_window_state_oracle import validate_output, compare_outputs
+from reference_identity import RECORDED_REFERENCE
 
 
 class WindowStateComparatorTests(unittest.TestCase):
@@ -45,7 +46,7 @@ class WindowStateComparatorTests(unittest.TestCase):
     def test_rejects_false_pass_and_wrong_original_loading(self):
         for output,error,code,role in [(self.normal,'',1,'rebuilt'),(self.normal,'failure',0,'rebuilt'),
             (self.normal.replace('RESULT=PASS','RESULT=FAIL'),'',0,'rebuilt'),(self.original,'',0,'rebuilt'),
-            (self.original.replace('fd3e5d3','0000000'),'',0,'oracle'),(self.normal+'unexpected\n','',0,'rebuilt')]:
+            (self.original.replace(RECORDED_REFERENCE,'wrong-recording'),'',0,'oracle'),(self.normal+'unexpected\n','',0,'rebuilt')]:
             with self.subTest(code=code,role=role),self.assertRaises(ValueError):
                 validate_output(output,error,code,role)
 

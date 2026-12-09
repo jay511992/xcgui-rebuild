@@ -13,8 +13,8 @@ int wmain(int argc,wchar_t** argv) {
         require(dwrite || std::wcscmp(argv[3],L"gdi")==0,"known backend");
 #ifdef XCGUI_ORIGINAL_ORACLE
         require(test_support::absent(L"XCGUI_rebuilt.dll"),"original isolation");
-        const fs::path dll=L"I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll";
-        require(test_support::digest_file(dll)=="fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d","fixed original gate");
+        const fs::path dll=XCGUI_ORIGINAL_DLL_PATH;
+        require(test_support::digest_file(dll)==XCGUI_REFERENCE_SHA256,"fixed original gate");
 #else
         require(test_support::absent(L"XCGUI.dll"),"candidate isolation");
         const fs::path dll=fs::absolute(argv[1]);

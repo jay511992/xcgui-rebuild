@@ -290,8 +290,8 @@ long DrawImageModes(std::intptr_t dc_value, std::intptr_t image, bool d2d,
     const int oy = scaled(draw_origin_y - window_origin.y, sy) + viewport_origin.y;
     const int local_x = x - draw_origin_x, local_y = y - draw_origin_y;
     // HDRAW converts the absolute endpoint before subtracting the rounded
-    // canvas origin (sub_18006FF60 / sub_180070430). Separate rounding of
-    // the logical origin and local endpoint loses the odd-origin DPI phase.
+    // canvas origin. Rounding the logical origin and local endpoint separately
+    // loses the odd-origin DPI phase.
     const auto convert_x = [&](int value) { return scaled(value - window_origin.x, sx) + viewport_origin.x - ox; };
     const auto convert_y = [&](int value) { return scaled(value - window_origin.y, sy) + viewport_origin.y - oy; };
     int left = convert_x(x), top = convert_y(y);
@@ -318,7 +318,7 @@ long DrawImageModes(std::intptr_t dc_value, std::intptr_t image, bool d2d,
         dh = convert_y(y - picture_offset_y + h) - convert_y(y - picture_offset_y);
     }
     // Both native stretch paths snap a near-size destination to the complete
-    // bitmap dimensions (sub_180089430 / sub_18006AD00), after HDRAW conversion.
+    // bitmap dimensions after HDRAW conversion.
     const bool near_size = (state.type == 1 || state.type == 4) &&
         !((std::abs(dw - source_width) > 3 || std::abs(dh - source_height) > 3) &&
           (static_cast<float>(dw) / source_width < 0.9f || static_cast<float>(dw) / source_width > 1.1f ||
@@ -327,10 +327,9 @@ long DrawImageModes(std::intptr_t dc_value, std::intptr_t image, bool d2d,
     DeviceDC device_dc(dc);
     if (!device_dc.saved) return E_FAIL;
     if (!d2d) {
-        // Original HDRAW paints at local canvas coordinates, then transfers
-        // that canvas (sub_1800CCE00 / sub_1800CE6D0). A Graphics world
-        // translation changes GDI+'s sampling arithmetic for negative source
-        // extents, even when it lands on exactly the same device rectangle.
+        // Paint in local coordinates before transferring the canvas. A world
+        // translation changes GDI+ sampling for negative source extents even
+        // when it lands on the same device rectangle.
         GdiCanvas canvas;
         const auto initialized = canvas.Initialize(dc,
             static_cast<int>((draw_origin_x - window_origin.x) * sx) + viewport_origin.x,
@@ -356,8 +355,8 @@ long DrawImageModes(std::intptr_t dc_value, std::intptr_t image, bool d2d,
         }
         if (state.type == 0) {
             // Natural images retain fractional local positions. The picture
-            // clip above is local too (sub_180070D20 / sub_180082880); clipping
-            // at rounded absolute HDC coordinates discards the odd-origin edge.
+            // clip above is local too; clipping at rounded absolute HDC
+            // coordinates discards the odd-origin edge.
             const float natural_x = (local_x + (state.center ? (width - image_width) / 2 : 0)) * sx;
             const float natural_y = (local_y + (state.center ? (height - image_height) / 2 : 0)) * sy;
             accept(RotateGdi(graphics, state.angle, natural_x + image_width * sx * 0.5f,
@@ -420,8 +419,7 @@ long DrawImageModes(std::intptr_t dc_value, std::intptr_t image, bool d2d,
             return D2D1::RectF(static_cast<float>(l), static_cast<float>(t), static_cast<float>(r), static_cast<float>(b));
         };
         if (state.type == 1 || state.type == 4) {
-            // Installed type63 stretch/fixed-ratio uses sub_18006AD00,
-            // which does not consume the angle (unlike sub_18006A7D0).
+            // The type-63 stretch and fixed-ratio modes ignore the angle.
             target->DrawBitmap(bitmap, rect(ox + left, oy + top, ox + left + dw, oy + top + dh));
         } else if (state.type == 3) {
             target->PushAxisAlignedClip(rect(ox + left, oy + top, ox + right, oy + bottom), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
@@ -469,7 +467,7 @@ long DrawVerticalScrollBar(std::intptr_t dc_value, bool d2d, int x, int y, int w
         !LPtoDP(dc, reinterpret_cast<POINT*>(&thumb), 2) || !LPtoDP(dc, centers, 2)) return E_FAIL;
     DeviceDC device_dc(dc);
     if (!device_dc.saved) return E_FAIL;
-    // sub_1801658C0 / sub_1800325C0: normal track E6 and full-width thumb BE.
+    // Normal track E6 and full-width thumb BE.
     const auto background = CreateSolidBrush(RGB(230, 230, 230));
     if (!background) return E_OUTOFMEMORY;
     const int filled_track = FillRect(dc, &track, background);
@@ -480,7 +478,7 @@ long DrawVerticalScrollBar(std::intptr_t dc_value, bool d2d, int x, int y, int w
     DeleteObject(foreground);
     if (!filled_track || !filled_thumb) return E_FAIL;
     // XDraw_TriangularArrow scales its center, but keeps the native 10x5 size.
-    // GDI+ upward triangles use height 5.1 (sub_180088750); D2D uses 5.
+    // GDI+ upward triangles use height 5.1; D2D uses 5.
     if (!d2d) {
         Gdiplus::Graphics graphics(dc);
         Gdiplus::SolidBrush brush(Gdiplus::Color(0xffaaaaaa));

@@ -11,7 +11,7 @@
 | `XDraw_GetHDC` | 576 | 返回调用方传入的 HDC（指针相同） |
 | `XDraw_SetOffset` | 609 | 写画布偏移 |
 | `XDraw_GetOffset` | 577 | 读偏移；新建画布默认 `(0,0)`，负数原样保存 |
-| `XDraw_GetD2dFactory` | 571 | 返回**进程级** `ID2D1Factory`（形参 `HDRAW` 被忽略，与 `XC_GetD2dFactory` 同 RVA） |
+| `XDraw_GetD2dFactory` | 571 | 返回进程级 `ID2D1Factory`，忽略 `HDRAW`，与 `XC_GetD2dFactory` 的结果一致。 |
 | `XDraw_GetD2dWICFactory` | 573 | 同上，WIC 工厂 |
 | `XDraw_GetD2dWriteFactory` | 574 | 同上，DirectWrite 工厂 |
 
@@ -36,37 +36,18 @@
 
 ## 三、为什么绘制图元没有计入
 
-三次隔离探针（本仓库外的 scratch 探针）在**真实窗口 + 内存 DC** 上调用 `XDraw_SetBrushColor` + `XDraw_FillRect` / `DrawLine` / `DrawRect` / `SetClipRect` / `ClearClip`，读取整个 64×64 DIB：
+三次隔离测试在**真实窗口和内存 DC** 上调用 `XDraw_SetBrushColor` + `XDraw_FillRect` / `DrawLine` / `DrawRect` / `SetClipRect` / `ClearClip`，读取整个 64×64 DIB：
 
 - 绘制前后（含 `GdiFlush()` 前后、`XDraw_Destroy` 之后）非零像素数始终为 **0**；
-- 反编译显示 `XDraw_FillRect` → `sub_180070E10` → `sub_18006FF60`（偏移/变换/裁剪）→ `GdipFillRectangle`；即绘制被裁剪或变换到"绘制矩形"，而该矩形只由库自身的**窗口绘制周期**建立。
+- 当时未能确定零像素原因。后续实验撤回了必须进入窗口绘制周期才能绘制的推断，见[画布核实测](EVIDENCE-XDRAW-CORE.md)。
 
-结论：在不复现窗口绘制契约之前，`XDraw_FillRect` 等图元无法做像素级验收，本批**不计覆盖**，并在 [EVIDENCE-XDRAW-CORE.md](<.\docs\EVIDENCE-XDRAW-CORE.md>) 记录全部探针结果。
+结论：在不复现窗口绘制契约之前，`XDraw_FillRect` 等图元无法做像素级验收，本批**不计覆盖**，并在 EVIDENCE-XDRAW-CORE.md 记录全部探针结果。
 
 同理，`XDraw_Create`（依赖 D2D 渲染目标）与 `XDraw_CreateGDI` 之外的 D2D 路径未实现。
-
-## 四、命令与退出码
-
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\xcgui_rebuild\build.ps1 -Configuration Release`，**退出 0**；**35 个子命令全部退出 0**：
-
-| 子命令 | 结果 |
-|---|---|
-| ABI 与 `.def` | `173 = 161 SDK + 12 documented-by-static-evidence` |
-| 离线 PE | `exports 173, slots=173, no forwarders`；16 个 EXE 导入新 动态库 |
-| CTest | **30/30 passed** |
-| 画布核对照（本批新增） | `13 identical observations` |
-| 台账 | `implemented=173; not_implemented=1833` |
-
-全库门禁仍如实退出 **1**：`names=173/2006; slots=173/2006; missing=1833; export-ordinal mismatches=173`。
 
 ## 五、交付变化
 
 `dist/x64/` 现为 **23 个文件 + 4 个 fixtures**（新增 `xcgui_draw_test.exe`）：
-
-| 文件 | 字节 | SHA-256 |
-|---|---:|---|
-| `XCGUI` | 165888 | `8bd90e910113b4460a256623a1bcae1858a7fc6de80e97b65ed2d2099d7b30c6` |
-| `xcgui_draw_test.exe` | 16896 | `fd4d5997cbd253631c2c2ff595c5c6e2e61af6664e294d76a6cf0b82b021c02c` |
 
 PE 重新链接会带新时间戳，重跑构建后哈希会变。
 

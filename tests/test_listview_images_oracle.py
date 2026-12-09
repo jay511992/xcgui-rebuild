@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 import unittest
 
+from recorded_fixture import require_recording
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from compare_listview_images_oracle import ORIGINAL_SHA256, validate
@@ -35,7 +37,7 @@ class ListViewImagesComparatorTests(unittest.TestCase):
             self.assertEqual(result['actual_unloads'], 1)
 
     def test_frozen_real_original_records_pass(self):
-        output = (ROOT / 'tests/fixtures/listview_images_original.log').read_text(encoding='utf-8')
+        output = require_recording(ROOT / 'tests/fixtures/listview_images_original.log').read_text(encoding='utf-8')
         lines = output.splitlines()
         observed = {
             'ordinals': [line for line in lines if line.startswith('ORDINAL|')],

@@ -4,7 +4,7 @@
 
 正式覆盖216→218，剩余1790→1788，参考实现对照集合194→196。交付目录为 `dist/x64/`，动态库、LIB和helper测试来自同一次公共构建。上一批结果见[216项报告](VERIFICATION-216.md)。
 
-两个颜色入口保留SDK三参数签名和原ordinal539/540。实现共享内部画刷转换与画布锁；参考实现指令和实际像素共同确认：颜色填充使用未减0.5的坐标，反向矩形在改变画刷前返回，零宽／零高仍改变后续绘图使用的颜色。
+两个颜色入口保留 SDK 的三参数签名和序号 539、540。像素与状态测试确认：填充坐标不减 0.5，反向矩形不改变画刷，零宽或零高仍改变后续绘图使用的颜色。
 
 参考实现与正式包分别执行26个场景，每个入口各13次调用、每侧414项检查。29条观测和182份完整产物、共2,131,584字节一致；同时覆盖alpha255/128/0、透明标志、RGB通道、偏移、RECTF小数边界、反向／零边长，以及后续普通FillRect的持久画刷状态。
 
@@ -28,9 +28,7 @@ UNMET final behavior ledger: remaining=1788
 Missing examples: BkObject_CalcClientRect_, BkObject_DrawObject, BkObject_GetGradient_Data, CSS_ObjectStyleToInt, CSS_ObjectStyleToString, CSS_ObjectTypeToInt, CSS_ObjectTypeToString, Draw_BeginDraw
 ```
 
-实际动态库 SHA256：`991a5f569971d13e485f08067e629fbde454e713a631c1755d6e2dacdb2cb264`；匹配LIB：`82e2deb9be6232910eda7a297b94a9e7c99aa30d23ecf4a6340618b792949518`。
-
-证据：[实现与参考实现合同](../.scratch/repair-20261203/task5/task-5-report.md)、[独立审查](../.scratch/repair-20261203/task5-review/review.md)、[验收记录](../.scratch/repair-20261203/release-218-fill-color/receipt.json)、[公共步骤](../.scratch/repair-20261203/release-218-fill-color/xcgui-acceptance-steps.json)、[实际日志](../.scratch/repair-20261203/release-218-fill-color/public-release.stdout.log)、[产物清单](../.scratch/repair-20261203/release-218-fill-color/artifacts.json)。
+证据：实现与参考实现合同、独立审查、验收记录、公共步骤、实际日志、产物清单。
 
 已验证：两颜色入口的SDK三参数签名、原序号、实际调用、完整像素、输入护栏、画刷状态副作用、caller所有权，以及正式218子集的公共回归和实际包。
 

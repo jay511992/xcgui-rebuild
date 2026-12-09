@@ -1,4 +1,4 @@
-"""Read-only verification of the generated ledger against the original export dump.
+"""Read-only verification of the generated ledger against the API inventory.
 
 This does not generate coverage or substitute for actual DLL behavior tests.
 """
@@ -12,10 +12,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from api_catalog import ALL_APIS, VERIFIED_APIS, PENDING_BEHAVIOR_APIS, ORACLE_COMPARED_APIS, PHASE1_APIS, XML_APIS
+from export_contract import API_ORDINALS, load_original_ordinals
+from generate_coverage import COVERAGE_CSV, coverage_label
 ORACLE_VERIFIED = ORACLE_COMPARED_APIS
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROOT = PROJECT.parent
 
 
 def require(condition: bool, message: str) -> None:
@@ -25,13 +26,13 @@ def require(condition: bool, message: str) -> None:
 
 def main() -> int:
     try:
-        entries = json.loads((ROOT / "xcgui_recovered" / "exports.json").read_text(encoding="utf-8-sig"))["named_entries"]
-        with (PROJECT / "docs" / "coverage.csv").open(encoding="utf-8-sig", newline="") as stream:
+        ordinals = load_original_ordinals(API_ORDINALS)
+        with COVERAGE_CSV.open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.DictReader(stream))
         markdown = (PROJECT / "docs" / "COVERAGE.md").read_text(encoding="utf-8-sig")
         names = [row["name"] for row in rows]
         require(len(rows) == 2006 and len(set(names)) == 2006, "ledger must contain 2006 unique names")
-        require(names == [entry["name"] for entry in entries], "ledger differs from the original ordered export table")
+        require(names == list(ordinals), "ledger differs from the ordered API inventory")
         status = Counter(row["status"] for row in rows)
         implemented = len(VERIFIED_APIS)
         require(VERIFIED_APIS | PENDING_BEHAVIOR_APIS == ALL_APIS and
@@ -40,13 +41,14 @@ def main() -> int:
                 f"incorrect status counts: {dict(status)}")
         require({row["name"] for row in rows if row["status"] == "implemented"} == VERIFIED_APIS,
                 f"implemented name set differs from the verified {implemented}-export catalogue")
-        for index, (row, entry) in enumerate(zip(rows, entries), 1):
-            require(row["order"] == str(index) and row["ordinal"] == str(entry["ordinal"]) and row["va"] == str(entry["va"]),
-                    f"original export identity differs: {row['name']}")
+        for index, row in enumerate(rows, 1):
+            ordinal = ordinals[row['name']]
+            require(row["order"] == str(index) and row["ordinal"] == str(ordinal),
+                    f"API identity differs: {row['name']}")
             family_index = row["name"].find("_")
             expected_family = row["name"][:family_index + 1] if family_index > 0 else "OTHER"
             require(row["family"] == expected_family, f"incorrect family: {row['name']}")
-            line = f"| {index} | `{row['name']}` | {row['family']} | {row['status']} | {row['phase']} | {row['dependency_or_blocker']} |"
+            line = f"| {index} | {coverage_label(row['name'], ordinal)} | {row['family']} | {row['status']} | {row['phase']} | {row['dependency_or_blocker']} |"
             require(line in markdown, f"CSV/Markdown disagreement: {row['name']}")
             if row["name"] in PHASE1_APIS:
                 require(row["phase"].startswith("phase 1 "), "legacy API moved out of phase 1")
@@ -55,7 +57,7 @@ def main() -> int:
             if row["name"] in ORACLE_VERIFIED:
                 require(row["status"] == "implemented" and row["dependency_or_blocker"].startswith("implemented:"),
                         f"oracle-verified API not recorded as implemented: {row['name']}")
-                require("isolated original" in row["dependency_or_blocker"],
+                require("isolated reference" in row["dependency_or_blocker"],
                         f"oracle evidence note missing: {row['name']}")
         phase_numbers = Counter(int(row["phase"].split()[1]) for row in rows)
         require(phase_numbers == {1: 16, 2: 55, 3: 1185, 4: 301, 5: 449}, f"phase classification changed: {dict(phase_numbers)}")
@@ -67,7 +69,7 @@ def main() -> int:
         require(phase2_implemented == XML_APIS | {"XRes_EnableDelayLoad", "XRes_SetLoadFileCallback"},
                 "phase 2 must contain exactly the six XML APIs and two file-loading controls")
         pending_temp = sorted(row["name"] for row in rows if row["family"] == "XTemp_" and row["status"] == "not_implemented")
-        expected_temp = sorted(entry["name"] for entry in entries if entry["name"].startswith("XTemp_") and entry["name"] not in VERIFIED_APIS)
+        expected_temp = sorted(name for name in ordinals if name.startswith("XTemp_") and name not in VERIFIED_APIS)
         require(pending_temp == expected_temp and len(pending_temp) == 7, "incorrect remaining XTemp_* set")
         phases = {}
         for phase in sorted({row["phase"] for row in rows}):
@@ -81,7 +83,7 @@ def main() -> int:
         print("PASS phase 2: 55 total = 13 XTemp_* + 27 XC_Load* + 7 XLayout_* + 8 XRes_*; "
               f"{sum(row['status'] == 'implemented' for row in phase2)} implemented, "
               f"{sum(row['status'] != 'implemented' for row in phase2)} pending")
-        print("PASS CSV and Markdown identities/statuses/phases agree with the read-only original export dump")
+        print("PASS CSV and Markdown identities/statuses/phases agree with the API inventory")
         print(json.dumps({"total": len(rows), "statuses": dict(status), "remaining_XTemp": pending_temp,
                           "phase2_categories": dict(categories), "phases": phases}, ensure_ascii=False, indent=2))
         return 0

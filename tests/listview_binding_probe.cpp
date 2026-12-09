@@ -231,7 +231,7 @@ int wmain(int argc, wchar_t** argv) {
         const std::wstring mode = argv[arg + 2];
         require(original.is_absolute(), "absolute DLL path");
         if (oracle) {
-            require(test_support::digest_file(original) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "pinned original");
+            require(test_support::digest_file(original) == XCGUI_REFERENCE_SHA256, "pinned original");
             require(test_support::absent(L"XCGUI_rebuilt.dll"), "no rebuilt");
         } else require(test_support::absent(L"XCGUI.dll"), "no original");
         auto module = LoadLibraryW(original.c_str()); require(module != nullptr, "load target");

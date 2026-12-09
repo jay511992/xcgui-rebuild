@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-ORIGINAL_SHA256 = 'fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d'
+from reference_identity import ORIGINAL_SHA256
 APIS = ('XDraw_ConvRect', 'XDraw_ConvXY')
 CASES = ('positive', 'zero', 'negative', 'mixed', 'coordinate-extremes', 'offset-extremes',
          'both-min', 'both-max', 'inverted', 'degenerate')

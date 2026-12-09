@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 
+API_ORDINALS = Path(__file__).with_name("api_ordinals.json")
+
 
 @dataclass(frozen=True)
 class ExportLayout:

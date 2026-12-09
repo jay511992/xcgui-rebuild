@@ -454,7 +454,7 @@ static void receipt(const fs::path& output, const std::string& role, const std::
          << ",\"suite\":" << json_text(suite) << ",\"backend\":\"" << (wic ? "wic" : "gdi") << "\",\"checks\":" << checks
          << ",\"failures\":" << failures << ",\"unloaded\":" << (unloaded ? "true" : "false")
          << ",\"lifecycle_unloads\":" << lifecycle_unloads << ",\"original_gate\":"
-         << (gate ? "\"fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d\"" : "null")
+         << (gate ? "\"" XCGUI_REFERENCE_SHA256 "\"" : "null")
          << ",\"ordinals\":{\"XC_AddFileSearchPath\":312,\"XRes_EnableDelayLoad\":1457,\"XRes_SetLoadFileCallback\":1464,"
             "\"XImgSrc_LoadFile\":997,\"XImgSrc_LoadFileRect\":998,\"XImage_LoadFileAdaptive\":956,\"XImage_LoadFileRect\":957}"
          << ",\"observations\":{";
@@ -512,8 +512,8 @@ int wmain(int argc, wchar_t** argv) {
         need(test_support::absent(L"XCGUI.dll") && test_support::absent(L"XCGUI_rebuilt.dll"), "isolated target process");
         if (original) {
             role = "original";
-            need(test_support::digest_file(dll) == "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d", "fixed original gate"); gate = true;
-            std::puts("ORIGINAL_LOAD|sha256=fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d");
+            need(test_support::digest_file(dll) == XCGUI_REFERENCE_SHA256, "fixed original gate"); gate = true;
+            std::puts("ORIGINAL_LOAD|sha256=" XCGUI_REFERENCE_SHA256);
         }
         module = LoadLibraryW(dll.c_str()); need(module != nullptr, "target DLL loaded");
 #endif
