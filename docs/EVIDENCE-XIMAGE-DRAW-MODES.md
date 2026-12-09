@@ -13,11 +13,11 @@ Frame保存独立模式和signed边距，经ListView/type63进入GDI+或硬件D2
 
 通用setter接受0/1/3/4/5，在六状态下拒绝-1/2/6/INT_MIN/INT_MAX并保原状态、center及refs。专用setter保存四signed int并设2；predicate只对1/2/3为真，type5不是IsAdaptive；同source新frame独立。
 
-六模式覆盖96/144DPI、原点16/17、零/负/混合/源边界/超源/不对称边距、alpha、外层clip、真实4×3与65×49目标、刷新/复用/换绑。default保留DrawNaturalImage，fixed_ratio只缩小；GDI+/D2D各自九宫格和tile差异保留。HDRAW绝对端点round后减rounded画布原点；GDI+独立canvas平移截断与局部clip由奇数原点固定原件判别，见review-repairs.md。
+六模式覆盖96/144DPI、原点16/17、零/负/混合/源边界/超源/不对称边距、alpha、外层clip、真实4×3与65×49目标、刷新/复用/换绑。default保留DrawNaturalImage，fixed_ratio只缩小；GDI+/D2D各自九宫格和tile差异保留。HDRAW绝对端点round后减rounded画布原点；GDI+独立canvas平移截断与局部clip由奇数原点固定参考实现判别，见review-repairs.md。
 
-最终候选194BMP/16,492,250 RGB像素全0；实际包公开头/LIB新编dynamic/linked两消费者20进程388BMP/32,984,500像素全0、10真卸载。完整client固定mask逐像素RGB零容差比较；只按冻结原件geometry排除group header和活动scrollbar，与原件/候选颜色无关；完整picture最后强制纳入。覆盖ListView内容、外层clip及picture外绘制。 比较器拒绝黑/灰/白及有色越界、单通道、缩geometry和伪造状态/卸载；审查黑点精确拒绝，八张原件反例由每个包消费者分别闭合。
+最终候选194BMP/16,492,250 RGB像素全0；实际包公开头/LIB新编dynamic/linked两消费者20进程388BMP/32,984,500像素全0、10真卸载。完整client固定mask逐像素RGB零容差比较；只按冻结参考实现geometry排除group header和活动scrollbar，与参考实现/候选颜色无关；完整picture最后强制纳入。覆盖ListView内容、外层clip及picture外绘制。 比较器拒绝黑/灰/白及有色越界、单通道、缩geometry和伪造状态/卸载；审查黑点精确拒绝，八张参考实现反例由每个包消费者分别闭合。
 
-fixture原件来自旧174张、审查8张及本修复新controls12张。新原件仅两个固定gate隔离进程；其余BMP复用。历史候选174/包348BMP按修正mask离线重读全0。原件来源为isolated original；全部fixture保留完整client RGB，不以候选像素回填。
+fixture参考实现来自旧174张、审查8张及本修复新controls12张。新参考实现仅两个固定gate隔离进程；其余BMP复用。历史候选174/包348BMP按修正mask离线重读全0。参考实现来源为isolated original；全部fixture保留完整client RGB，不以候选像素回填。
 
 每次capture核native全图与frame/source引用，128次模式切换资源增量0；WIC持有native跨卸载可读、最终Release0。旧119CTest/214工具收据复用；修复后8条受影响回归通过，包括自然尺寸38/后端、center和六模式分配/硬件失败恢复。supplement的small-*实际64×48，4×3/65×49由geometry明确RefreshData并断言。
 

@@ -1,4 +1,4 @@
-﻿name,ordinal,va,target_va,artifact_path,family,abi_source,official_header,official_line,return_type,parameters,abi_status,implementation_status
+name,ordinal,va,target_va,artifact_path,family,abi_source,official_header,official_line,return_type,parameters,abi_status,implementation_status
 BkObject_CalcClientRect_,1,0x18002e230,0x18002e230,decompiled/0002/000000018002e230.cpp,BkObject_,undocumented_requires_x64_evidence,../module_xcgui.h,,,,evidence_pending,not_implemented
 BkObject_DrawObject,2,0x18002c840,0x18002c840,decompiled/0002/000000018002c840.cpp,BkObject_,undocumented_requires_x64_evidence,../module_xcgui.h,,,,evidence_pending,not_implemented
 BkObject_GetGradient_Data,3,0x18002e350,0x18002e350,decompiled/0002/000000018002e350.cpp,BkObject_,undocumented_requires_x64_evidence,../module_xcgui.h,,,,evidence_pending,not_implemented
@@ -312,7 +312,7 @@ XC_IsHXCGUI,350,0x180018a10,0x180018a10,decompiled/0001/0000000180018a10.cpp,XC_
 XC_IsInit,351,0x180022570,0x180022570,decompiled/0002/0000000180022570.cpp,XC_,official_sdk,../module_xcgui.h,13178,BOOL,,signature_known,exported
 XC_IsSViewExtend,352,0x180018e90,0x180018e90,decompiled/0001/0000000180018e90.cpp,XC_,official_sdk,../module_xcgui.h,12703,BOOL,HELE hEle,signature_known,not_implemented
 XC_IsShape,353,0x1800189d0,0x1800189d0,decompiled/0001/00000001800189d0.cpp,XC_,official_sdk,../module_xcgui.h,12664,BOOL,HXCGUI hShape,signature_known,exported
-XC_LoadDll,354,0x18001a700,0x18001a700,decompiled/0001/000000018001a700.cpp,XC_,official_sdk,../module_xcgui.h,12920,HMODULE,const wchar_t* pDllFileName,signature_known,exported
+XC_LoadModule,354,0x18001a700,0x18001a700,decompiled/0001/000000018001a700.cpp,XC_,official_sdk,../module_xcgui.h,12920,HMODULE,const wchar_t* pDllFileName,signature_known,exported
 XC_LoadFont,43,0x180037580,0x180037580,decompiled/0003/0000000180037580.cpp,XC_,undocumented_requires_x64_evidence,../module_xcgui.h,,,,evidence_pending,not_implemented
 XC_LoadImage,44,0x180036ae0,0x180036ae0,decompiled/0003/0000000180036ae0.cpp,XC_,undocumented_requires_x64_evidence,../module_xcgui.h,,,,evidence_pending,not_implemented
 XC_LoadLayout,355,0x18001a920,0x18001a920,decompiled/0001/000000018001a920.cpp,XC_,official_sdk,../module_xcgui.h,12955,HXCGUI,"const wchar_t* pFileName, HXCGUI hParent=NULL, HWND hAttachWnd=NULL",signature_known,not_implemented

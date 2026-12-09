@@ -466,7 +466,7 @@
       "sha256": "e0d0b0462cee1c01895cb2823613749d821bfbf3ff284ae5bd6af526c5c4b11d",
       "bytes": 20992
     },
-    "dist/x64/xcgui_load_dll_fixture.dll": {
+    "dist/x64/xcgui_load-module-fixture.bin": {
       "sha256": "fd82c68f6e0c560aa478c9e181e0077fd6ac2f30f10477d8a33badb098348200",
       "bytes": 9728
     },
@@ -482,11 +482,11 @@
       "sha256": "d9e7686b63f26e7b42cdf6f6d561556d012e091389df6364d7e3a296ce4e4dc5",
       "bytes": 617435
     },
-    "dist/x64/XCGUI_rebuilt.dll": {
+    "dist/x64/XCGUI": {
       "sha256": "b10d7a302861ad3c3b0a50cfb7e179ad1b96c8c3947fbaa82066a927dbbf2cda",
       "bytes": 174080
     },
-    "dist/x64/XCGUI_rebuilt.lib": {
+    "dist/x64/XCGUI": {
       "sha256": "49889fe16edc349e4dff5b06cda497214100e5c76fa9812dfe5d2f84748d22ed",
       "bytes": 42772
     },
@@ -525,7 +525,7 @@
   },
   "scoped_receipt": {
     "status": "DONE",
-    "path": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\.scratch\\sdd-20261201-gdiplus\\implementation\\tom-acceptance\\final-receipt.json",
+    "path": ".\\xcgui_rebuild\\.scratch\\sdd-20261201-gdiplus\\implementation\\tom-acceptance\\final-receipt.json",
     "sha256": "4b8691d4b4be4e384904240f6769118a4fbbb1e129daba3e03c39938a851c48e",
     "report_matches": true,
     "audit_matches": true,
@@ -569,9 +569,9 @@
     }
   },
   "backlog": {
-    "path": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\docs\\superpowers\\evidence\\2026-12-02-function-repair-plan\\remaining-functions.csv",
+    "path": ".\\xcgui_rebuild\\docs\\superpowers\\evidence\\2026-12-02-function-repair-plan\\remaining-functions.csv",
     "rows": 1809,
-    "sha256": "30e15d432e57f487cc4174c26957e57a37f160e4abadc8cbb9771e6d8b2e1956"
+    "sha256": "<source-digest>"
   },
   "scope": "Source declarations and scoped receipts do not grant released behavior coverage."
 }

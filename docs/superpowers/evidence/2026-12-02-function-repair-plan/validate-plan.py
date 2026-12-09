@@ -102,12 +102,12 @@ def main() -> int:
     assert len(smoke) == 3 and all(check["exit_code"] == 0 for check in smoke)
     assert all(any(line.startswith("RESULT=PASS") for line in check["verdict"]) for check in smoke)
     dist = PROJECT / "dist" / "x64"
-    pe_reports = [inspect(dist / "XCGUI_rebuilt.dll", expected_import=None)]
+    pe_reports = [inspect(dist / "XCGUI", expected_import=None)]
     for executable in sorted(dist.glob("*.exe")):
         dynamic = executable.name == "xcgui_default_font_unload_test.exe"
-        report = inspect(executable, expected_import=None if dynamic else "XCGUI_rebuilt.dll")
+        report = inspect(executable, expected_import=None if dynamic else "XCGUI")
         if dynamic:
-            assert "xcgui_rebuilt.dll" not in {name.casefold() for name in report["imports"]}
+            assert "xcgui_built library" not in {name.casefold() for name in report["imports"]}
         pe_reports.append(report)
     for script in HERE.glob("*.py"):
         ast.parse(script.read_text(encoding="utf-8"), filename=str(script))

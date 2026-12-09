@@ -2,9 +2,9 @@
 
 本批在已验证的普通原生字体后端上新增六个真实导出，累计 **118 / 2006**，未实现 **1888**。六项属于阶段 3；没有新增私有字体加载、GUI 初始化或 D2D 覆盖。机器关联见 [六行覆盖表](<.\docs\text-measure-coverage.csv>)，完整本批记录见 [118 项验收](<.\docs\VERIFICATION-118.md>)。
 
-## ABI → 原件证据 → 独立实现
+## ABI → 参考实现证据 → 独立实现
 
-SDK 为只读 `..\module_xcgui.h`。下列行号均按 **原始字节解码后仅以 LF 分割**提取；生成头中的裸 CR 不另计行。不能用通用换行转换后的行号替代。
+SDK 为只读 `..\module_xcgui.h`。下列行号均按 **字节解码后仅以 LF 分割**提取；生成头中的裸 CR 不另计行。不能用通用换行转换后的行号替代。
 
 | 导出 | 原序号 | SDK LF 行 | 公共头 LF 行 | 原静态入口 | 独立实现 |
 |---|---:|---:|---|---|---|
@@ -15,7 +15,7 @@ SDK 为只读 `..\module_xcgui.h`。下列行号均按 **原始字节解码后�
 | `XC_GetTextShowSizeEx` | 343 | 12844 | [12853](<.\include\xcgui_rebuild.h:12853>) | [19e00](<.\xcgui_recovered\decompiled\0001\0000000180019e00.cpp:8>) | [text_measure](<.\src\text_measure.cpp:91>) |
 | `XC_GetTextShowRect` | 341 | 12852 | [12861](<.\include\xcgui_rebuild.h:12861>) | [1a0b0](<.\xcgui_recovered\decompiled\0001\000000018001a0b0.cpp:8>) | [text_measure](<.\src\text_measure.cpp:94>) |
 
-六项官方签名如下；setter 是 **void**，不能采信反编译推测的整数返回值。原序号只作为证据，当前压缩 `.def` 尚未保留它们。
+六项参考签名如下；setter 是 **void**，不能采信反编译推测的整数返回值。原序号只作为证据，当前压缩 `.def` 尚未保留它们。
 
 ```cpp
 XC_API HFONTX WINAPI XC_GetDefaultFont();
@@ -28,9 +28,9 @@ XC_API void WINAPI XC_GetTextShowRect(const wchar_t* pString, int length, HFONTX
 
 ## 实际测量，不是手算或固定尺寸
 
-[共享测量路径](<.\src\text_measure.cpp:45>) 获取本工程真实的借用 `Gdiplus::Font*`，创建屏幕 HDC／Graphics／StringFormat，调用系统 `MeasureString`，释放 HDC 和临时对象。没有执行、加载或转发原库；也没有按字符串长度伪造宽度。
+[共享测量路径](<.\src\text_measure.cpp:45>) 获取本工程真实的借用 `Gdiplus::Font*`，创建屏幕 HDC／Graphics／StringFormat，调用系统 `MeasureString`，释放 HDC 和临时对象。没有执行、加载或转发参考实现；也没有按字符串长度伪造宽度。
 
-原 PE RVA `0x2e7090` 的四个 float 实测为 `{0,0,10000,10000}`。普通三接口使用该布局，Rect 使用调用方宽度及高度 10000。TAB 偏移 **0**、间隔 **20** 另经哈希一致的 scratch DLL 复制体反汇编确认，不能把伪代码中未恢复的寄存器参数当作已初始化非零值。只读分析会话已关闭，没有在原件旁生成 IDB。
+原 PE RVA `0x2e7090` 的四个 float 实测为 `{0,0,10000,10000}`。普通三接口使用该布局，Rect 使用调用方宽度及高度 10000。TAB 偏移 **0**、间隔 **20** 另经哈希一致的 构建产物 复制体反汇编确认，不能把伪代码中未恢复的寄存器参数当作已初始化非零值。只读分析会话已关闭，没有在参考实现旁生成 IDB。
 
 ### 长度与输出规则
 
@@ -61,17 +61,17 @@ trimming: 0x40000→1, 0x80000→2, 0x8000→3, 0x10000→4, 0x20000→5
 
 ## 默认字体：显式前提与真实引用
 
-[默认槽及 setter](<.\src\font_model.cpp:159>) 存储本工程创建的字体句柄，而非从原库复制的内部对象。
+[默认槽及 setter](<.\src\font_model.cpp:159>) 存储本工程创建的字体句柄，而非从参考实现复制的内部对象。
 
-- 原 getter 在初始化前返回 NULL。原库隔离进程随后用 `XInitXCGUI(FALSE)` 初始化；它创建的五个内置对象不作为等价比较对象。
+- 原 getter 在初始化前返回 NULL。参考实现隔离进程随后用 `XInitXCGUI(FALSE)` 初始化；它创建的五个内置对象不作为等价比较对象。
 - **本工程没有实现 XInitXCGUI**，默认初始 NULL，须调用方创建真实普通字体并显式设置。没有假造内置字体或固定成功的初始化。
 - 设置持有一份引用；重复设置同一句柄不额外 AddRef；切换会 Release 旧引用。Getter 不新增引用，返回借用句柄；要跨默认切换持有它，调用方应另持引用。
-- 测量传 NULL 字体时使用当前默认。缺少默认前提时安全返回零；清空 NULL 及忽略非法字体句柄是新库安全扩展，不宣称原库所有无效输入等价。
-- 默认槽在 Runtime 前销毁，释放其拥有的字体；不允许原库／新库之间交换句柄或原生对象。
+- 测量传 NULL 字体时使用当前默认。缺少默认前提时安全返回零；清空 NULL 及忽略非法字体句柄是新库安全扩展，不宣称参考实现所有无效输入等价。
+- 默认槽在 Runtime 前销毁，释放其拥有的字体；不允许参考实现／新库之间交换句柄或原生对象。
 
 ## 真实调用与对照数据
 
-[文本测试](<.\tests\text_measure_test.cpp:109>) 同一观察源码分别编译为新库调用程序和专用原库 oracle。原库进程在加载前检查绝对路径与固定 SHA-256，加载后核对实际映像路径；两侧首尾均枚举模块并确认对方 DLL 不在进程中。
+[文本测试](<.\tests\text_measure_test.cpp:109>) 同一观察源码分别编译为新库调用程序和专用参考实现 oracle。参考实现进程在加载前检查绝对路径与固定 SHA-256，加载后核对实际映像路径；两侧首尾均枚举模块并确认对方映像 不在进程中。
 
 | 覆盖面 | 实际输入及断言 |
 |---|---|
@@ -82,13 +82,13 @@ trimming: 0x40000→1, 0x80000→2, 0x8000→3, 0x10000→4, 0x20000→5
 | 边界 | SIZE 前后 canary；输入缓冲逐字节不变；[四字符非 NUL 跨度紧邻 PAGE_NOACCESS](<.\tests\text_measure_test.cpp:173>)，四接口实际调用并产生高度 |
 | 捕获基线 | Arial 公共字号 12、样式 0、ABCD：Plain=44×17，Show=52×20，Rect(width32)=30×39；并非只依赖与实现同构的参考规则 |
 
-两进程分别完成 **新库 10429／原库 10441 检查，零失败、退出 0**。检查数差异来自各自的加载／哈希／初始化与新库安全检查；[比较器](<.\tools\compare_oracle.py:50>) 要求两者均 PASS，对 RESULT 之外的**全部每行**按顺序比较。
+两进程分别完成 **新库 10429／参考实现 10441 检查，零失败、退出 0**。检查数差异来自各自的加载／哈希／初始化与新库安全检查；[比较器](<.\tools\compare_oracle.py:50>) 要求两者均 PASS，对 RESULT 之外的**全部每行**按顺序比较。
 
 **906 条观测** = 初始化前默认 1 + 字体默认引用 8 + basic 328 + 标志 512 + 宽度 56 + 保护页跨度 1。显式 SIZE 记录为 **2396 对／19168 字节**，由 [独立字节检查器](<.\tools\check_text_records.py>) 完整比较，零差异。两份流的 SHA-256 都是 `cbd646c2fdeb5ed1c9f60f95247003a87f264ace8af64fba4f6cb50de2d72a4d`；二进制数据与报告仅在会话 scratch。
 
 ## 卸载缺陷：实际发现、修复并重测
 
-[独立动态测试](<.\tests\default_font_unload_test.cpp:6>) **不静态导入重建 DLL**。每轮先 getter，再真实创建字体，保留仅默认槽的一份引用，FreeLibrary 后确认模块消失；九轮还检查 GDI 对象数不累积。
+[独立动态测试](<.\tests\default_font_unload_test.cpp:6>) **不静态导入实现动态库**。每轮先 getter，再真实创建字体，保留仅默认槽的一份引用，FreeLibrary 后确认模块消失；九轮还检查 GDI 对象数不累积。
 
 初版实际卡在 FreeLibrary，scratch `unload-before-fix.log` 保留停止位置。没有把超时当成功或跳过清理。[Runtime 修复](<.\src\font_model.cpp:18>) 使用 `SuppressBackgroundThread=TRUE`，显式 NotificationHook；先销毁默认字体，再 NotificationUnhook 与真实 GdiplusShutdown。没有 pin 模块、遗漏 Shutdown 或只靠进程退出回收。
 

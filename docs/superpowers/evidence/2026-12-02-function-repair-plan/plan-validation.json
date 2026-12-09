@@ -44,7 +44,7 @@
     "docs/PROGRESS.md": "b24c594a0eb0ad985b5d15cc83330ac05a61f5a54f2d706d8bbbcd0dc71533df",
     "docs/PLAN.md": "31dcce1fde9e6d6b7e6b88d23648f934850e6550aee13a93e5a9aceebe225709"
   },
-  "backlog_sha256": "30e15d432e57f487cc4174c26957e57a37f160e4abadc8cbb9771e6d8b2e1956",
+  "backlog_sha256": "<source-digest>",
   "document_sizes": {
     "2026-12-02-full-function-repair.md": {
       "bytes": 33409,
@@ -55,6 +55,6 @@
       "lines": 114
     }
   },
-  "verification": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\xcgui_rebuild\\docs\\superpowers\\evidence\\2026-12-02-function-repair-plan\\verification-results.json",
+  "verification": ".\\xcgui_rebuild\\docs\\superpowers\\evidence\\2026-12-02-function-repair-plan\\verification-results.json",
   "limitation": "This validates a repair plan and existing package smoke, not implementation of the planned functions."
 }

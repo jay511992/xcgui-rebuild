@@ -1,4 +1,4 @@
-﻿{
+{
   "schema_version": 1,
   "original_exports": 2006,
   "official_declarations_in_pe": 1761,
@@ -7,7 +7,7 @@
     "XFrameWnd_GetDock",
     "XUI_EnableCssEx"
   ],
-  "sdk_comment_only_LoadDll": "documentation callback example, not an API declaration",
+  "sdk_comment_only_LoadModule": "documentation callback example, not an API declaration",
   "currently_exported": [
     "XAdMap_AddItemText",
     "XAdMap_Create",
@@ -113,7 +113,7 @@
     "XC_IsHXCGUI",
     "XC_IsInit",
     "XC_IsShape",
-    "XC_LoadDll",
+    "XC_LoadModule",
     "XC_LoadLibrary",
     "XC_MakeFullPath",
     "XC_Malloc",

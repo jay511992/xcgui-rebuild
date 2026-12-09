@@ -53,7 +53,7 @@ def census() -> dict:
     definition = (PROJECT / "src" / "exports.def").read_text(encoding="utf-8-sig")
     declared = set(re.findall(r"^\s*(\w+)(?:\s+@\d+)?(?:\s+NONAME)?\s*$", definition, re.M))
     declared -= {"LIBRARY", "EXPORTS"}
-    image = PEImage(PROJECT / "dist" / "x64" / "XCGUI_rebuilt.dll")
+    image = PEImage(PROJECT / "dist" / "x64" / "XCGUI")
     packaged = set(image.export_names())
     assert packaged == published
     assert declared == set(ALL_APIS)
@@ -161,9 +161,9 @@ def checks() -> None:
         ("recovery", [python, "-B", str(WORKSPACE / "xcgui_recovered" / "verify_recovery.py"), "--json"], 0),
         ("source-abi", [python, "-B", str(tools / "check_abi.py")], 0),
         ("coverage-stage-drift", [python, "-B", str(tools / "check_coverage.py")], 1),
-        ("package-stage-drift", [python, "-B", str(tools / "check_binary.py"), "--dll", str(dist / "XCGUI_rebuilt.dll"),
+        ("package-stage-drift", [python, "-B", str(tools / "check_binary.py"), "--library", str(dist / "XCGUI"),
                                  "--test", str(dist / "xcgui_draw_gdi_test.exe")], 1),
-        ("full-library-unmet", [python, "-B", str(tools / "check_full_exports.py"), "--dll", str(dist / "XCGUI_rebuilt.dll")], 1),
+        ("full-library-unmet", [python, "-B", str(tools / "check_full_exports.py"), "--library", str(dist / "XCGUI")], 1),
         ("dist-gdi-smoke", [str(dist / "xcgui_draw_gdi_test.exe")], 0),
         ("dist-dpi-smoke", [str(dist / "xcgui_window_dpi_test.exe")], 0),
         ("dist-font-unload-smoke", [str(dist / "xcgui_default_font_unload_test.exe")], 0),

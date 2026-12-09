@@ -2,7 +2,7 @@
 
 当前公共包验收 **359/2006 个行为入口，剩余1647项行为未完成**。PE导出414项，其中55项仍待补完整行为，另有1592项尚未导出。公共Release 126/126步骤、165/165 CTest通过；实际dist 34场景及尺寸/等分新编消费者通过，原ordinal零差异。
 
-`XImage_SetScaleSize@984`、`XImage_SetSplitEqual@985` 已纳入正式交付，两个入口沿公开SDK的 `void WINAPI` 签名及原ordinal。交付位于 [dist/x64](../dist/x64/)，包含 [DLL](../dist/x64/XCGUI_rebuilt.dll)、[LIB](../dist/x64/XCGUI_rebuilt.lib)与配套公共头。完整2006项重建仍在继续。
+`XImage_SetScaleSize@984`、`XImage_SetSplitEqual@985` 已纳入正式交付，两个入口沿公开SDK的 `void WINAPI` 签名及原ordinal。交付位于 [dist/x64](../dist/x64/)，包含 [动态库](../dist/x64/XCGUI)、[LIB](../dist/x64/XCGUI)与配套公共头。完整2006项实现仍在继续。
 
 ## 22个差异场景已在正式包闭合
 
@@ -10,7 +10,7 @@
 
 - GDI自然尺寸图片在局部画布保留浮点坐标及picture裁剪，再按整数坐标传送，消除144DPI奇数原点的边缘丢失。
 - stretch/fixed-ratio的near-size条件成立时，目标宽高采用完整native图片尺寸。
-- GDI ListView content背景二次传送分别取整源inset与目标位置，使透明图片下的父裁剪底边与原件一致。
+- GDI ListView content背景二次传送分别取整源inset与目标位置，使透明图片下的父裁剪底边与参考实现一致。
 
 比较继续使用固定几何范围，包含完整picture及其与滚动条重叠部分，RGB容差为0。早期失败记录保留，逐case闭合映射位于[正式收据](../.scratch/repair-20261204/release-359-image-size-split-r1/receipt.json)的 `closed_cases`。
 
@@ -25,7 +25,7 @@
 | 生命周期 | 514次真实动态卸载；state/empty均通过 |
 | 父裁剪 | 16组可见tile/非零边距mode5的full/clip配对，图像像素确实越过父viewport并被裁去 |
 | ModifyData | 48组count2重算，main尺寸4×5→5×7→4×5；两个修改入口后均绘制main/peer，peer保持13×11 |
-| 原ordinal与行为台账 | 414导出、359行为、55已导出待行为、337原件对照；ordinal差异0 |
+| 原ordinal与行为台账 | 414导出、359行为、55已导出待行为、337参考实现对照；ordinal差异0 |
 
 ScaleSize保存signed原值，有source、type非0且两个尺寸均正时覆盖frame有效尺寸。SplitEqual只接受 `0 <= index < count`，无效组合保留旧值。source完整尺寸、分片源矩形和frame有效尺寸独立；共享source更新后getter及renderer重新消费。详见[逐API证据](EVIDENCE-XIMAGE-SIZE-SPLIT.md)。
 
@@ -38,13 +38,13 @@ GDI natural真实 `CreateCompatibleBitmap` 失败返回 `E_OUTOFMEMORY`，96/144
 - [x] Windows 10 Pro x64，10.0.19045，GUI session1。
 - [x] MSVC19.44.35227.0、Windows SDK10.0.26100.0、Release/C++17/W4/WX，VS内置CMake及Python3.14。
 - [x] GDI+与WIC/D3D11硬件设备/D2D；手动96/144DPI，原点16/17。
-- [x] 实际DLL、LIB、公共头及fixture来自根公共构建；消费者使用该包重新编译并执行。
+- [x] 实际动态库、LIB、公共头及fixture来自根公共构建；消费者使用该包重新编译并执行。
 
 ## 未验证行为与剩余项
 
 其它Windows/显示驱动、自动跨屏DPI切换与signed极值的窗口绘制未验证。INT_MIN/MAX只完成状态/getter验收。系统枚举包含RTX3060Ti驱动32.0.16.1047，未单独查询D3D实际选中adapter身份。原生故障检查覆盖真实bitmap拒绝及既有D2D失败恢复，未逐一注入所有Win32/GDI+内部分配点。
 
-默认模板折叠按钮背景仍保留GDI 761/WIC 24个历史灰阶差异像素；44个ListView支撑入口及11个Table绑定/销毁入口仍待完整行为。严格全库门禁退出1：1592项尚未导出、1647项行为待完成，extra=0、original-ordinal mismatches=0。
+默认模板折叠按钮背景仍保留GDI 761/WIC 24个历史灰阶差异像素；44个ListView支撑入口及11个Table绑定/销毁入口仍待完整行为。严格全库门禁退出1：1592项尚未导出、1647项行为待完成，extra=0、export-ordinal mismatches=0。
 
 ## 收据与恢复位置
 

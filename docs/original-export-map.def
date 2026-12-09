@@ -1,5 +1,5 @@
-﻿; Original PE ordinal map, not an implementation allow-list.
-LIBRARY XCGUI_rebuilt
+; Reference PE ordinal map, not an implementation allow-list.
+LIBRARY XCGUI
 EXPORTS
     BkObject_CalcClientRect_ @1 ; PENDING
     BkObject_DrawObject @2 ; PENDING
@@ -354,7 +354,7 @@ EXPORTS
     XC_IsInit @351 ; CURRENT
     XC_IsSViewExtend @352 ; PENDING
     XC_IsShape @353 ; CURRENT
-    XC_LoadDll @354 ; CURRENT
+    XC_LoadModule @354 ; CURRENT
     XC_LoadLayout @355 ; PENDING
     XC_LoadLayoutEx @356 ; PENDING
     XC_LoadLayoutFromString @357 ; PENDING

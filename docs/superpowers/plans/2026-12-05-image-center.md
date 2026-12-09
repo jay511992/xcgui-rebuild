@@ -6,18 +6,18 @@
 
 **Tech Stack:** Windows x64、C++17、MSVC、Win32、GDI+/WIC、既有CMake/Python验收入口。
 
-**Spec:** [全库合同](../specs/2026-12-02-full-function-repair-design.md)、[原件绘图合同](../../../.scratch/repair-20261204/image-draw-contract/report.md)、[345正式验收](../../VERIFICATION-345.md)。本批是已授权全库实施的依赖闭合小批。
+**Spec:** [全库合同](../specs/2026-12-02-full-function-repair-design.md)、[参考实现绘图合同](../../../.scratch/repair-20261204/image-draw-contract/report.md)、[345正式验收](../../VERIFICATION-345.md)。本批是已授权全库实施的依赖闭合小批。
 
 ## 选择与边界
 
-先完成居中两项和现有消费者：原件证据充分，能形成实际可用能力。六种draw type还同时涉及九宫格、平铺、DPI和后端采样。144DPI GDI平铺的目标外着色已由[独立native公式](../../../.scratch/repair-20261204/image-tile-formula/report.md)复现，其余组合仍须与renderer一起验收。仅添加getter/setter缺少真实消费，不满足合同。
+先完成居中两项和现有消费者：参考实现证据充分，能形成实际可用能力。六种draw type还同时涉及九宫格、平铺、DPI和后端采样。144DPI GDI平铺的目标外着色已由[独立native公式](../../../.scratch/repair-20261204/image-tile-formula/report.md)复现，其余组合仍须与renderer一起验收。仅添加getter/setter缺少真实消费，不满足合同。
 
 保持当前55项已导出待行为集合。144DPI已知插值差异继续保留，记录新增位置切换是否受影响。本批不等于完整renderer或所有控件支撑完成。
 
 ## Global Constraints
 
-- 固定原件2026.4.13.0及原ordinal；原DLL/LIB、官方SDK、recovered及历史证据只读，不联网安装或修改全局环境。
-- 正常库/消费者不加载原件；原件探针仅在既有固定完整性门禁后运行。
+- 固定参考实现<reference-version>及原ordinal；原动态库/导入库、参考SDK、recovered及历史证据只读，不联网安装或修改全局环境。
+- 正常库/消费者不加载参考实现；参考实现探针仅在既有固定完整性门禁后运行。
 - TDD先在真实345包观察两导出缺失；实现后验证真实窗口、公开头/LIB消费者、清理和卸载。
 - 实现者独占 `.scratch/repair-20261204/image-center/` 候选；主会话拥有根整合、公共发布和台账。子代理继承主模型，不嵌套。
 - 不重复345公共构建；347候选改变了生产和构建输入，执行一次新的公共验收。
@@ -34,9 +34,9 @@
 
 **Files:** 候选 `src/images/image_model.cpp`、`src/element_model.cpp`；新 `tests/image_center_test.cpp`、`tests/image_center_expected.json`、`tools/compare_image_center.py`及必要测试；候选CMake/DEF/catalog片段；`docs/EVIDENCE-XIMAGE-CENTER.md`。
 
-**Interfaces:** 消费 `Frame`、`RequireFrame`、`PaintPicture`和既有source/frame/ListView API。生产官方 `void WINAPI XImage_EnableCenter(HIMAGE, BOOL)` 与 `BOOL WINAPI XImage_IsCenter(HIMAGE)`，ordinal941/952。唯一实现者定义并记录测试程序及比较器接口。
+**Interfaces:** 消费 `Frame`、`RequireFrame`、`PaintPicture`和既有source/frame/ListView API。生产参考 `void WINAPI XImage_EnableCenter(HIMAGE, BOOL)` 与 `BOOL WINAPI XImage_IsCenter(HIMAGE)`，ordinal941/952。唯一实现者定义并记录测试程序及比较器接口。
 
-- [x] 实际345包两名称缺失RED；复用原件记录，对大图/奇数尺寸等缺口做最小补充。
+- [x] 实际345包两名称缺失RED；复用参考实现记录，对大图/奇数尺寸等缺口做最小补充。
 - [x] 实现每frame原样BOOL及自然尺寸消费，不加入未经验证的draw type或新公共API。
 - [x] 对照两后端数据、完整几何、位置与真实渲染；记录完整像素和既有边缘差异，不降低矩形断言。
 - [x] 验证状态切换、同源独立、默认值、绑定后变更/刷新/复用、清理和真实卸载。

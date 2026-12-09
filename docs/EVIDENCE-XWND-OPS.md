@@ -1,34 +1,34 @@
 # W03 原生窗口操作：11 项 scoped 候选
 
-2026-12-04，本批从 226 包取得 13 个候选入口全部缺失的 RED，完成 11 个 SDK 入口及其实际窗口消息消费者。初始 scoped DLL 为 237 个命名导出；11 项随后通过公共原件/dist 对照。独立审查发现的既有销毁合同回归 R1 已完成下述定向修复，等待公共整合验收。
+2026-12-04，本批从 226 包取得 13 个候选入口全部缺失的 RED，完成 11 个 SDK 入口及其实际窗口消息消费者。初始 scoped 动态库 为 237 个命名导出；11 项随后通过公共参考实现/dist 对照。独立审查发现的既有销毁合同回归 R1 已完成下述定向修复，等待公共整合验收。
 
-证据根目录为 `.scratch/repair-20261204/window-ops/`。`report.json` 是交付清单，`comparison/comparison.json` 保存原件、候选和候选包的完整比较结果。原件在独立进程中用绝对路径、只读文件句柄和既有 `oracle_support.h` SHA 门禁加载，SHA256 为 `fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d`。
+证据根目录为 `.scratch/repair-20261204/window-ops/`。`report.json` 是交付清单，`comparison/comparison.json` 保存参考实现、候选和候选包的完整比较结果。参考实现在独立进程中用绝对路径、只读文件句柄和既有 `oracle_support.h` SHA 门禁加载，SHA256 为 `<reference-binary-digest>`。
 
 | 入口 | 原 ordinal | 实际合同及静态依据 |
 |---|---:|---|
-| XWnd_Center | 1860 | 原生客户区物理尺寸；调用 `sub_1801FCD00`。有父窗时围绕父窗外框，无父窗时取主屏工作区宽高，原件公式不加工作区原点。 |
-| XWnd_CenterEx | 1861 | 传入物理宽高，不随手动 DPI 缩放；负数和极值交给 Win32。子窗仍传原件的屏幕坐标公式。 |
+| XWnd_Center | 1860 | 原生客户区物理尺寸；调用 `sub_1801FCD00`。有父窗时围绕父窗外框，无父窗时取主屏工作区宽高，参考实现公式不加工作区原点。 |
+| XWnd_CenterEx | 1861 | 传入物理宽高，不随手动 DPI 缩放；负数和极值交给 Win32。子窗仍传参考实现的屏幕坐标公式。 |
 | XWnd_AdjustInScreen | 1856 | `0x2101a0`；先右/下，再左/上；border 只在越界时使用。工作区/全屏选择，最近相交显示器缓存，无相交显示器时使用缓存。返回是否发起调整。 |
-| XWnd_GetCursorPos | 1896 | `0x20f4f0`；96 DPI 直接返回屏幕坐标；其他 DPI 围绕窗口外框原点计算，原件 Y 使用已经改写的 X。保留负 DPI 和转换溢出结果。 |
+| XWnd_GetCursorPos | 1896 | `0x20f4f0`；96 DPI 直接返回屏幕坐标；其他 DPI 围绕窗口外框原点计算，参考实现 Y 使用已经改写的 X。保留负 DPI 和转换溢出结果。 |
 | XWnd_CloseWindow | 1864 | 同步发送 WM_CLOSE；允许调用方拦截；默认路径销毁 HWND 和注册对象；覆盖父窗连带关闭与消息中再次销毁。 |
 | XWnd_SetMinimumSize | 1950 | `0x20d540` 写入逻辑最小尺寸；`0x209590` 的 WM_GETMINMAXINFO 消费，只改正值维度，32 位乘法回绕后除以 96 截断。 |
 | XWnd_EnableLimitWindowSize | 1879 | `0x20b360` / `0x209590`；关闭时保留收到的 MINMAXINFO，不再写工作区和最小尺寸；非零 BOOL 均启用。 |
 | XWnd_GetCursor | 1895 | `0x20ab60`；初始箭头，返回窗口保存的借用句柄。 |
 | XWnd_SetCursor | 1942 | `0x20aa60` / `0x207f90`；保存句柄，由 WM_SETCURSOR 消费；setter 不立即改变系统光标；null 隐藏；销毁窗口不销毁调用方光标。 |
 | XWnd_SetCursorSys | 1943 | `0x20c150`；即时 Win32 SetCursor，返回旧系统光标，不改变保存的窗口光标。 |
-| XWnd_EnableDragFiles | 1874 | `0x20b460`；DragAcceptFiles 改变 WS_EX_ACCEPTFILES，并允许 WM_DROPFILES 消息；关闭接受时原件仍保留消息过滤允许操作。 |
+| XWnd_EnableDragFiles | 1874 | `0x20b460`；DragAcceptFiles 改变 WS_EX_ACCEPTFILES，并允许 WM_DROPFILES 消息；关闭接受时参考实现仍保留消息过滤允许操作。 |
 
 静态地址文件均在只读 `../xcgui_recovered/decompiled/`，按地址高位分目录。共享修复在 `window_core.cpp` 追踪显式销毁期间的分配所有权，由 `init_core.cpp` 的 WM_NCDESTROY 注销原生销毁的对象，避免同步回调持锁或双重释放。业务接口不改变 SDK 类型。
 
 ## 已验证
 
-- `red.log`：正式 226 DLL 缺失 13 个入口，探针实际退出 1。
-- `comparison/comparison.json`：11 API，103 条有序观察完全一致；原件 138 检查，重建及包各 147 检查，零失败。多出的 9 项是重建库既有的无效句柄安全约定。
-- 真实可见窗口、拥有窗和 WS_CHILD；主屏工作区/全屏调整；调用方原生改变几何；手动 DPI 96/120/144、0、负值和 INT_MIN/MAX；输出护栏；窗口独立光标和借用所有权；同步关闭拦截、消息内销毁、父窗连带销毁；真实 HDROP 的路径读取；实际 DLL 卸载。
+- `red.log`：正式 226 动态库 缺失 13 个入口，探针实际退出 1。
+- `comparison/comparison.json`：11 API，103 条有序观察完全一致；参考实现 138 检查，实现及包各 147 检查，零失败。多出的 9 项是实现库既有的无效句柄安全约定。
+- 真实可见窗口、拥有窗和 WS_CHILD；主屏工作区/全屏调整；调用方原生改变几何；手动 DPI 96/120/144、0、负值和 INT_MIN/MAX；输出护栏；窗口独立光标和借用所有权；同步关闭拦截、消息内销毁、父窗连带销毁；真实 HDROP 的路径读取；实际 动态库 卸载。
 - `package-link.stdout`：独立公开头文件和 import LIB 消费者实际调用全部 11 项，关闭并检查句柄回收。
-- `state-comparison/comparison.json`：既有窗口状态 66 条比较、重建 329 检查；`dpi-comparison/comparison.json`：既有 DPI 884 检查，原件/重建/候选包一致。
+- `state-comparison/comparison.json`：既有窗口状态 66 条比较、实现 329 检查；`dpi-comparison/comparison.json`：既有 DPI 884 检查，参考实现/实现/候选包一致。
 - `ctest.log` 与 `ctest-corrected-explicit.stdout`：31 项既有/新 C++ 回归全部取得通过证据；首次 10 项因 PI_SCRATCH_DIR 缺失提前退出，补齐后按精确名称全部通过。
-- `comparator-tests.log`：5 项拒错测试通过；`abi-pe.json`：237 导出、11 个 SDK 声明和原 ordinal 匹配；无原件导入、无转发；动态消费者无静态 rebuilt 导入。
+- `comparator-tests.log`：5 项拒错测试通过；`abi-pe.json`：237 导出、11 个 SDK 声明和原 ordinal 匹配；无参考实现导入、无转发；动态消费者无静态 rebuilt 导入。
 
 ## R1：外部窗口类原生销毁后的显式回收
 
@@ -54,19 +54,19 @@
 
 ## 未验证与验收边界
 
-当前覆盖正常 style0 窗口、XCGUI 注册类以及 STATIC 外部类原生销毁后的显式回收。R1 额外验证了串行安排的异线程销毁失败和所属线程重试；并发销毁竞争、自定义外部 WNDPROC 的自动回收、自动 DPI、其他 XCStyle 的标题/阴影/元素光标命中、模态关闭、多显示器与其他 OS 未纳入本批。原件无效句柄会进入错误处理；本批沿用重建库 safe no-op 约定，不把它称作原件等价。
+当前覆盖正常 style0 窗口、XCGUI 注册类以及 STATIC 外部类原生销毁后的显式回收。R1 额外验证了串行安排的异线程销毁失败和所属线程重试；并发销毁竞争、自定义外部 WNDPROC 的自动回收、自动 DPI、其他 XCStyle 的标题/阴影/元素光标命中、模态关闭、多显示器与其他 OS 未纳入本批。参考实现无效句柄会进入错误处理；本批沿用实现库 safe no-op 约定，不把它称作参考实现等价。
 
 拖放验证实际 WS_EX_ACCEPTFILES、消息过滤调用和 HDROP 接收，尚未做 Explorer 人工拖动及跨完整性级别发送端；本机过滤扩展状态返回 0，两端相同。可见窗口用 HWND 状态和消息验证，未留人工视觉截图。
 
-`ctest-environment-corrected.stdout` 是一次无效的补跑选择记录：CTest 在筛选和重新生成后用旧编号选中了其他测试，其中有既有原件探针。该记录不用于本批通过结论；使用精确名称的 `ctest-corrected-explicit.stdout` 才是补跑证据。新增原件路径始终执行上述 SHA 门禁。整合时应避免用旧 CTest 编号补跑。
+`ctest-environment-corrected.stdout` 是一次无效的补跑选择记录：CTest 在筛选和重新生成后用旧编号选中了其他测试，其中有既有参考实现探针。该记录不用于本批通过结论；使用精确名称的 `ctest-corrected-explicit.stdout` 才是补跑证据。新增参考实现路径始终执行上述 SHA 门禁。整合时应避免用旧 CTest 编号补跑。
 
 ## 公共整合的真实环境清单
 
-- [x] scratch 候选 DLL/LIB、动态包消费者和静态 LIB 消费者真实运行并回收窗口。
-- [x] 独立原件对照、新窗口行为、旧窗口状态/DPI及针对性回归。
-- [x] 名称/ordinal/ABI、原件依赖隔离、动态卸载。
-- [x] 11 项主路径通过公共原件/dist对照；独立审查发现R1，并由本节记录修复。
+- [x] scratch 候选 动态库/导入库、动态包消费者和静态 LIB 消费者真实运行并回收窗口。
+- [x] 独立参考实现对照、新窗口行为、旧窗口状态/DPI及针对性回归。
+- [x] 名称/ordinal/ABI、参考实现依赖隔离、动态卸载。
+- [x] 11 项主路径通过公共参考实现/dist对照；独立审查发现R1，并由本节记录修复。
 - [x] R1 scoped包真实回归、活窗口失败保护及重入检查通过。
 - [ ] 主会话审查R1修复并接入新增测试，运行修复后公共Release/实际dist验收。
 
-四类精确片段为 `CMake.fragment.txt`、`exports.fragment.def`、`catalog.fragment.py` 和 `build.fragment.ps1`。动态消费者需要 `--rebuilt <绝对DLL路径>`；其三端比较使用 `tools/compare_window_ops_oracle.py`。
+四类精确片段为 `CMake.fragment.txt`、`exports.fragment.def`、`catalog.fragment.py` 和 `build.fragment.ps1`。动态消费者需要 `--rebuilt <绝对动态库路径>`；其三端比较使用 `tools/compare_window_ops_oracle.py`。

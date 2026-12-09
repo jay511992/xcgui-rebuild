@@ -2,9 +2,9 @@
 
 `float WINAPI XImage_SetRotateAngle(HIMAGE hImage, float fAngle)`（原ordinal **983**）保存frame角度，返回该frame先前的float角度。新frame初值为`+0.0f`；共享source的frame分别保存角度，旋转不改写source/native像素。
 
-本入口已通过根公共Release与实际DLL/LIB消费者验收，纳入正式**360行为/415导出/55待行为/338原件对照**。公共运行、实际包与恢复点见[正式360报告](VERIFICATION-360.md)。
+本入口已通过根公共Release与实际动态库/导入库消费者验收，纳入正式**360行为/415导出/55待行为/338参考实现对照**。公共运行、实际包与恢复点见[正式360报告](VERIFICATION-360.md)。
 
-## type63按各后端原件路径消费角度
+## type63按各后端参考实现路径消费角度
 
 | mode | GDI+ | WIC/硬件D2D的type63路径 |
 |---|---|---|
@@ -15,19 +15,19 @@
 | 4 fixed-ratio | 按既有等比目标几何旋转 | 保存角度，绘制不消费角度 |
 | 5 adaptive-border | 与adaptive共用中心和变换，跳过中间格 | 与adaptive共用中心和变换，跳过中间格 |
 
-WIC模式1/4走`074C80→074930→06AD00`，末端不读取角度。会旋转的显式源/目标矩形入口`06A7D0`属于另一调用路径；WIC模式3经`074B40→06C220→06A120`消费角度。机器分支和原件负角/复位对照见[独立输入审查](../.scratch/repair-20261204/review-image-rotation/input-review-r3.md)。
+WIC模式1/4走`074C80→074930→06AD00`，末端不读取角度。会旋转的显式源/目标矩形入口`06A7D0`属于另一调用路径；WIC模式3经`074B40→06C220→06A120`消费角度。机器分支和参考实现负角/复位对照见[独立输入审查](../.scratch/repair-20261204/review-image-rotation/input-review-r3.md)。
 
-角度不取模、不钳制。原件GDI模式1/2的360°与0°仍分别有4/20个RGB像素差异。旧值返回逐位覆盖`+0`、`-0`、90、−45、360、22.5、±Inf、带payload的qNaN和FLT_MAX；非有限值及极值只验证状态，绘制前恢复有限角度。两个frame、mode切换、ScaleSize/SplitEqual及两个ModifyData入口保持各自状态与source引用。
+角度不取模、不钳制。参考实现GDI模式1/2的360°与0°仍分别有4/20个RGB像素差异。旧值返回逐位覆盖`+0`、`-0`、90、−45、360、22.5、±Inf、带payload的qNaN和FLT_MAX；非有限值及极值只验证状态，绘制前恢复有限角度。两个frame、mode切换、ScaleSize/SplitEqual及两个ModifyData入口保持各自状态与source引用。
 
 ## 固定完整客户区RGB验收
 
-输入包含33×21、34×23非对称opaque/alpha图片，两后端、96/144DPI、原点16/17、65×49 picture、六模式、尺寸/等分、center、两张同时存在的零角邻图和两个ModifyData。每后端116个绘制场景展开为140张BMP；固定原件共14份进程记录、280张BMP、26,208,000个RGB像素。
+输入包含33×21、34×23非对称opaque/alpha图片，两后端、96/144DPI、原点16/17、65×49 picture、六模式、尺寸/等分、center、两张同时存在的零角邻图和两个ModifyData。每后端116个绘制场景展开为140张BMP；固定参考实现共14份进程记录、280张BMP、26,208,000个RGB像素。
 
-每张360×260客户区逐像素比较，容差0，无排除区。24组full/cut确实由父viewport裁去图像像素，24个相邻零角区域在负角/复位对照中不变。type63保留原件picture clip；完整比较范围包含picture外背景及潜在错误外扩，但所选原件场景没有picture外可见旋转差异。
+每张360×260客户区逐像素比较，容差0，无排除区。24组full/cut确实由父viewport裁去图像像素，24个相邻零角区域在负角/复位对照中不变。type63保留参考实现picture clip；完整比较范围包含picture外背景及潜在错误外扩，但所选参考实现场景没有picture外可见旋转差异。
 
 实际公开头/LIB新编dynamic与linked消费者共28个隔离进程、560张BMP、52,416,000个完整客户区RGB像素零差异，14次真实动态卸载。13项比较器拒错测试覆盖缺调用/场景、旧float或source变化、缩小geometry、缺失/截断BMP、单通道及灰阶污染、残留句柄与漏卸载；独立审查另以20项离线变异确认固定输入的判别力。
 
-原件fixture最终版本只重取WIC mode3的23张图，排除鼠标hover；22张不变，另一张仅表头12,024像素改变，OBS/calls与receipt不变。其余13份原件记录复用，期望来自原件。记录见[原件r3冻结](../.scratch/repair-20261204/image-rotation/evidence/original-matrix-r3-freeze.json)。
+参考实现fixture最终版本只重取WIC mode3的23张图，排除鼠标hover；22张不变，另一张仅表头12,024像素改变，OBS/calls与receipt不变。其余13份参考实现记录复用，期望来自参考实现。记录见[参考实现r3冻结](../.scratch/repair-20261204/image-rotation/evidence/original-matrix-r3-freeze.json)。
 
 ## 裁剪、后续绘图与失败恢复
 

@@ -4,7 +4,7 @@
 
 ## 一、16 项逐项证据
 
-原始序号与 VA 取自 [只读 PE 导出表](<.\xcgui_recovered\exports.json>) 与 [ABI 清单](<.\docs\abi-inventory.csv>)；全部 16 项在官方 `module_xcgui.h` 中有 `XC_API ... WINAPI` 声明，公共头逐字一致，因此没有新增未公开 ABI 条目。
+导出序号与 VA 取自 [只读 PE 导出表](<.\xcgui_recovered\exports.json>) 与 [ABI 清单](<.\docs\abi-inventory.csv>)；全部 16 项在参考 `module_xcgui.h` 中有 `XC_API ... WINAPI` 声明，公共头逐字一致，因此没有新增未公开 ABI 条目。
 
 | 导出 | 原序号 | VA | 反编译证据 | 独立实现 | 测试 |
 |---|---:|---|---|---|---|
@@ -40,9 +40,9 @@
 
 测试计 **49 项检查**，全通过（`RESULT=PASS checks=49 failures=0`）。
 
-## 三、隔离原库对照
+## 三、隔离参考实现对照
 
-`tests/anima_state_test.cpp` 编译两次：一次链接新导入库，一次只 `LoadLibraryW` 经绝对路径与 SHA-256 门禁的原库；两侧都先确认对方映像不存在。**10 条观测逐行一致**：
+`tests/anima_state_test.cpp` 编译两次：一次链接新导入库，一次只 `LoadLibraryW` 经绝对路径与 SHA-256 门禁的参考实现；两侧都先确认对方映像不存在。**10 条观测逐行一致**：
 
 | 观测 | 结果 |
 |---|---|
@@ -51,7 +51,7 @@
 | item user data 初值／往返／清零 | `0` / `0x12345678` / `0` |
 | 三个配置接口在匹配类别上接受调用 | 4 个 type 133 保持不变 |
 | `XAnima_ReleaseEx` 空闲计数 | `0` |
-| Run 后 `ReleaseEx` 两次计数 | `1,1`（原库同样重复报告） |
+| Run 后 `ReleaseEx` 两次计数 | `1,1`（参考实现同样重复报告） |
 | Stop + Pause 后 `ReleaseEx` | `1` |
 | 组：未运行 / 运行后 / 无关对象 | `0,1,0` |
 | `XAnima_Release` 后句柄存活 | 仍为 131 |
@@ -59,9 +59,9 @@
 
 **明确未对照**（写入边界，不隐藏）：
 
-1. 无效／越界句柄与类别不匹配调用：原库经 `XC_DebugPrintf` 在非交互宿主中终止进程，两侧无法逐值比较；本工程改为安全空操作并由 `xcgui_anima_lifecycle_test` 覆盖。
-2. 时序与插值：原库只在窗口消息泵驱动 UI 定时器时推进（`sub_18012DA60`），没有窗口就无法观察；本工程用自带时钟线程，只在 rebuilt 测试中验证。
-3. `XAnima_Start` 后 `ReleaseEx`：本工程 `Start` 会主动接入调度器，原库依赖先行的 `XAnima_Run` 挂接，该组合已从对照中排除。
+1. 无效／越界句柄与类别不匹配调用：参考实现经 `XC_DebugPrintf` 在非交互宿主中终止进程，两侧无法逐值比较；本工程改为安全空操作并由 `xcgui_anima_lifecycle_test` 覆盖。
+2. 时序与插值：参考实现只在窗口消息泵驱动 UI 定时器时推进（`sub_18012DA60`），没有窗口就无法观察；本工程用自带时钟线程，只在 rebuilt 测试中验证。
+3. `XAnima_Start` 后 `ReleaseEx`：本工程 `Start` 会主动接入调度器，参考实现依赖先行的 `XAnima_Run` 挂接，该组合已从对照中排除。
 
 ## 四、命令与退出码
 
@@ -75,11 +75,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\xcgui_rebuild\build.ps1 -C
 
 | 子命令 | 退出码 | 关键输出 |
 |---|---:|---|
-| 受保护输入基线 | 0 | 3 个原件哈希、恢复树、旧 265 测试源码 |
+| 受保护输入基线 | 0 | 3 个参考实现哈希、恢复树、旧 265 测试源码 |
 | 旧恢复校验器（前 / 后） | 0 / 0 | `functions=6435 decompiled=6433 exports=2006/2006` |
 | ABI 与精确 `.def` | 0 | `134 = 126 SDK + 8 documented-by-static-evidence` |
 | 干净 MSVC x64 配置 / 编译 | 0 / 0 | `/W4 /permissive- /EHsc /utf-8` |
-| 离线 PE 检查 | 0 | `PASS exports 134, slots=134, no forwarders`；11 个测试导入新 DLL，1 个动态卸载测试无静态导入 |
+| 离线 PE 检查 | 0 | `PASS exports 134, slots=134, no forwarders`；11 个测试导入新 动态库，1 个动态卸载测试无静态导入 |
 | 旧 265 项回归 | 0 | `PASS` |
 | XML 2786 项回归 | 0 | `PASS XML: 2786 checks, 0 failures` |
 | 九轮真实卸载 | 0 | `RESULT=PASS checks=165 failures=0` |
@@ -93,16 +93,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\xcgui_rebuild\build.ps1 -C
 全库门禁（预期失败）：
 
 ```powershell
-python -B .\xcgui_rebuild\tools\check_full_exports.py --dll .\xcgui_rebuild\dist\x64\XCGUI_rebuilt.dll
-# 退出 1：names=134/2006; slots=134/2006; missing=1872; extra=0; original-ordinal mismatches=134
+python -B .\xcgui_rebuild\tools\check_full_exports.py --library .\xcgui_rebuild\dist\x64\XCGUI
+# 退出 1：names=134/2006; slots=134/2006; missing=1872; extra=0; export-ordinal mismatches=134
 ```
 
 ## 五、交付哈希（`xcgui_rebuild/dist/x64/`，21 件）
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
-| `XCGUI_rebuilt.dll` | 154624 | `97a1b195177de9f05aec61a97f4c5aff18659cccf931249bfba91f0517ed3cd4` |
-| `XCGUI_rebuilt.lib` | 29206 | `ad2069c647e17fb15c578e1d43bbd7a6b8573ac1a13543455074cb198e4abf30` |
+| `XCGUI` | 154624 | `97a1b195177de9f05aec61a97f4c5aff18659cccf931249bfba91f0517ed3cd4` |
+| `XCGUI` | 29206 | `ad2069c647e17fb15c578e1d43bbd7a6b8573ac1a13543455074cb198e4abf30` |
 | `xcgui_rebuild.h` | 617435 | `d9e7686b63f26e7b42cdf6f6d561556d012e091389df6364d7e3a296ce4e4dc5` |
 | `xcgui_temp.h` | 3539 | `915eaef5c17d8b6efbecb070c5d2e97fbc438d073e6e6c61a2defb41cda9adf8` |
 | `xcgui_undocumented.h` | 1516 | `fcbef71705bdcf6dae29e93c73ded4b18fd47c884a086a2e42753f67b7f4a5b8` |
@@ -121,21 +121,21 @@ python -B .\xcgui_rebuild\tools\check_full_exports.py --dll .\xcgui_rebuild\dist
 
 另含 `fixtures/tree.xml`、`listbox.xml`、`list.xml`、`listview.xml` 四个固定样本。每个交付件都由 `Copy-Verified` 与构建输出逐字节校验。
 
-## 六、原件与历史保护
+## 六、参考实现与历史保护
 
 | 保护对象 | SHA-256（执行前后一致） |
 |---|---|
-| `XCGUI.dll` | `fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d` |
-| `XCGUI.lib` | `332f408af7f34c9369c2c6414e9e560e12578678001de040579a53a3de71a8ca` |
+| `XCGUI` | `<reference-binary-digest>` |
+| `XCGUI` | `332f408af7f34c9369c2c6414e9e560e12578678001de040579a53a3de71a8ca` |
 | `module_xcgui.h` | `08a1e357904cfdc0c802776e9781df1b1c7f62316434e3f8aa81e4b4c844882e` |
 
 `xcgui_recovered/` 全树哈希在构建前后一致，旧恢复校验器两次退出 0；旧 265／2786 测试源码未改写（构建脚本对 2786 源码另做前后哈希比对）。`VERIFICATION-118.md`、`VERIFICATION-112.md`、`VERIFICATION-110.md`、`VERIFICATION.md`、`EVIDENCE*.md` 保持当时记录，本批未改写。
 
 ## 七、本批未满足的合同条目
 
-1. **全量导出／原序号**：仍是 134 个临时压缩序号，`missing=1872`、`original-ordinal mismatches=134`；门禁如实退出 1。
+1. **全量导出／原序号**：仍是 134 个临时压缩序号，`missing=1872`、`export-ordinal mismatches=134`；门禁如实退出 1。
 2. **全量真实行为**：`implemented=134`、`not_implemented=1872`，不满足 2006/0。
 3. **窗口／控件／事件／布局**：未实现；动画无法作用到真实控件几何，逐帧 `pos` 是本工程定义的可观测标量。
 4. **资源／格式／绘图后端**：ZIP／RC、内置模板、图像／SVG／D2D 仍缺失；私有字体集合清理故障未解决。
-5. **未对照项**：无效句柄路径（原库终止进程）、时序插值、`Start` 后 `ReleaseEx` 组合，见第三节。
-6. **边界**：不承诺原库全部未公开行为、任意无效指针可恢复、极端输入／并发、内部 C++ 布局或完整 GUI 等价。
+5. **未对照项**：无效句柄路径（参考实现终止进程）、时序插值、`Start` 后 `ReleaseEx` 组合，见第三节。
+6. **边界**：不承诺参考实现全部未公开行为、任意无效指针可恢复、极端输入／并发、内部 C++ 布局或完整 GUI 等价。

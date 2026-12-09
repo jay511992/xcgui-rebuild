@@ -1,6 +1,6 @@
 # 299接口正式子集验收
 
-当前正式交付 **299/2006（14.91%），剩余1707**。在226基线上新增38项数据适配器、11项窗口操作和24项图片基础。图片容量及失败回滚修复已独立接受，修复后的公共Release为68/68步骤、62/62 CTest，实际dist头/LIB新编消费者通过；299项原ordinal全部匹配，277项有隔离原件对照。
+当前正式交付 **299/2006（14.91%），剩余1707**。在226基线上新增38项数据适配器、11项窗口操作和24项图片基础。图片容量及失败回滚修复已独立接受，修复后的公共Release为68/68步骤、62/62 CTest，实际dist头/LIB新编消费者通过；299项原ordinal全部匹配，277项有隔离参考实现对照。
 
 ## 图片修复已闭合
 
@@ -10,8 +10,8 @@
 
 ## 实际包验收
 
-- [修复后公共Release](../.scratch/repair-20261204/release-299-image-repair-r3/receipt.json)：68/68步骤、62/62 CTest，包含原件对照、旧模板/XML、窗口、绘图、对象及图片回归。
-- 299个命名导出及原ordinal全部匹配，隔离原件对照集合277；PE base36、1935槽、1636零洞。全库门禁仍退出1，缺1707项、extra0、ordinal差异0。
+- [修复后公共Release](../.scratch/repair-20261204/release-299-image-repair-r3/receipt.json)：68/68步骤、62/62 CTest，包含参考实现对照、旧模板/XML、窗口、绘图、对象及图片回归。
+- 299个命名导出及原ordinal全部匹配，隔离参考实现对照集合277；PE base36、1935槽、1636零洞。全库门禁仍退出1，缺1707项、extra0、ordinal差异0。
 - GDI+/D2D实际dist容量探针均24472检查通过，覆盖1001/2001/4001个存活对象、源引用与像素、清理和真实卸载。注册表分配失败9009检查，图片发布0/异常回滚91检查通过。
 - [实际dist新编消费者](../.scratch/repair-20261204/package-consumer299-repair/receipt.json)：适配器1701检查、窗口11入口、图片GDI+122/D2D123检查通过。每后端18次卸载和2000次大图资源循环也通过公共入口。
 - 原有窗口外部HWND先销毁后的显式回收、关闭重入、38项适配器数据门禁已接受；XAdTable_Sort仍需真实绑定控件及同步。
@@ -22,12 +22,12 @@
 
 [分组独立审查](../.scratch/repair-20261204/review-grouped/report.md)确认24项数据路径的177条观察、4825检查及9次包卸载；10项绑定分支尚未实现，24项不计入当前299。候选保存在grouped/，交接补丁修订与真实绑定方案继续推进。
 
-[SDK分类修正](../.scratch/repair-20261204/sdk-classification-correction.json)覆盖XListView_Group_GetTextEx、XTable_GetItemText、XAdListView_Group_GetTextEx：原SDK均已声明，只是省略WINAPI。x64声明扫描与库存生成共用解析器，3项回归先失败后通过，136项工具测试通过。SDK公共头内容与本次已验包相同；原件2006中1761项有SDK声明、245项无声明，扣除已有12项静态核定后待核定233。
+[SDK分类修正](../.scratch/repair-20261204/sdk-classification-correction.json)覆盖XListView_Group_GetTextEx、XTable_GetItemText、XAdListView_Group_GetTextEx：原SDK均已声明，只是省略WINAPI。x64声明扫描与库存生成共用解析器，3项回归先失败后通过，136项工具测试通过。SDK公共头内容与本次已验包相同；参考实现2006中1761项有SDK声明、245项无声明，扣除已有12项静态核定后待核定233。
 
 ## 真实环境验收清单
 
 - [x] Windows x64 / MSVC Release实际公共构建及62项CTest。
-- [x] 实际dist新编公开头/LIB消费者、原ordinal及原件隔离对照。
+- [x] 实际dist新编公开头/LIB消费者、原ordinal及参考实现隔离对照。
 - [x] 图片跨初始容量增长、失败时源保留、完整记录门禁及真实卸载。
 - [x] 图片修复独立复审接受。
 - [ ] 分组真实ListView绑定、同步、两项删除返回及事件生命周期。

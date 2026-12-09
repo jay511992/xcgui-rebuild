@@ -8,10 +8,10 @@ The coordinate-helper sections below preserve their accepted216 evidence and ear
 candidate history. Evidence: [Task4](../.scratch/repair-20261202/task-4/task-4-report.md)
 and [Task5](../.scratch/repair-20261203/task5/task-5-report.md).
 
-## Original evidence and accurate ABI
+## Reference evidence and accurate ABI
 
-Approved original `XCGUI.dll` version2026.4.13.0, SHA256
-`fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d`.
+Approved original `XCGUI` version<reference-version>, SHA256
+`<reference-binary-digest>`.
 SDK declarations (unchanged in the public header):
 
 ```cpp
@@ -23,7 +23,7 @@ The exact original named ordinals are487 and488, export RVAs0x78D40 and0x78E10.
 The saved original recovered code and fresh `dumpbin /DISASM:NOBYTES /RANGE`
 instruction evidence were read **before** implementing either function:
 
-| Original code | Proven behavior |
+| Reference code | Proven behavior |
 | --- | --- |
 |0x78D40 → sub_18006FE20 at0x6FE20|Pass caller RECT backing, despite SDK const pointer.|
 |0x6FE3F..0x6FE53|Read offset DWORDs at draw+0x50/+0x54 and SUB directly into RECT left/right/top/bottom.|
@@ -55,8 +55,8 @@ before the actual RED; it was not claimed as a missing-feature RED.
    exactly two missing symbols: `__imp_XDraw_ConvRect` and `__imp_XDraw_ConvXY`
    (`LNK2019`, `LNK1120:2`). See `evidence/normal-actual214-red.stdout.log`.
 3. Only then were the two functions added to the staged full TU. Isolated copied
-   project Release produced a matching rebuilt DLL/LIB and normal/original
-   helper EXEs. Original has no rebuilt import; normal has no original import.
+   project Release produced a matching built library/LIB and normal/original
+   helper EXEs. Reference has no rebuilt import; normal has no original import.
 4. Final focused compare passed13 observations,63 complete artifacts and377952
    byte comparisons,0 differences. Each side actually invoked each API10 times.
    See [comparison](../.scratch/repair-20261202/task-4/evidence/coords-final/comparison.json).
@@ -67,7 +67,7 @@ before the actual RED; it was not claimed as a missing-feature RED.
    withdraws/deletes its own DIB, and deletes its own DC. All63 artifacts include
    both RECT/XY guards/backing before/after and all full pixels.
 6. Rebuilt-only null/invalid/wrong-type handle and null RECT safety is separate
-   from the original equivalence counts. Original fatal invalid paths untested.
+   from the original equivalence counts. Reference fatal invalid paths untested.
 
 The comparison tool independently verifies expected artifact sets, complete
 background buffers, guard widths/values, unchanged XY backing, exact observation
@@ -76,10 +76,10 @@ wrong original hash exited1 before spawning either probe.
 
 ## Focused regressions and integration limits
 
-| Verification on staged DLL | Result |
+| Verification on staged 动态库 | Result |
 | --- | --- |
 |Exact sparse PE layout|216 names, base36, max1970,1935 slots,1719 zero unnamed holes; no forwarders/original imports/delay imports.|
-|Dynamic name/original-ordinal lookup|216 checked,0 missing/mismatches/foreign addresses; actual unload; original absent.|
+|Dynamic name/export-ordinal lookup|216 checked,0 missing/mismatches/foreign addresses; actual unload; original absent.|
 |Existing GDI+ full-buffer/native-state smoke|17141 checks,0 failures,796 snapshots.|
 |Existing window-DPI smoke|884 checks,0 failures.|
 |Existing GDI+ real unload smoke|537 checks,0 failures,nine actual load/unload cycles.|
@@ -120,7 +120,7 @@ GDI+ and actual unload tests retain their default startup path.
 - [x] Exact SDK void signatures; original487/488 resolved and actually called.
 - [x] Guarded backing, literal boundary values, full pixels/state/counts and
       caller cleanup pass original/rebuilt in isolated processes.
-- [x] Focused old GDI+/DPI/nine-cycle unload smoke passes on staged DLL.
+- [x] Focused old GDI+/DPI/nine-cycle unload smoke passes on staged 动态库.
 - [x] Two-function diff integrated with the reviewed GDI repair.
 - [x] Public Release/CTest/ABI/PE/preservation and repaired GDI resource checks
       pass on final source and matching packaged import LIB.
@@ -131,7 +131,7 @@ GDI+ and actual unload tests retain their default startup path.
 
 The unchanged SDK signatures are `void WINAPI XDraw_FillRectColor(HDRAW,
 const RECT*, COLORREF)` and `void WINAPI XDraw_FillRectColorF(HDRAW,
-const RECTF*, COLORREF)`, at original ordinals539/540 and RVAs0x7A140/0x7A260.
+const RECTF*, COLORREF)`, at export ordinals539/540 and RVAs0x7A140/0x7A260.
 The approved original SHA256 above was checked before disassembly and before
 each isolated original load. Fresh instruction bytes are saved under
 `.scratch/repair-20261203/task5/static/`.
@@ -178,7 +178,7 @@ checks literal full buffers, inputs, guards, artifact inventory, actual call
 counts, ABI records and live module isolation before cross-process equality.
 
 The accepted synchronous notification setup is retained once per process.
-Original discovery additionally observed one lazily retained GDI object at the
+Reference discovery additionally observed one lazily retained GDI object at the
 first raster fill (GDI5→6, canvas/process counts unchanged). A direct native
 GdipFillRectangle fixture reproduces that initialization before measurement;
 it deletes its Graphics/brush and creates no additional startup token. All26
@@ -191,7 +191,7 @@ the absolute pre-initialization resource baseline after the last token.
 Those boundaries need separate evidence if a future acceptance requires
 a complete cold-start-to-final-shutdown resource guarantee.
 
-The scratch `package/` contains the matching candidate DLL/LIB and actual EXEs.
+The scratch `package/` contains the matching candidate 动态库/导入库 and actual EXEs.
 Every focused smoke ran against that copied package:
 
 | Check | Verified result |

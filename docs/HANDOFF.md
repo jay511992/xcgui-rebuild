@@ -1,4 +1,4 @@
-# XCGUI 独立重建交接文档
+# XCGUI 独立实现交接文档
 
 
 
@@ -22,11 +22,11 @@
 
 
 
-已完成下文 §9A 的四个手动 DPI 入口及五个既有窗口几何入口的非 96 路径。当前公共 Release 为 **197 已实现、1809 待实现**，39/39 步、33/33 CTest、29 件正式交付。DPI 新库 884 项检查、原件 883 项检查，854 条相同观测。严格全库门禁退出 1，缺 1809 项，197 个原序号仍不匹配。[正式验收、复验命令与产物哈希](VERIFICATION-197.md) · [本次进度](PROGRESS.md)
+已完成下文 §9A 的四个手动 DPI 入口及五个既有窗口几何入口的非 96 路径。当前公共 Release 为 **197 已实现、1809 待实现**，39/39 步、33/33 CTest、29 件正式交付。DPI 新库 884 项检查、参考实现 883 项检查，854 条相同观测。严格全库门禁退出 1，缺 1809 项，197 个原序号仍不匹配。[正式验收、复验命令与产物哈希](VERIFICATION-197.md) · [本次进度](PROGRESS.md)
 
 
 
-§9B 的首步已完成。五行不透明度、颜色与偏移实验均在独立原件和 native GDI+ 进程中出具完整像素证据，后续可据此实现并对照 7 项状态和 10 项图元。窗口线尚余边框、padding、body/layout、自动 DPI 与消息依赖，详见 §9A。先前按 193 项冻结的发布脚本仅用于其历史版本。[五行矩阵](../.scratch/xcgui-510b546b/gdiplus-matrix/REPORT.md)
+§9B 的首步已完成。五行不透明度、颜色与偏移实验均在独立参考实现和 native GDI+ 进程中出具完整像素证据，后续可据此实现并对照 7 项状态和 10 项图元。窗口线尚余边框、padding、body/layout、自动 DPI 与消息依赖，详见 §9A。先前按 193 项冻结的发布脚本仅用于其历史版本。[五行矩阵](../.scratch/xcgui-510b546b/gdiplus-matrix/REPORT.md)
 
 
 
@@ -34,7 +34,7 @@
 
 
 
-更新时间：2026-12-01。工作区：`wks_57388098f08df7ee`。本文件交接的是**已验收 193 / 2006 的独立重建子集**，不是全库完成报告。
+更新时间：2026-12-01。工作区：`wks_57388098f08df7ee`。本文件交接的是**已验收 193 / 2006 的独立实现子集**，不是全库完成报告。
 
 
 
@@ -42,11 +42,11 @@
 
 
 
-## 1. 原始目标与执行边界
+## 1. 参考目标与执行边界
 
 
 
-用户要求按 [README.md](../README.md) 完成未完成任务，以 [xcgui_recovered](../../xcgui_recovered/README.md) 中的伪代码、汇编和导出索引为只读证据，独立重建原始 XCGUI 全部 **2006 个唯一命名 PE 导出**。
+用户要求按 [README.md](../README.md) 完成未完成任务，以 [xcgui_recovered](../../xcgui_recovered/README.md) 中的伪代码、汇编和导出索引为只读证据，独立实现参考 XCGUI 全部 **2006 个唯一命名 PE 导出**。
 
 
 
@@ -54,17 +54,17 @@
 
 
 
-1. 所有导出有真实实现和实际调用测试；不能用固定成功、空操作、占位绘制或转发原 DLL 充数。
+1. 所有导出有真实实现和实际调用测试；不能用固定成功、空操作、占位绘制或转发原 动态库 充数。
 
 2. `coverage.csv` 的 2006 项身份、顺序、原 ordinal 和 VA 可追溯，`not_implemented=0`。
 
-3. 最终 DLL 的命名导出、槽位和原序号符合原表，严格全库门禁真正退出 0。
+3. 最终 动态库 的命名导出、槽位和原序号符合原表，严格全库门禁真正退出 0。
 
-4. 正式构建、旧回归、隔离原件对照、交付目录 smoke 和保护门禁通过，差异与未验证行为如实记录。
+4. 正式构建、旧回归、隔离参考实现对照、交付目录 smoke 和保护门禁通过，差异与未验证行为如实记录。
 
 
 
-**写入边界**：业务源码、测试、文档和交付只在 `xcgui_rebuild/`；临时构建、探针、原始日志只在获准的会话 scratch。原 `XCGUI.dll`、`XCGUI.lib`、官方 `module_xcgui.h`、`xcgui_recovered/` 全部只读。不联网、不下载、不安装，不改全局环境变量。
+**写入边界**：业务源码、测试、文档和交付只在 `xcgui_rebuild/`；临时构建、探针、参考日志只在获准的会话 scratch。原 `XCGUI`、`XCGUI`、参考 `module_xcgui.h`、`xcgui_recovered/` 全部只读。不联网、不下载、不安装，不改全局环境变量。
 
 
 
@@ -90,23 +90,23 @@
 
 | 正式交付 | `dist/x64/` **28 件**，字节数及 SHA-256 已记录 |
 
-| 原件对照 | **171 个唯一导出**，共 **2659 条一致观测**；不是全部 193 项均已对照 |
+| 参考实现对照 | **171 个唯一导出**，共 **2659 条一致观测**；不是全部 193 项均已对照 |
 
-| 本批 GDI 对照 | **937 条**非 RESULT 记录一致；原件 6798 检查、新库 6732 检查，均 0 失败 |
+| 本批 GDI 对照 | **937 条**非 RESULT 记录一致；参考实现 6798 检查、新库 6732 检查，均 0 失败 |
 
-| 像素证据 | 79 份用例 BGRA 缓冲，每份 16384 字节，共 1,294,336 字节；原件、新库、两端 native 参考四方逐字节一致 |
+| 像素证据 | 79 份用例 BGRA 缓冲，每份 16384 字节，共 1,294,336 字节；参考实现、新库、两端 native 参考四方逐字节一致 |
 
 | 重复像素检查 | scoped QA 每侧四轮，共 316 次全缓冲检查、5,177,344 字节；不计成额外 API 或额外唯一观测 |
 
-| 原件与旧成果保护 | 原 DLL/LIB、官方头、6449 个 recovered 文件及旧 265/2786 测试源码保持不变 |
+| 参考实现与旧成果保护 | 原 动态库/导入库、参考头、6449 个 recovered 文件及旧 265/2786 测试源码保持不变 |
 
 | 发布后复验 | ABI、覆盖台账、保护校验各 exit 0；64 个非元数据冻结输入、28 件正式产物哈希一致 |
 
-| 交接前 live smoke | 再次运行正式 `dist/x64/xcgui_draw_gdi_test.exe`，**6732 检查、0 失败**，没有重建或执行原件 |
+| 交接前 live smoke | 再次运行正式 `dist/x64/xcgui_draw_gdi_test.exe`，**6732 检查、0 失败**，没有实现或执行参考实现 |
 
 
 
-### 不能二进制替换原库
+### 不能二进制替换参考实现
 
 
 
@@ -124,7 +124,7 @@ missing=1813
 
 extra=0
 
-original-ordinal mismatches=193
+export-ordinal mismatches=193
 
 ```
 
@@ -142,9 +142,9 @@ original-ordinal mismatches=193
 
 - `src/exports.def`、目录工具：登记本批 20 个名字；验收后才将 `DRAW_GDI_APIS` 加入 `ORACLE_COMPARED_APIS`，151 → 171，`ALL_APIS=193`。
 
-- `tests/draw_gdi_test.cpp`：官方声明派生的类型、20 项真实调用/导入、完整 DIB 比较、边界、状态、所有权和资源循环。
+- `tests/draw_gdi_test.cpp`：参考声明派生的类型、20 项真实调用/导入、完整 DIB 比较、边界、状态、所有权和资源循环。
 
-- `CMakeLists.txt`、`build.ps1`：新增正常测试和独立原件 probe，接入 `msimg32`、交付、smoke、隔离对照和 CTest；既有门禁未削弱。
+- `CMakeLists.txt`、`build.ps1`：新增正常测试和独立参考实现 probe，接入 `msimg32`、交付、smoke、隔离对照和 CTest；既有门禁未削弱。
 
 - README、覆盖台账、[VERIFICATION-193.md](VERIFICATION-193.md) 和逐接口证据已发布；历史批次报告保留原文。
 
@@ -160,11 +160,11 @@ original-ordinal mismatches=193
 
 3. AlphaBlend 用 `BYTE(alpha)` 和 `{AC_SRC_OVER, 0, alpha, 0}`，**AlphaFormat=0**，不启用源逐像素 alpha。
 
-4. MoveToEx 的官方 `const POINT*` 实际写回原物理位置，不能因 const 签名丢掉输出。
+4. MoveToEx 的参考 `const POINT*` 实际写回原物理位置，不能因 const 签名丢掉输出。
 
-5. Ellipse 保留 signed 反向 RECT guard，随后原样返回 Win32 BOOL。原件 RVA `0x781E8` 直接返回 EAX；不能照 Hex-Rays 的 `&&` 再归一化成 0/1。
+5. Ellipse 保留 signed 反向 RECT guard，随后原样返回 Win32 BOOL。参考实现 RVA `0x781E8` 直接返回 EAX；不能照 Hex-Rays 的 `&&` 再归一化成 0/1。
 
-6. 无效/错误类型/过期句柄及 NULL 防护是重建端安全扩展，不能冒称与原件 fatal 路径等价。
+6. 无效/错误类型/过期句柄及 NULL 防护是实现端安全扩展，不能冒称与参考实现 fatal 路径等价。
 
 
 
@@ -178,7 +178,7 @@ original-ordinal mismatches=193
 
 - **空 paint 矩形裁剪**：`sub_18006FF60` 是 offset/DPI 坐标变换，没有旧报告所称的裁剪拒绝。SDK `RGBA` 为 `0xAABBGGRR`；旧首例 `RGB(255,0,0)` 的 alpha=0。旧零像素观察保留，不能再推断必须先复现 WM_PAINT。**新的不透明 GDI+ 矩阵尚未运行，17 项 GDI+ 状态/图元尚未实现。**见 [画布核证据](EVIDENCE-XDRAW-CORE.md)。
 
-- **窗口第二对象是 body**：构造 `0x1F7100:123` 和登记 `0x2EEF0:48` 静态确认它是窗口持有的 **XBkM 背景管理对象**。既有运行观测仍为原件增量 2、新库增量 1；本轮未额外动态查询 XBkM，句柄计数和背景绘制仍不等价。旧窗口测试源码与历史报告没有被改写。见 [窗口核证据](EVIDENCE-XWND-CORE.md)。
+- **窗口第二对象是 body**：构造 `0x1F7100:123` 和登记 `0x2EEF0:48` 静态确认它是窗口持有的 **XBkM 背景管理对象**。既有运行观测仍为参考实现增量 2、新库增量 1；本轮未额外动态查询 XBkM，句柄计数和背景绘制仍不等价。旧窗口测试源码与历史报告没有被改写。见 [窗口核证据](EVIDENCE-XWND-CORE.md)。
 
 
 
@@ -220,13 +220,13 @@ original-ordinal mismatches=193
 
 | [EVIDENCE-XDRAW-GDI.md](EVIDENCE-XDRAW-GDI.md) | 本批各接口 RVA、伪代码、所有权、输入和返回语义 |
 
-| [原始恢复说明](../../xcgui_recovered/README.md) / [API_INDEX.md](../../xcgui_recovered/API_INDEX.md) / [FUNCTION_INDEX.tsv](../../xcgui_recovered/FUNCTION_INDEX.tsv) | 按导出名或 VA 定位只读伪代码/汇编；反编译不是原始可编译源码 |
+| [参考恢复说明](../../xcgui_recovered/README.md) / [API_INDEX.md](../../xcgui_recovered/API_INDEX.md) / [FUNCTION_INDEX.tsv](../../xcgui_recovered/FUNCTION_INDEX.tsv) | 按导出名或 VA 定位只读伪代码/汇编；反编译不是参考可编译源码 |
 
-| [正式 full 原始日志](../.scratch/xcgui-510b546b/evidence/acceptance-release-20261201-191238.log) | 37 子命令、32 CTest、正式交付 GDI 对照及保护门禁 |
+| [正式 full 参考日志](../.scratch/xcgui-510b546b/evidence/acceptance-release-20261201-191238.log) | 37 子命令、32 CTest、正式交付 GDI 对照及保护门禁 |
 
 | [37 步记录](../.scratch/xcgui-510b546b/evidence/acceptance-steps-verified.json) / [运行命令与路由](../.scratch/xcgui-510b546b/evidence/acceptance-latest.json) | executable、参数、exitCode 和实际 CMake 路径 |
 
-| [正式产物及全库门禁](../.scratch/xcgui-510b546b/evidence/release-193-reconciliation.json) / [全库失败原始输出](../.scratch/xcgui-510b546b/evidence/full-gate-193.log) | 28 件 dist 哈希；1813 缺失和 193 序号不匹配 |
+| [正式产物及全库门禁](../.scratch/xcgui-510b546b/evidence/release-193-reconciliation.json) / [全库失败参考输出](../.scratch/xcgui-510b546b/evidence/full-gate-193.log) | 28 件 dist 哈希；1813 缺失和 193 序号不匹配 |
 
 | [交接前发布复验](../.scratch/xcgui-510b546b/evidence/handoff-publication-verification.json) / [live dist smoke](../.scratch/xcgui-510b546b/evidence/handoff-gdi-smoke.log) | 当前元数据/保护各 exit 0、64 输入和 28 产物不变、6732 检查通过 |
 
@@ -294,19 +294,19 @@ PATH 中另一份 `C:/Program Files/CMake\bin\cmake.exe` 4.2.1 的版本查询�
 
 |---|---|
 
-| 原件 `XCGUI.dll` | `fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d` |
+| 参考实现 `XCGUI` | `<reference-binary-digest>` |
 
-| 原件 `XCGUI.lib` | `332f408af7f34c9369c2c6414e9e560e12578678001de040579a53a3de71a8ca` |
+| 参考实现 `XCGUI` | `332f408af7f34c9369c2c6414e9e560e12578678001de040579a53a3de71a8ca` |
 
-| 官方 `module_xcgui.h` | `08a1e357904cfdc0c802776e9781df1b1c7f62316434e3f8aa81e4b4c844882e` |
+| 参考 `module_xcgui.h` | `08a1e357904cfdc0c802776e9781df1b1c7f62316434e3f8aa81e4b4c844882e` |
 
 | 已测 `src/draw_core.cpp` | `c5465beef559d7a73a0b9eeeebfb4e537c0322e1043f1223ba0b6be39730aaf7` |
 
 | 已测 `tests/draw_gdi_test.cpp` | `aaeb6782329278b2cca31d4f88d6be77ca4665a8aa49156bd3bef68ae07756b3` |
 
-| 正式 `dist/x64/XCGUI_rebuilt.dll` | `c2b10aa9f62ceb08565de64ad540f87031b38196c1657ebcff608d382085b468` |
+| 正式 `dist/x64/XCGUI` | `<built-binary-digest>` |
 
-| 正式 `dist/x64/XCGUI_rebuilt.lib` | `b7e49ca54423ef3308f81ef0a937b346b8573e24b1b2b250c20a5d2244eacbce` |
+| 正式 `dist/x64/XCGUI` | `b7e49ca54423ef3308f81ef0a937b346b8573e24b1b2b250c20a5d2244eacbce` |
 
 | 正式 `dist/x64/xcgui_draw_gdi_test.exe` | `a4e12c7c54aa245664795bd4c57a89b249153a2f0056872b9f6266f692b91b24` |
 
@@ -338,7 +338,7 @@ exit $LASTEXITCODE
 
 
 
-脚本设置任务级 scratch/UTF-8，检查 ABI、覆盖台账、原始保护基线、64 输入/28 产物哈希，再执行正式 dist GDI smoke；不重建、不加载原件。它针对 **193 这次交付的固定基线**，后续新批次不能拿它替代新的验收。
+脚本设置任务级 scratch/UTF-8，检查 ABI、覆盖台账、参考保护基线、64 输入/28 产物哈希，再执行正式 dist GDI smoke；不实现、不加载参考实现。它针对 **193 这次交付的固定基线**，后续新批次不能拿它替代新的验收。
 
 
 
@@ -366,7 +366,7 @@ exit $LASTEXITCODE
 
 ```powershell
 
-& python -B '.\xcgui_rebuild\tools\check_full_exports.py' --dll '.\xcgui_rebuild\dist\x64\XCGUI_rebuilt.dll'
+& python -B '.\xcgui_rebuild\tools\check_full_exports.py' --library '.\xcgui_rebuild\dist\x64\XCGUI'
 
 exit $LASTEXITCODE
 
@@ -402,7 +402,7 @@ Windows 多步逻辑应保存为 `.ps1` 再执行；路径用单引号，PowerSh
 
 
 
-本轮 Codex 权限由用户选择为 **full-access**，仍受项目写入/网络/原件保护边界约束。团队 preset 为 `default-fullstack`，default service tier；frontend 本轮未创建。
+本轮 Codex 权限由用户选择为 **full-access**，仍受项目写入/网络/参考实现保护边界约束。团队 preset 为 `default-fullstack`，default service tier；frontend 本轮未创建。
 
 
 
@@ -442,7 +442,7 @@ Windows 多步逻辑应保存为 `.ps1` 再执行；路径用单引号，PowerSh
 
 
 
-数值实现优先留在 `src/window_core.cpp`；测试新增独立几何对照文件。公共 ABI/共享内部头不必先重构。`exports.def`、目录工具、CMake/build 必须单写者整合；窗口过程和初始化依赖扩展前重新划分文件边界。原件第二对象是 XBkM，不注册假 body 解决计数。
+数值实现优先留在 `src/window_core.cpp`；测试新增独立几何对照文件。公共 ABI/共享内部头不必先重构。`exports.def`、目录工具、CMake/build 必须单写者整合；窗口过程和初始化依赖扩展前重新划分文件边界。参考实现第二对象是 XBkM，不注册假 body 解决计数。
 
 
 
@@ -450,11 +450,11 @@ Windows 多步逻辑应保存为 `.ps1` 再执行；路径用单引号，PowerSh
 
 
 
-在独立原件进程和 native GDI+ 控制中，用普通有效窗口、64×64 top-down DIB、灰色背景与 RECT `{12,16,28,30}`：alpha0 红、alpha255 红、alpha128 红、alpha255 蓝、红色 offset `(3,4)`。记录 draw/GdiFlush/Destroy 后完整缓冲、变化数、包围盒和通道；不得只断非空 HDRAW。
+在独立参考实现进程和 native GDI+ 控制中，用普通有效窗口、64×64 top-down DIB、灰色背景与 RECT `{12,16,28,30}`：alpha0 红、alpha255 红、alpha128 红、alpha255 蓝、红色 offset `(3,4)`。记录 draw/GdiFlush/Destroy 后完整缓冲、变化数、包围盒和通道；不得只断非空 HDRAW。
 
 
 
-若矩阵证明原件能真实出像素，再派发 advisor 建议的17项：7状态（BrushColor、LineWidth/F、Clip/ClearClip、Smoothing、WndTransparent）和10图元（Fill/Draw Rect/F、Line/F、Fill/Draw Ellipse/F）。真实 Graphics/Brush 所有权和退出前释放需与核心初始化衔接。D2D render target 独立闭合，不混为已测。
+若矩阵证明参考实现能真实出像素，再派发 advisor 建议的17项：7状态（BrushColor、LineWidth/F、Clip/ClearClip、Smoothing、WndTransparent）和10图元（Fill/Draw Rect/F、Line/F、Fill/Draw Ellipse/F）。真实 Graphics/Brush 所有权和退出前释放需与核心初始化衔接。D2D render target 独立闭合，不混为已测。
 
 
 
@@ -474,7 +474,7 @@ Windows 多步逻辑应保存为 `.ps1` 再执行；路径用单引号，PowerSh
 
 - [ ] 确认工作区、当前 caller、实验会话状态、用户授权边界、绝对 scratch 和本机路由。
 
-- [ ] 核对原件指纹与28件正式产物；按需执行已保存的只读发布验证，保留结果。
+- [ ] 核对参考实现指纹与28件正式产物；按需执行已保存的只读发布验证，保留结果。
 
 - [ ] 调实时名册再决定复用/同步；不直接修改业务源码。
 

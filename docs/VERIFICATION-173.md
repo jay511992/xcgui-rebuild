@@ -15,7 +15,7 @@
 | `XDraw_GetD2dWICFactory` | 573 | 同上，WIC 工厂 |
 | `XDraw_GetD2dWriteFactory` | 574 | 同上，DirectWrite 工厂 |
 
-八项均有官方声明，`tools/check_abi.py` 输出 `173 = 161 SDK + 12 documented-by-static-evidence`。
+八项均有参考声明，`tools/check_abi.py` 输出 `173 = 161 SDK + 12 documented-by-static-evidence`。
 
 ## 二、双端对照（13 条观测完全一致）
 
@@ -52,12 +52,12 @@
 | 子命令 | 结果 |
 |---|---|
 | ABI 与 `.def` | `173 = 161 SDK + 12 documented-by-static-evidence` |
-| 离线 PE | `exports 173, slots=173, no forwarders`；16 个 EXE 导入新 DLL |
+| 离线 PE | `exports 173, slots=173, no forwarders`；16 个 EXE 导入新 动态库 |
 | CTest | **30/30 passed** |
 | 画布核对照（本批新增） | `13 identical observations` |
 | 台账 | `implemented=173; not_implemented=1833` |
 
-全库门禁仍如实退出 **1**：`names=173/2006; slots=173/2006; missing=1833; original-ordinal mismatches=173`。
+全库门禁仍如实退出 **1**：`names=173/2006; slots=173/2006; missing=1833; export-ordinal mismatches=173`。
 
 ## 五、交付变化
 
@@ -65,7 +65,7 @@
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
-| `XCGUI_rebuilt.dll` | 165888 | `8bd90e910113b4460a256623a1bcae1858a7fc6de80e97b65ed2d2099d7b30c6` |
+| `XCGUI` | 165888 | `8bd90e910113b4460a256623a1bcae1858a7fc6de80e97b65ed2d2099d7b30c6` |
 | `xcgui_draw_test.exe` | 16896 | `fd4d5997cbd253631c2c2ff595c5c6e2e61af6664e294d76a6cf0b82b021c02c` |
 
 PE 重新链接会带新时间戳，重跑构建后哈希会变。
@@ -73,7 +73,7 @@ PE 重新链接会带新时间戳，重跑构建后哈希会变。
 ## 六、本批未满足的合同条目
 
 1. `XDraw_*` 共 134 项，本批仅 8 项；其余 126 项（含全部图元、文本、图像、渐变、SVG、GDI 直通）仍为 `not_implemented`；
-2. 原库的窗口绘制契约未破解，图元无法像素级验收；
+2. 参考实现的窗口绘制契约未破解，图元无法像素级验收；
 3. `XDraw_Create` 需要 D2D 渲染目标模型，未实现；
-4. 无效句柄的安全空操作与原件的终止行为不同（既有偏离，继续记录）；
+4. 无效句柄的安全空操作与参考实现的终止行为不同（既有偏离，继续记录）；
 5. 序号仍是临时压缩序号；全库仍有 1833 项未实现。

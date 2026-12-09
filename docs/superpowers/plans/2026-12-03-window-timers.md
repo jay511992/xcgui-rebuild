@@ -4,7 +4,7 @@
 
 **Goal:** 实现窗口 Set/KillTimer 两项原生语义并给出可审查专项证据。
 
-**Architecture:** 公共 SDK → XWnd_GetHWND → USER32；无独立调度器。真实窗口共用 fixture 对照原件与重建。
+**Architecture:** 公共 SDK → XWnd_GetHWND → USER32；无独立调度器。真实窗口共用 fixture 对照参考实现与实现。
 
 **Tech Stack:** 现有 MSVC x64、VS CMake、Python314 标准库、Win32。
 
@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - 仅1958 XWnd_SetTimer、1924 XWnd_KillTimer；不依赖 GetOffsetWnd。
-- 原件/SDK/recovered 只读；无网络、安装、Git、子代理；不运行全公共 build 或改正式 dist/coverage/主文档。
+- 参考实现/SDK/recovered 只读；无网络、安装、Git、子代理；不运行全公共 build 或改正式 dist/coverage/主文档。
 - 先 baseline 备份；progress.md 为进度记录；qiandao cyber 硬停。
 - 所有等待有限 deadline；禁止 NULL HWND 误建线程 timer。
 
@@ -29,12 +29,12 @@
 
 **Interfaces:**
 - Consumes: 公共头既有 `HWND WINAPI XWnd_GetHWND(HWINDOW hWindow)`；style0窗口创建/销毁以及 `XC_GetHandleCount`。
-- Produces: `selected.json` 的完整计划身份、`original-instructions.json` 的入口/IAT证据、同一fixture的原件13OBS和当前221 LIB的两符号链接RED。
+- Produces: `selected.json` 的完整计划身份、`original-instructions.json` 的入口/IAT证据、同一fixture的参考实现13OBS和当前221 LIB的两符号链接RED。
 
 - [x] 完整读取 brief；activity/progress；备份已有文件并保存完整 selected.json。
-- [x] 解析原件入口指令、IAT 和 SDK UINT/BOOL ABI，保存身份门禁证据。
+- [x] 解析参考实现入口指令、IAT 和 SDK UINT/BOOL ABI，保存身份门禁证据。
 - [x] 新建 `tests/window_timers_test.cpp`：覆盖上述五项和双窗口/多ID/替换/清理。
-- [x] 编译隔离原件 probe 并固定观测；当前221 LIB链接同 fixture 得到两个 LNK2019。
+- [x] 编译隔离参考实现 probe 并固定观测；当前221 LIB链接同 fixture 得到两个 LNK2019。
 
 基线采集命令（已完成且主控已接受，不重复运行；仅适用于正式包仍为221时）：
 
@@ -42,7 +42,7 @@
 & 'C:/Program Files/Python314/python.exe' -B '.scratch/repair-20261203/task7-timers/initial_checks.py'; exit $LASTEXITCODE
 ```
 
-Expected: 原件45checks/13OBS，Set13/Kill12；旧包链接非零，含 `__imp_XWnd_SetTimer` / `__imp_XWnd_KillTimer` 两个LNK2019；脚本验证预期RED后返回0。日志为 `original-observations.stdout.log` 和 `red-accepted221-link.stdout.log`。
+Expected: 参考实现45checks/13OBS，Set13/Kill12；旧包链接非零，含 `__imp_XWnd_SetTimer` / `__imp_XWnd_KillTimer` 两个LNK2019；脚本验证预期RED后返回0。日志为 `original-observations.stdout.log` 和 `red-accepted221-link.stdout.log`。
 
 ## Task 2：最小实现与专项 GREEN
 
@@ -50,12 +50,12 @@ Expected: 原件45checks/13OBS，Set13/Kill12；旧包链接非零，含 `__imp_
 - Consumes: `HWND WINAPI XWnd_GetHWND(HWINDOW hWindow)`，SDK的UINT/BOOL/WinAPI类型及Task1的13OBS。
 - Produces: `UINT WINAPI XWnd_SetTimer(HWINDOW hWindow, UINT nIDEvent, UINT uElapse)`（原序号1958）。
 - Produces: `BOOL WINAPI XWnd_KillTimer(HWINDOW hWindow, UINT nIDEvent)`（原序号1924）。
-- Produces: `xcgui_window_timers_test` / `xcgui_window_timers_original_probe` 和 `compare_window_timers_oracle.py`；比较器接收 `--oracle`、`--rebuilt`、`--original-dll`、`--evidence-dir`、可选 `--package-smoke`。
+- Produces: `xcgui_window_timers_test` / `xcgui_window_timers_original_probe` 和 `compare_window_timers_oracle.py`；比较器接收 `--oracle`、`--rebuilt`、`--reference-binary`、`--evidence-dir`、可选 `--package-smoke`。
 
 - [x] 新建 `src/window_timers.cpp`，更新 def/CMake。
 - [x] 新建严格 `tools/compare_window_timers_oracle.py` 与工具回归；先记录比较器缺失的RED，再实现并验证拒绝空观察等场景GREEN。
 - [x] 更新 catalog、coverage 分类逻辑、序号表/测试及 build.ps1 的正常包/比较入口。
-- [x] 独立 scratch Release 构建目标；原件/重建对照、ABI、PE、必要工具测试。
+- [x] 独立 scratch Release 构建目标；参考实现/实现对照、ABI、PE、必要工具测试。
 - [x] 从临时包公开头/LIB重编译消费者并运行真实三方比较；故障注入验证泵的超时诊断。
 
 专项GREEN完整脚本（只写本批scratch，不发布正式包）：
@@ -69,7 +69,7 @@ Expected: 定向Release成功；13OBS三方一致；5/5 CTest、47/47导出工�
 仅运行已有真实产物的三方比较：
 
 ```powershell
-& 'C:/Program Files/Python314/python.exe' -B 'tools/compare_window_timers_oracle.py' --oracle '.scratch/repair-20261203/task7-timers/build/Release/xcgui_window_timers_original_probe.exe' --rebuilt '.scratch/repair-20261203/task7-timers/build/Release/xcgui_window_timers_test.exe' --original-dll '../XCGUI.dll' --evidence-dir '.scratch/repair-20261203/task7-timers/package-comparison' --package-smoke '.scratch/repair-20261203/task7-timers/package/timer_consumer.exe'; exit $LASTEXITCODE
+& 'C:/Program Files/Python314/python.exe' -B 'tools/compare_window_timers_oracle.py' --oracle '.scratch/repair-20261203/task7-timers/build/Release/xcgui_window_timers_original_probe.exe' --rebuilt '.scratch/repair-20261203/task7-timers/build/Release/xcgui_window_timers_test.exe' --reference-binary '../XCGUI' --evidence-dir '.scratch/repair-20261203/task7-timers/package-comparison' --package-smoke '.scratch/repair-20261203/task7-timers/package/timer_consumer.exe'; exit $LASTEXITCODE
 ```
 
 Expected: `PASS window timers`，`observation_count=13`、`compared_api_count=2`、`package_smoke=true`。
@@ -95,4 +95,4 @@ Expected: `PASS window timers`，`observation_count=13`、`compared_api_count=2`
 
 ## 正式验收完成
 
-正式221→223、原件对照199→201；公共Release 50/50、CTest 43/43通过。原件/重建/实际dist的13条观察一致。[正式报告](../../VERIFICATION-223.md) · [验收与检查点](../../../.scratch/repair-20261203/release-223-timers/receipt.json)。
+正式221→223、参考实现对照199→201；公共Release 50/50、CTest 43/43通过。参考实现/实现/实际dist的13条观察一致。[正式报告](../../VERIFICATION-223.md) · [验收与检查点](../../../.scratch/repair-20261203/release-223-timers/receipt.json)。

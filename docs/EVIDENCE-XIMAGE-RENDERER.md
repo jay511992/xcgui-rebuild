@@ -4,9 +4,9 @@
 
 `src/element_model.cpp::PaintPicture` 继续读取frame原样center状态并按整数除法求位置；native图片/source引用不变。`src/init_core.cpp::ReleaseBackend` 先释放renderer缓存，再释放图形工厂。分配失败返回E_OUTOFMEMORY；GDI+与硬件失败不会用近似绘制冒充成功。
 
-完整原件合同和native推导见 `.scratch/repair-20261204/image-tile-formula/report.md`。本批自然尺寸的RED、实现、像素比较、资源调查和修复记录见 `.scratch/repair-20261204/image-renderer/report.md`。分配故障回归由测试全局operator new触发真实分配点，产品无测试故障开关。资源基线先建立Windows一次性region缓存，严格零增长断言保留。
+完整参考实现合同和native推导见 `.scratch/repair-20261204/image-tile-formula/report.md`。本批自然尺寸的RED、实现、像素比较、资源调查和修复记录见 `.scratch/repair-20261204/image-renderer/report.md`。分配故障回归由测试全局operator new触发真实分配点，产品无测试故障开关。资源基线先建立Windows一次性region缓存，严格零增长断言保留。
 
-比较器 `compare_image_center.py` 不再接受pending_raster；renderer比较器额外覆盖alpha/outer clip。ListView比较器保留原件记录、完整几何和RGB，两处旧默认按钮背景缺口按精确历史基线单列，不计图片采样一致。
+比较器 `compare_image_center.py` 不再接受pending_raster；renderer比较器额外覆盖alpha/outer clip。ListView比较器保留参考实现记录、完整几何和RGB，两处旧默认按钮背景缺口按精确历史基线单列，不计图片采样一致。
 
 正式结果、已验证/未验证行为与真实环境清单见 [渲染验收](VERIFICATION-347-RENDERER.md)。
 
@@ -20,13 +20,13 @@
 
 动态fixture每次都销毁窗口，回收库内对象计数及frame/source引用，执行XExitXCGUI和实际FreeLibrary，要求目标模块已不在进程中。WIC消费者持有的native对象在卸载后仍须可读，最后Release必须返回0。真实Event句柄跨第二批128次绘制或原测量批次保留的两个负例，分别被稳定条件和原资源断言拒绝；句柄清理和实际卸载仍成功。
 
-重复完整卸载时，固定原件的进程总句柄曾从214增至217，而两次GDI均为0、USER均为1、模块均已卸载且WIC引用均为0。阶段身份采样再次复现+3：两个有名Theme Section和一个匿名EtwRegistration，全部在第二次LoadLibraryW返回时已出现，早于消费者COM、XInit和绘制，并跨后续清理保留。该证据定位到原件或其系统依赖的模块加载阶段，尚不能区分原件的未释放持有与系统主题缓存；“第一次卸载后全进程总句柄恒定”因此未获支持，不能作为原件绘制期合同。相同前提下rebuilt三个完整卸载周期的GDI、USER和进程句柄精确相等。
+重复完整卸载时，固定参考实现的进程总句柄曾从214增至217，而两次GDI均为0、USER均为1、模块均已卸载且WIC引用均为0。阶段身份采样再次复现+3：两个有名Theme Section和一个匿名EtwRegistration，全部在第二次LoadLibraryW返回时已出现，早于消费者COM、XInit和绘制，并跨后续清理保留。该证据定位到参考实现或其系统依赖的模块加载阶段，尚不能区分参考实现的未释放持有与系统主题缓存；“第一次卸载后全进程总句柄恒定”因此未获支持，不能作为参考实现绘制期合同。相同前提下rebuilt三个完整卸载周期的GDI、USER和进程句柄精确相等。
 
-本次候选只调整测试、预期及接线。同版既有实际包的像素、对象/native引用和Attach证据继续适用；旧默认renderer包通过记录只证明该次128次测量零增长，不证明所有冷启动初始化已完成。完整取证、原件反例和候选证据见 `.scratch/repair-20261204/attach-root-repair/report.md`。原件卸载的全进程计数反例必须与稳定绘制及库、renderer所持资源的释放结果一同保留。
+本次候选只调整测试、预期及接线。同版既有实际包的像素、对象/native引用和Attach证据继续适用；旧默认renderer包通过记录只证明该次128次测量零增长，不证明所有冷启动初始化已完成。完整取证、参考实现反例和候选证据见 `.scratch/repair-20261204/attach-root-repair/report.md`。参考实现卸载的全进程计数反例必须与稳定绘制及库、renderer所持资源的释放结果一同保留。
 
 ## 正式374的晚到MUI注册已有同进程归属
 
-正式374中native测试的首个释放基线为GDI11、USER2、进程句柄223；两个128paint周期释放后都是11、2、224，两次精确恢复断言失败。原始EXE、日志和无调试器复现保存在 `.scratch/repair-20261204/font-root-repair/evidence/original-failure/` 与 `official-repro1/`，这项原FAIL保留。
+正式374中native测试的首个释放基线为GDI11、USER2、进程句柄223；两个128paint周期释放后都是11、2、224，两次精确恢复断言失败。参考EXE、日志和无调试器复现保存在 `.scratch/repair-20261204/font-root-repair/evidence/original-failure/` 与 `official-repro1/`，这项原FAIL保留。
 
 `htrace1`在同一失败进程PID4808启用`ProcessHandleTracing(32)`成功；已知Event的OPEN/CLOSE验证了查询结构及记录顺序。它仍以218→219失败，净新增匿名EtwRegistration句柄0x7dc的最近OPEN由线程3772创建，12层用户态栈全部在ntdll。解析注册参数、provider元数据及`RtlRunOnceExecuteOnce`路径，定位到Windows `MuiResourceLoaderTraceLogging`，GUID为`{540dc156-e9d6-42dc-a225-29794149a495}`。同次记录还有File句柄一出一入，File计数净增量为0，不把不同值的File认定为同一对象。
 

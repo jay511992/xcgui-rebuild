@@ -2,9 +2,9 @@
   "schema_version": 1,
   "target": {
     "architecture": "windows-x64",
-    "original_version": "2026.4.13.0",
-    "original_dll_sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
-    "original_dll_path": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll"
+    "original_version": "<reference-version>",
+    "target_binary_digest": "<reference-binary-digest>",
+    "target_binary_path": "reference-build"
   },
   "schema": {
     "record_required": [
@@ -41,11 +41,11 @@
     "semantics": "description and machine evidence IDs, including state provenance where applicable.",
     "unresolved_records": "Retain observed facts but status=unresolved and unresolved[] with specific gaps; unproven return_type/return fields may be null. Such records MUST fail the gate.",
     "limits": "Integrity/schema gate with human-reviewed semantics, not an automatic ABI inference engine. A record declaring verified still requires analyst review that each cited instruction and actual caller supports its type and ownership claims. ABI PASS grants no implemented or package acceptance status.",
-    "target_binding": "When target is present, the CLI authenticates original_dll_path with original_dll_sha256, requires AMD64 PE32+, and binds each selected accepted contract name/original_ordinal/entry_rva to the original export directory and entry evidence SHA256. original_version is descriptive; the fixed hash establishes version identity. Generic validate_contract and synthetic documents without target retain their existing interface and grant no project ABI approval."
+    "target_binding": "When target is present, the CLI authenticates target_binary_path with target_binary_digest, requires AMD64 PE32+, and binds each selected accepted contract name/original_ordinal/entry_rva to the original export directory and entry evidence SHA256. original_version is descriptive; the fixed hash establishes version identity. Generic validate_contract and synthetic documents without target retain their existing interface and grant no project ABI approval."
   },
   "queue": {
     "source_path": "docs/superpowers/evidence/2026-12-02-function-repair-plan/remaining-functions.csv",
-    "source_sha256": "30e15d432e57f487cc4174c26957e57a37f160e4abadc8cbb9771e6d8b2e1956",
+    "source_sha256": "<source-digest>",
     "total_pending": 236,
     "accepted_names": [
       "ImgFrame_Attach"
@@ -203,7 +203,7 @@
         ]
       },
       "unresolved": [
-        "No actual getter caller or authoritative typed declaration found in the original internal analysis or the scoped I:/xcide ecosystem search; see docs/superpowers/evidence/2026-12-03-getoffsetwnd/investigation.md for exact searched inputs and limits.",
+        "No actual getter caller or authoritative typed declaration found in the original internal analysis or the scoped <workspace> ecosystem search; see docs/superpowers/evidence/2026-12-03-getoffsetwnd/investigation.md for exact searched inputs and limits.",
         "Return ABI (void versus value, width and signedness) is not established by residual EAX.",
         "Full source parameter signature, pointee signedness, and hidden-argument inventory lack actual getter caller evidence."
       ],
@@ -220,8 +220,8 @@
           },
           "quote": "  0000000180077560: 48 89 5C 24 08     mov         qword ptr [rsp+8],rbx\n  0000000180077565: 48 89 74 24 10     mov         qword ptr [rsp+10h],rsi\n  000000018007756A: 57                 push        rdi\n  000000018007756B: 48 83 EC 20        sub         rsp,20h\n  000000018007756F: 4C 63 15 5A 30 2C  movsxd      r10,dword ptr [000000018033A5D0h]\n                    00\n  0000000180077576: 49 8B F8           mov         rdi,r8\n  0000000180077579: 8B D9              mov         ebx,ecx\n  000000018007757B: 48 8B F2           mov         rsi,rdx\n  000000018007757E: 4C 8B D9           mov         r11,rcx\n  0000000180077581: 49 3B DA           cmp         rbx,r10\n  0000000180077584: 7C 4B              jl          00000001800775D1\n  0000000180077586: 4C 63 0D 47 30 2C  movsxd      r9,dword ptr [000000018033A5D4h]\n                    00\n  000000018007758D: 49 3B D9           cmp         rbx,r9\n  0000000180077590: 7D 3F              jge         00000001800775D1\n  0000000180077592: 4C 8B 05 2F 30 2C  mov         r8,qword ptr [000000018033A5C8h]\n                    00\n  0000000180077599: 49 8B 0C D8        mov         rcx,qword ptr [r8+rbx*8]\n  000000018007759D: 48 8D 41 FF        lea         rax,[rcx-1]\n  00000001800775A1: 48 83 F8 FD        cmp         rax,0FFFFFFFFFFFFFFFDh\n  00000001800775A5: 77 2A              ja          00000001800775D1\n  00000001800775A7: 48 8B 41 20        mov         rax,qword ptr [rcx+20h]\n  00000001800775AB: 48 8B 49 28        mov         rcx,qword ptr [rcx+28h]\n  00000001800775AF: 48 2B C8           sub         rcx,rax\n  00000001800775B2: 48 C1 F9 02        sar         rcx,2\n  00000001800775B6: 85 C9              test        ecx,ecx\n  00000001800775B8: 7E 17              jle         00000001800775D1\n  00000001800775BA: 48 63 D1           movsxd      rdx,ecx\n  00000001800775BD: 33 C9              xor         ecx,ecx\n  00000001800775BF: 90                 nop\n  00000001800775C0: 83 38 53           cmp         dword ptr [rax],53h\n  00000001800775C3: 74 3C              je          0000000180077601\n  00000001800775C5: 48 FF C1           inc         rcx\n  00000001800775C8: 48 83 C0 04        add         rax,4\n  00000001800775CC: 48 3B CA           cmp         rcx,rdx\n  00000001800775CF: 7C EF              jl          00000001800775C0\n  00000001800775D1: 4D 8B CB           mov         r9,r11\n  00000001800775D4: 4C 8D 05 8D B3 25  lea         r8,[00000001802D2968h]\n                    00\n  00000001800775DB: 48 8D 15 AE 5E 25  lea         rdx,[00000001802CD490h]\n                    00\n  00000001800775E2: B9 02 00 00 00     mov         ecx,2\n  00000001800775E7: E8 64 7C FE FF     call        000000018005F250\n  00000001800775EC: 44 8B 0D E1 2F 2C  mov         r9d,dword ptr [000000018033A5D4h]\n                    00\n  00000001800775F3: 44 8B 15 D6 2F 2C  mov         r10d,dword ptr [000000018033A5D0h]\n                    00\n  00000001800775FA: 4C 8B 05 C7 2F 2C  mov         r8,qword ptr [000000018033A5C8h]\n                    00\n  0000000180077601: 49 63 C2           movsxd      rax,r10d\n  0000000180077604: 48 3B D8           cmp         rbx,rax\n  0000000180077607: 7C 16              jl          000000018007761F\n  0000000180077609: 49 63 C1           movsxd      rax,r9d\n  000000018007760C: 48 3B D8           cmp         rbx,rax\n  000000018007760F: 7D 0E              jge         000000018007761F\n  0000000180077611: 49 8B 0C D8        mov         rcx,qword ptr [r8+rbx*8]\n  0000000180077615: 48 8D 41 FF        lea         rax,[rcx-1]\n  0000000180077619: 48 83 F8 FD        cmp         rax,0FFFFFFFFFFFFFFFDh\n  000000018007761D: 76 02              jbe         0000000180077621\n  000000018007761F: 33 C9              xor         ecx,ecx\n  0000000180077621: 8B 41 60           mov         eax,dword ptr [rcx+60h]\n  0000000180077624: 48 8B 5C 24 30     mov         rbx,qword ptr [rsp+30h]\n  0000000180077629: 89 06              mov         dword ptr [rsi],eax\n  000000018007762B: 8B 41 64           mov         eax,dword ptr [rcx+64h]\n  000000018007762E: 48 8B 74 24 38     mov         rsi,qword ptr [rsp+38h]\n  0000000180077633: 89 07              mov         dword ptr [rdi],eax\n  0000000180077635: 48 83 C4 20        add         rsp,20h\n  0000000180077639: 5F                 pop         rdi\n  000000018007763A: C3                 ret",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 485728,
             "bytes_hex": "48895c24084889742410574883ec204c63155a302c00498bf88bd9488bf24c8bd9493bda7c4b4c630d47302c00493bd97d3f4c8b052f302c00498b0cd8488d41ff4883f8fd772a488b4120488b4928482bc848c1f90285c97e174863d133c990833853743c48ffc14883c004483bca7cef4d8bcb4c8d058db32500488d15ae5e2500b902000000e8647cfeff448b0de12f2c00448b15d62f2c004c8b05c72f2c004963c2483bd87c164963c1483bd87d0e498b0cd8488d41ff4883f8fd760233c98b4160488b5c243089068b4164488b74243889074883c4205fc3"
@@ -244,8 +244,8 @@
           },
           "quote": "  0000000180077576: 49 8B F8           mov         rdi,r8\n  0000000180077579: 8B D9              mov         ebx,ecx\n  000000018007757B: 48 8B F2           mov         rsi,rdx\n  000000018007757E: 4C 8B D9           mov         r11,rcx",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 485750,
             "bytes_hex": "498bf88bd9488bf24c8bd9"
@@ -268,8 +268,8 @@
           },
           "quote": "  0000000180077621: 8B 41 60           mov         eax,dword ptr [rcx+60h]\n  0000000180077624: 48 8B 5C 24 30     mov         rbx,qword ptr [rsp+30h]\n  0000000180077629: 89 06              mov         dword ptr [rsi],eax\n  000000018007762B: 8B 41 64           mov         eax,dword ptr [rcx+64h]\n  000000018007762E: 48 8B 74 24 38     mov         rsi,qword ptr [rsp+38h]\n  0000000180077633: 89 07              mov         dword ptr [rdi],eax\n  0000000180077635: 48 83 C4 20        add         rsp,20h\n  0000000180077639: 5F                 pop         rdi\n  000000018007763A: C3                 ret",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 485921,
             "bytes_hex": "8b4160488b5c243089068b4164488b74243889074883c4205fc3"
@@ -292,8 +292,8 @@
           },
           "quote": "  00000001800771D0: 48 89 5C 24 08     mov         qword ptr [rsp+8],rbx\n  00000001800771D5: 48 89 6C 24 10     mov         qword ptr [rsp+10h],rbp\n  00000001800771DA: 48 89 74 24 18     mov         qword ptr [rsp+18h],rsi\n  00000001800771DF: 57                 push        rdi\n  00000001800771E0: 48 83 EC 20        sub         rsp,20h\n  00000001800771E4: 4C 63 15 E5 33 2C  movsxd      r10,dword ptr [000000018033A5D0h]\n                    00\n  00000001800771EB: 33 ED              xor         ebp,ebp\n  00000001800771ED: 8B D9              mov         ebx,ecx\n  00000001800771EF: 41 8B F8           mov         edi,r8d\n  00000001800771F2: 8B F2              mov         esi,edx\n  00000001800771F4: 4C 8B D9           mov         r11,rcx\n  00000001800771F7: 49 3B DA           cmp         rbx,r10\n  00000001800771FA: 7C 4A              jl          0000000180077246\n  00000001800771FC: 4C 63 0D D1 33 2C  movsxd      r9,dword ptr [000000018033A5D4h]\n                    00\n  0000000180077203: 49 3B D9           cmp         rbx,r9\n  0000000180077206: 7D 3E              jge         0000000180077246\n  0000000180077208: 4C 8B 05 B9 33 2C  mov         r8,qword ptr [000000018033A5C8h]\n                    00\n  000000018007720F: 49 8B 0C D8        mov         rcx,qword ptr [r8+rbx*8]\n  0000000180077213: 48 8D 41 FF        lea         rax,[rcx-1]\n  0000000180077217: 48 83 F8 FD        cmp         rax,0FFFFFFFFFFFFFFFDh\n  000000018007721B: 77 29              ja          0000000180077246\n  000000018007721D: 48 8B 41 20        mov         rax,qword ptr [rcx+20h]\n  0000000180077221: 48 8B 49 28        mov         rcx,qword ptr [rcx+28h]\n  0000000180077225: 48 2B C8           sub         rcx,rax\n  0000000180077228: 48 C1 F9 02        sar         rcx,2\n  000000018007722C: 85 C9              test        ecx,ecx\n  000000018007722E: 7E 16              jle         0000000180077246\n  0000000180077230: 48 63 D1           movsxd      rdx,ecx\n  0000000180077233: 8B CD              mov         ecx,ebp\n  0000000180077235: 83 38 53           cmp         dword ptr [rax],53h\n  0000000180077238: 74 3C              je          0000000180077276\n  000000018007723A: 48 FF C1           inc         rcx\n  000000018007723D: 48 83 C0 04        add         rax,4\n  0000000180077241: 48 3B CA           cmp         rcx,rdx\n  0000000180077244: 7C EF              jl          0000000180077235\n  0000000180077246: 4D 8B CB           mov         r9,r11\n  0000000180077249: 4C 8D 05 D0 B6 25  lea         r8,[00000001802D2920h]\n                    00\n  0000000180077250: 48 8D 15 39 62 25  lea         rdx,[00000001802CD490h]\n                    00\n  0000000180077257: B9 02 00 00 00     mov         ecx,2\n  000000018007725C: E8 EF 7F FE FF     call        000000018005F250\n  0000000180077261: 44 8B 0D 6C 33 2C  mov         r9d,dword ptr [000000018033A5D4h]\n                    00\n  0000000180077268: 44 8B 15 61 33 2C  mov         r10d,dword ptr [000000018033A5D0h]\n                    00\n  000000018007726F: 4C 8B 05 52 33 2C  mov         r8,qword ptr [000000018033A5C8h]\n                    00\n  0000000180077276: 49 63 C2           movsxd      rax,r10d\n  0000000180077279: 48 3B D8           cmp         rbx,rax\n  000000018007727C: 7C 1E              jl          000000018007729C\n  000000018007727E: 49 63 C1           movsxd      rax,r9d\n  0000000180077281: 48 3B D8           cmp         rbx,rax\n  0000000180077284: 7D 16              jge         000000018007729C\n  0000000180077286: 49 8B 0C D8        mov         rcx,qword ptr [r8+rbx*8]\n  000000018007728A: 48 8D 41 FF        lea         rax,[rcx-1]\n  000000018007728E: 48 83 F8 FD        cmp         rax,0FFFFFFFFFFFFFFFDh\n  0000000180077292: 77 08              ja          000000018007729C\n  0000000180077294: 89 71 60           mov         dword ptr [rcx+60h],esi\n  0000000180077297: 89 79 64           mov         dword ptr [rcx+64h],edi\n  000000018007729A: EB 06              jmp         00000001800772A2\n  000000018007729C: 89 75 60           mov         dword ptr [rbp+60h],esi\n  000000018007729F: 89 7D 64           mov         dword ptr [rbp+64h],edi\n  00000001800772A2: 48 8B 5C 24 30     mov         rbx,qword ptr [rsp+30h]\n  00000001800772A7: 48 8B 6C 24 38     mov         rbp,qword ptr [rsp+38h]\n  00000001800772AC: 48 8B 74 24 40     mov         rsi,qword ptr [rsp+40h]\n  00000001800772B1: 48 83 C4 20        add         rsp,20h\n  00000001800772B5: 5F                 pop         rdi\n  00000001800772B6: C3                 ret",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 484816,
             "bytes_hex": "48895c240848896c24104889742418574883ec204c6315e5332c0033ed8bd9418bf88bf24c8bd9493bda7c4a4c630dd1332c00493bd97d3e4c8b05b9332c00498b0cd8488d41ff4883f8fd7729488b4120488b4928482bc848c1f90285c97e164863d18bcd833853743c48ffc14883c004483bca7cef4d8bcb4c8d05d0b62500488d1539622500b902000000e8ef7ffeff448b0d6c332c00448b1561332c004c8b0552332c004963c2483bd87c1e4963c1483bd87d16498b0cd8488d41ff4883f8fd7708897160897964eb06897560897d64488b5c2430488b6c2438488b7424404883c4205fc3"
@@ -316,8 +316,8 @@
           },
           "quote": "  0000000180077294: 89 71 60           mov         dword ptr [rcx+60h],esi\n  0000000180077297: 89 79 64           mov         dword ptr [rcx+64h],edi\n  000000018007729A: EB 06              jmp         00000001800772A2\n  000000018007729C: 89 75 60           mov         dword ptr [rbp+60h],esi\n  000000018007729F: 89 7D 64           mov         dword ptr [rbp+64h],edi",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 485012,
             "bytes_hex": "897160897964eb06897560897d64"
@@ -340,8 +340,8 @@
           },
           "quote": "  00000001800CCFE7: 4D 8B 7D 00        mov         r15,qword ptr [r13]\n  00000001800CCFEB: 8B 55 0F           mov         edx,dword ptr [rbp+0Fh]\n  00000001800CCFEE: 49 8B CF           mov         rcx,r15\n  00000001800CCFF1: 44 8B 45 13        mov         r8d,dword ptr [rbp+13h]\n  00000001800CCFF5: 44 8B 6D 17        mov         r13d,dword ptr [rbp+17h]\n  00000001800CCFF9: 8B 5D 1B           mov         ebx,dword ptr [rbp+1Bh]\n  00000001800CCFFC: 44 2B EA           sub         r13d,edx\n  00000001800CCFFF: 2B 55 DF           sub         edx,dword ptr [rbp-21h]\n  00000001800CD002: 41 2B D8           sub         ebx,r8d\n  00000001800CD005: 44 2B 45 E3        sub         r8d,dword ptr [rbp-1Dh]\n  00000001800CD009: 89 5D DB           mov         dword ptr [rbp-25h],ebx\n  00000001800CD00C: E8 7F A3 FA FF     call        0000000180077390\n  00000001800CD011: 44 8B 45 13        mov         r8d,dword ptr [rbp+13h]\n  00000001800CD015: 49 8B CF           mov         rcx,r15\n  00000001800CD018: 8B 55 0F           mov         edx,dword ptr [rbp+0Fh]\n  00000001800CD01B: E8 B0 A1 FA FF     call        00000001800771D0",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 836583,
             "bytes_hex": "4d8b7d008b550f498bcf448b4513448b6d178b5d1b442bea2b55df412bd8442b45e3895ddbe87fa3faff448b4513498bcf8b550fe8b0a1faff"
@@ -365,8 +365,8 @@
           },
           "quote": "  00000001801FEDBE: 8B 87 08 03 00 00  mov         eax,dword ptr [rdi+0000000000000308h]\n  00000001801FEDC4: 89 45 FF           mov         dword ptr [rbp-1],eax\n  00000001801FEDC7: 44 89 6C 24 28     mov         dword ptr [rsp+28h],r13d\n  00000001801FEDCC: 44 89 6C 24 20     mov         dword ptr [rsp+20h],r13d\n  00000001801FEDD1: 45 8B CF           mov         r9d,r15d\n  00000001801FEDD4: 45 8B C6           mov         r8d,r14d\n  00000001801FEDD7: 49 8B D4           mov         rdx,r12\n  00000001801FEDDA: 48 8D 4D D7        lea         rcx,[rbp-29h]\n  00000001801FEDDE: E8 FD 23 E4 FF     call        00000001800411E0\n  00000001801FEDE3: 90                 nop\n  00000001801FEDE4: C7 45 CF 60 00 00  mov         dword ptr [rbp-31h],60h\n                    00\n  00000001801FEDEB: 4C 8B 75 DF        mov         r14,qword ptr [rbp-21h]\n  00000001801FEDEF: 49 8B D6           mov         rdx,r14\n  00000001801FEDF2: 48 8B 8F C8 00 00  mov         rcx,qword ptr [rdi+00000000000000C8h]\n                    00\n  00000001801FEDF9: E8 52 79 E7 FF     call        0000000180076750\n  00000001801FEDFE: 48 89 45 C7        mov         qword ptr [rbp-39h],rax\n  00000001801FEE02: 44 8B 45 BB        mov         r8d,dword ptr [rbp-45h]\n  00000001801FEE06: 8B 55 B7           mov         edx,dword ptr [rbp-49h]\n  00000001801FEE09: 48 8B C8           mov         rcx,rax\n  00000001801FEE0C: E8 BF 83 E7 FF     call        00000001800771D0\n  00000001801FEE11: 8B 97 08 03 00 00  mov         edx,dword ptr [rdi+0000000000000308h]\n  00000001801FEE17: 48 8B 4D C7        mov         rcx,qword ptr [rbp-39h]\n  00000001801FEE1B: E8 B0 82 E7 FF     call        00000001800770D0",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 2089406,
             "bytes_hex": "8b87080300008945ff44896c242844896c2420458bcf458bc6498bd4488d4dd7e8fd23e4ff90c745cf600000004c8b75df498bd6488b8fc8000000e85279e7ff488945c7448b45bb8b55b7488bc8e8bf83e7ff8b9708030000488b4dc7e8b082e7ff"
@@ -390,8 +390,8 @@
           },
           "quote": "  0000000180077480: 48 89 5C 24 08     mov         qword ptr [rsp+8],rbx\n  0000000180077485: 48 89 74 24 10     mov         qword ptr [rsp+10h],rsi\n  000000018007748A: 57                 push        rdi\n  000000018007748B: 48 83 EC 20        sub         rsp,20h\n  000000018007748F: 4C 63 15 3A 31 2C  movsxd      r10,dword ptr [000000018033A5D0h]\n                    00\n  0000000180077496: 49 8B F8           mov         rdi,r8\n  0000000180077499: 8B D9              mov         ebx,ecx\n  000000018007749B: 48 8B F2           mov         rsi,rdx\n  000000018007749E: 4C 8B D9           mov         r11,rcx\n  00000001800774A1: 49 3B DA           cmp         rbx,r10\n  00000001800774A4: 7C 4B              jl          00000001800774F1\n  00000001800774A6: 4C 63 0D 27 31 2C  movsxd      r9,dword ptr [000000018033A5D4h]\n                    00\n  00000001800774AD: 49 3B D9           cmp         rbx,r9\n  00000001800774B0: 7D 3F              jge         00000001800774F1\n  00000001800774B2: 4C 8B 05 0F 31 2C  mov         r8,qword ptr [000000018033A5C8h]\n                    00\n  00000001800774B9: 49 8B 0C D8        mov         rcx,qword ptr [r8+rbx*8]\n  00000001800774BD: 48 8D 41 FF        lea         rax,[rcx-1]\n  00000001800774C1: 48 83 F8 FD        cmp         rax,0FFFFFFFFFFFFFFFDh\n  00000001800774C5: 77 2A              ja          00000001800774F1\n  00000001800774C7: 48 8B 41 20        mov         rax,qword ptr [rcx+20h]\n  00000001800774CB: 48 8B 49 28        mov         rcx,qword ptr [rcx+28h]\n  00000001800774CF: 48 2B C8           sub         rcx,rax\n  00000001800774D2: 48 C1 F9 02        sar         rcx,2\n  00000001800774D6: 85 C9              test        ecx,ecx\n  00000001800774D8: 7E 17              jle         00000001800774F1\n  00000001800774DA: 48 63 D1           movsxd      rdx,ecx\n  00000001800774DD: 33 C9              xor         ecx,ecx\n  00000001800774DF: 90                 nop\n  00000001800774E0: 83 38 53           cmp         dword ptr [rax],53h\n  00000001800774E3: 74 3C              je          0000000180077521\n  00000001800774E5: 48 FF C1           inc         rcx\n  00000001800774E8: 48 83 C0 04        add         rax,4\n  00000001800774EC: 48 3B CA           cmp         rcx,rdx\n  00000001800774EF: 7C EF              jl          00000001800774E0\n  00000001800774F1: 4D 8B CB           mov         r9,r11\n  00000001800774F4: 4C 8D 05 5D B4 25  lea         r8,[00000001802D2958h]\n                    00\n  00000001800774FB: 48 8D 15 8E 5F 25  lea         rdx,[00000001802CD490h]\n                    00\n  0000000180077502: B9 02 00 00 00     mov         ecx,2\n  0000000180077507: E8 44 7D FE FF     call        000000018005F250\n  000000018007750C: 44 8B 0D C1 30 2C  mov         r9d,dword ptr [000000018033A5D4h]\n                    00\n  0000000180077513: 44 8B 15 B6 30 2C  mov         r10d,dword ptr [000000018033A5D0h]\n                    00\n  000000018007751A: 4C 8B 05 A7 30 2C  mov         r8,qword ptr [000000018033A5C8h]\n                    00\n  0000000180077521: 49 63 C2           movsxd      rax,r10d\n  0000000180077524: 48 3B D8           cmp         rbx,rax\n  0000000180077527: 7C 16              jl          000000018007753F\n  0000000180077529: 49 63 C1           movsxd      rax,r9d\n  000000018007752C: 48 3B D8           cmp         rbx,rax\n  000000018007752F: 7D 0E              jge         000000018007753F\n  0000000180077531: 49 8B 0C D8        mov         rcx,qword ptr [r8+rbx*8]\n  0000000180077535: 48 8D 41 FF        lea         rax,[rcx-1]\n  0000000180077539: 48 83 F8 FD        cmp         rax,0FFFFFFFFFFFFFFFDh\n  000000018007753D: 76 02              jbe         0000000180077541\n  000000018007753F: 33 C9              xor         ecx,ecx\n  0000000180077541: 8B 41 50           mov         eax,dword ptr [rcx+50h]\n  0000000180077544: 48 8B 5C 24 30     mov         rbx,qword ptr [rsp+30h]\n  0000000180077549: 89 06              mov         dword ptr [rsi],eax\n  000000018007754B: 8B 41 54           mov         eax,dword ptr [rcx+54h]\n  000000018007754E: 48 8B 74 24 38     mov         rsi,qword ptr [rsp+38h]\n  0000000180077553: 89 07              mov         dword ptr [rdi],eax\n  0000000180077555: 48 83 C4 20        add         rsp,20h\n  0000000180077559: 5F                 pop         rdi\n  000000018007755A: C3                 ret",
           "binary": {
-            "artifact_path": "../XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "../XCGUI",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 485504,
             "bytes_hex": "48895c24084889742410574883ec204c63153a312c00498bf88bd9488bf24c8bd9493bda7c4b4c630d27312c00493bd97d3f4c8b050f312c00498b0cd8488d41ff4883f8fd772a488b4120488b4928482bc848c1f90285c97e174863d133c990833853743c48ffc14883c004483bca7cef4d8bcb4c8d055db42500488d158e5f2500b902000000e8447dfeff448b0dc1302c00448b15b6302c004c8b05a7302c004963c2483bd87c164963c1483bd87d0e498b0cd8488d41ff4883f8fd760233c98b4150488b5c243089068b4154488b74243889074883c4205fc3"
@@ -404,7 +404,7 @@
         }
       ],
       "analysis": {
-        "original_sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+        "original_sha256": "<reference-binary-digest>",
         "image_base": "0x180000000",
         "sections": [
           {
@@ -523,7 +523,7 @@
             "backup_pe_files": 4,
             "project_solution_xml_parsed": 686,
             "module_sdk_cache_archives_already_in_inventory": 184,
-            "completion_sdk_source": "I:/xcide/xc-plugin/炫彩IDE-插件开发/plug_test/xcgui.h",
+            "completion_sdk_source": "<workspace>/xc-plugin/XIDE-插件开发/plug_test/xcgui.h",
             "completion_sdk_version_marker": "v3.3.9 2024-07-30",
             "completion_dat_identical_to_source": true,
             "actual_getter_name_hits": 0,
@@ -665,8 +665,8 @@
           },
           "quote": "00000001800f6340: 48 89 5c 24 08  mov      qword ptr [rsp + 8], rbx",
           "binary": {
-            "artifact_path": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "reference-build",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 1005376,
             "bytes_hex": "48895c2408574883ec20488bf9488bda488b09483bca0f848c0000004885c97442486305684224008bd1483bd07c2d4863055e422400483bd07d21488b05464224004c8b04d0498d40ff4883f8fd770c4183780c587505e814fdffff48c707000000004885db7440486305214224008bcb483bc87c3248630517422400483bc87d26488b05ff412400488b14c8488d42ff4883f8fd7711837a0c58750b488bcb48891fe8f8fbffff488b5c24304883c4205fc3"
@@ -684,8 +684,8 @@
           },
           "quote": "00000001800300b0: 48 85 c9  test     rcx, rcx",
           "binary": {
-            "artifact_path": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\x64\\XCGUI.dll",
-            "sha256": "fd3e5d32244633d77342265b7e210486678219a06d3fc630049f6dab0e1f880d",
+            "artifact_path": "reference-build",
+            "sha256": "<reference-binary-digest>",
             "image_base": "0x180000000",
             "file_offset": 193712,
             "bytes_hex": "4885c9740f8379080375094883c160e97c620c00c3"
@@ -706,7 +706,7 @@
         "rationale": "Equal branch reads no return value and preserves arbitrary incoming RAX. Authoritative SDK void XBkObj_SetImage (line 13208) directly tail-jumps at 0x300bf; RCX slot/RDX image exhaust its arguments. Pointer/reference spelling is not inferred from machine code."
       },
       "authoritative_caller": {
-        "sdk_path": "I:\\xcide\\data\\XC-Module\\核心[官方]\\炫彩界面库\\module_xcgui.h",
+        "sdk_path": "<workspace>\\data\\XC-Module\\核心[参考]\\炫彩界面库\\module_xcgui.h",
         "sdk_sha256": "08a1e357904cfdc0c802776e9781df1b1c7f62316434e3f8aa81e4b4c844882e",
         "line": 13208,
         "declaration": "XC_API void WINAPI XBkObj_SetImage(vint hObj, HIMAGE hImage);",
